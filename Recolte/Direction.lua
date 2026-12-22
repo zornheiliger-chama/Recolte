@@ -50,6 +50,11 @@ function D.Create(parent)
     return f
 end
 
+function D.Distance(node)
+    local dx, dy = D.Vector(node)
+    if R.Number(dx) and R.Number(dy) then return math.sqrt(dx * dx + dy * dy) end
+end
+
 function D.Update(f, node)
     if not f or #f.lines == 0 then return end
     if not R.settings.direction or not node then f:Hide(); return end

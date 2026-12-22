@@ -68,6 +68,8 @@ function V.Pending()
     local node = V.Read()
     V.lastRead = node
     if not node then V.currentKey = nil; return nil end
+    local distance = R.Direction.Distance(node)
+    if distance and distance <= R.arrivalRadius then V.Mark(node); return nil end
     local now = R.Now()
     local last = V.told[node.key]
     if node.key == V.currentKey or (last and now - last < R.settings.cooldown) then return nil end

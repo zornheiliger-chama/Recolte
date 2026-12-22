@@ -15,7 +15,7 @@ local function button(parent, text, x, y, width, fn, primary)
     b:SetScript("OnClick", fn)
     return b
 end
-local function check(parent, key, text, x, y, width)
+local function check(parent, key, text, x, y, width, inverted, help)
     local b = CreateFrame("CheckButton", nil, parent, "BackdropTemplate")
     b:SetPoint("TOPLEFT", x, y); b:SetSize(20, 20); R.Theme.Frame(b, "field", "field")
     b:SetCheckedTexture("Interface\\Buttons\\UI-CheckBox-Check")
@@ -28,16 +28,29 @@ local function check(parent, key, text, x, y, width)
         if key == "trackingOnly" and not value then R.settings.linkTracking = false end
         R.SettingsChanged()
     end
-    b:SetScript("OnClick", function(self) update(self:GetChecked() and true or false) end)
+    b.inverted = not not inverted
+    b:SetScript("OnClick", function(self)
+        local checked = not not self:GetChecked()
+        update(inverted and not checked or not inverted and checked)
+    end)
     hit:SetScript("OnClick", function() update(not R.settings[key]) end)
+    if help then
+        local function enter(self)
+            GameTooltip:SetOwner(self, "ANCHOR_TOP"); GameTooltip:SetText(text)
+            GameTooltip:AddLine(help, .8, .85, .85, true); GameTooltip:Show()
+        end
+        b:SetScript("OnEnter", enter); hit:SetScript("OnEnter", enter)
+        b:SetScript("OnLeave", function() GameTooltip:Hide() end)
+        hit:SetScript("OnLeave", function() GameTooltip:Hide() end)
+    end
     O.checks[key] = b
     return b
 end
 local function slider(parent, key, text, x, y, width, step, format)
-    label(parent, text, x, y, width, 12)
-    local value = label(parent, "", x, y - 22, width, 17, "gold")
+    label(parent, text, x, y, width, 12):SetHeight(32)
+    local value = label(parent, "", x, y - 34, width, 17, "gold")
     local s = CreateFrame("Slider", nil, parent, "BackdropTemplate")
-    s:SetPoint("TOPLEFT", x + 5, y - 57); s:SetSize(width - 10, 7)
+    s:SetPoint("TOPLEFT", x + 5, y - 68); s:SetSize(width - 10, 7)
     R.Theme.Frame(s, "track", "track"); s:SetOrientation("HORIZONTAL")
     s:SetMinMaxValues(unpack(R.bounds[key])); s:SetValueStep(step); s:SetObeyStepOnDrag(true)
     s:SetThumbTexture("Interface\\Buttons\\WHITE8X8"); R.Theme.Thumb(s:GetThumbTexture(), true)
@@ -89,14 +102,15 @@ function O.Create()
     check(f, "ore", L.ORE, 210, -215, 165)
     check(f, "icon", L.ICON, 410, -215, 345)
     check(f, "trackingOnly", L.TRACKING, 30, -245, 365)
-    check(f, "pauseCombat", L.COMBAT, 410, -245, 345)
+    check(f, "pauseCombat", L.COMBAT, 410, -245, 345, true)
     check(f, "respectFilters", L.GMFILTER, 30, -275, 365)
-    check(f, "pauseInstance", L.OUTSIDE, 410, -275, 345)
+    check(f, "pauseInstance", L.OUTSIDE, 410, -275, 345, true)
     check(f, "linkTracking", L.LINK_TRACKING, 30, -309, 365)
     check(f, "direction", L.DIRECTION_ENABLED, 410, -309, 345)
     check(f, "liveEnabled", L.LIVE_ENABLED, 30, -339, 365)
-    check(f, "keepVisible", L.KEEP_VISIBLE, 410, -339, 345)
+    check(f, "keepVisible", L.KEEP_VISIBLE, 410, -339, 345, false, L.KEEP_HELP)
     label(f, L.LIVE_HELP, 30, -371, 715, 11, "muted")
+    label(f, L.ARRIVAL_HELP, 30, -393, 715, 11, "muted")
     local function meters(n) return string.format(L.METERS, n) end
     local function seconds(n) return string.format(L.SECONDS, n) end
     slider(f, "radius", L.RADIUS, 30, -423, 160, 5, meters)
@@ -129,7 +143,9 @@ end
 function O.Refresh()
     if not O.frame or O.refreshing then return end
     O.refreshing = true
-    for key, b in pairs(O.checks) do b:SetChecked(R.settings[key]) end
+    for key, b in pairs(O.checks) do
+        b:SetChecked(b.inverted and not R.settings[key] or not b.inverted and R.settings[key])
+    end
     for key, s in pairs(O.sliders) do s:SetValue(R.settings[key]); s.valueLabel:SetText(s.format(R.settings[key])) end
     for _, b in ipairs(O.choices) do
         local selected = R.settings[b.key] == b.value

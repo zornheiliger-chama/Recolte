@@ -1,0 +1,3 @@
+local _, R = ...
+-- Release packaging sets "fr" or "en"; the source checkout follows the client.
+R.edition = "auto"

@@ -1,6 +1,7 @@
 local addonName, R = ...
-R.name, R.version, R.author = addonName, "0.2.1-beta", "Chamalla"
+R.name, R.version, R.author = addonName, "0.2.2-beta", "Chamalla"
 R.scanInterval, R.alertSpacing = .10, .35
+R.arrivalRadius, R.arrivalRelease = 10, 18
 R.defaults = {
     enabled = true, herbs = true, ore = true, sound = true, icon = true, direction = true, liveEnabled = true, keepVisible = true,
     pauseCombat = true, pauseInstance = true, trackingOnly = true, respectFilters = true, linkTracking = true,
@@ -67,7 +68,12 @@ end
 function R.SettingsChanged()
     R.Validate(R.settings)
     if R.Engine then R.Engine.LeaveAll() end
-    if R.Alert then R.Alert.ApplySettings() end
+    if R.Alert then
+        local node = R.Alert.currentNode
+        if node and not R.Alert.isTest and ((node.kind and R.Tracking and not R.Tracking.Allowed(node.kind))
+            or (node.live and not R.settings.liveEnabled)) then R.Alert.Dismiss() end
+        R.Alert.ApplySettings()
+    end
     if R.Options then R.Options.Refresh() end
     if R.Minimap then R.Minimap.Update() end
     R.scanElapsed = 1

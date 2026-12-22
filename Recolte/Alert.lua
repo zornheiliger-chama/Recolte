@@ -46,13 +46,22 @@ function A.RefreshPresence(nodes, live)
     A.sourcePresent = false
     if not current or A.isTest then return end
     local present = false
-    if current.live then present = live and live.key == current.key
+    local distance
+    if current.live then
+        present = live and live.key == current.key
+        if present then distance = R.Direction.Distance(current) end
     else
         for _, node in ipairs(nodes or {}) do
             if node.key == current.key and R.Number(node.distance) and node.distance <= R.settings.radius + 12 then
-                current.distance = node.distance; present = true; break
+                current.distance = node.distance; distance = node.distance; present = true; break
             end
         end
+    end
+    if present and distance and distance <= R.arrivalRadius then
+        if current.live then R.Live.Mark(current) else R.Engine.Arrive(current.key, R.Now()) end
+        A.currentNode, A.holdUntil = nil, nil
+        if A.frame then A.frame:Hide() end
+        return
     end
     A.sourcePresent = not not present
     if present and A.frame and A.frame:IsShown() then A.holdUntil = R.Now() + 1.5 end
@@ -256,7 +265,8 @@ function A.IsBusy() return A.unlocked or A.frame and A.frame:IsShown() end
 function A.CanShowKnown()
     if A.unlocked then return false end
     if not A.frame or not A.frame:IsShown() then return true end
-    return not A.isTest and not (A.currentNode and A.currentNode.live) and not A.IsHolding()
+    if R.Now() >= A.ExpiresAt() then A.frame:Hide(); return true end
+    return false
 end
 function A.Hide(force)
     if A.frame and not A.unlocked and (force or not A.isTest) then A.frame:Hide() end
