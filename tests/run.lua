@@ -36,6 +36,7 @@ local function widget(parent)
     function m:GetTexture() return rawget(self, "texture") end
     function m:SetDesaturated(a) self.desaturated = a end
     function m:SetOwner(a) self.owner = a end
+    function m:GetOwner() return rawget(self, "owner") end
     function m:AddLine(a) self.lines = rawget(self, "lines") or {}; self.lines[#self.lines + 1] = a end
     function m:SetFont(a, b) self.font, self.fontSize = a, b; return true end
     function m:GetFont() return self.font, self.fontSize end
@@ -57,13 +58,17 @@ local function widget(parent)
     function m:SetChecked(a) self.checked = a end
     function m:GetChecked() return self.checked end
     function m:SetMinMaxValues(a, b) self.minimum, self.maximum = a, b end
+    function m:SetBackdrop(value) self.backdrop = value end
+    function m:SetBackdropColor(...) self.backdropColor = {...} end
+    function m:SetBackdropBorderColor(...) self.borderColor = {...} end
+    function m:SetColorTexture(...) self.color = {...} end
     function m:Show() local old = self.shown; self.shown = true; if not old and self.scripts.OnShow then self.scripts.OnShow(self) end end
     function m:Hide() local old = self.shown; self.shown = false; if old and self.scripts.OnHide then self.scripts.OnHide(self) end end
     function m:SetShown(a) if a then self:Show() else self:Hide() end end
     function m:IsShown() return self.shown end
-    for _, k in ipairs({ "SetClampedToScreen", "SetMovable", "EnableMouse", "RegisterForDrag", "SetBackdrop", "SetBackdropColor",
-        "SetBackdropBorderColor", "SetTextColor", "SetVertexColor", "SetShadowColor", "SetShadowOffset", "SetJustifyH", "SetWordWrap", "SetTexCoord",
-        "SetColorTexture", "StartMoving", "StopMovingOrSizing", "SetOrientation", "SetValueStep", "SetObeyStepOnDrag", "SetCheckedTexture", "RegisterEvent", "RegisterForClicks", "SetHighlightTexture" }) do
+    for _, k in ipairs({ "SetClampedToScreen", "SetMovable", "EnableMouse", "RegisterForDrag",
+        "SetTextColor", "SetVertexColor", "SetShadowColor", "SetShadowOffset", "SetJustifyH", "SetWordWrap", "SetTexCoord",
+        "StartMoving", "StopMovingOrSizing", "SetOrientation", "SetValueStep", "SetObeyStepOnDrag", "SetCheckedTexture", "RegisterEvent", "RegisterForClicks", "SetHighlightTexture" }) do
         m[k] = function() end
     end
     return setmetatable(w, { __index = function(_, k) assert(m[k], "Unknown widget API: " .. k); return m[k] end })
@@ -222,7 +227,7 @@ near(f.point[4] * 1.5, 960, "scaling preserves horizontal position")
 near(f.point[5] * 1.5, 907.2, "scaling preserves vertical position")
 R.Alert.SavePosition(); near(R.settings.posX, .5, "saved normalized x"); near(R.settings.posY, .84, "saved normalized y")
 R.settings.icon = false; R.Alert.ApplySettings(); eq(f.iconFrame:IsShown(), false, "icon toggle")
-eq(f.name:GetWidth(), 400, "text uses freed icon space and reserves the arrow area")
+eq(f.name:GetWidth(), 460, "text uses freed icon space with the direction below the banner")
 for _, theme in ipairs({ "Alliance", "Horde", "Sobre" }) do
     yes(R.Theme.Select(theme), "theme applies"); eq(R.settings.theme, theme, "theme persists")
 end
@@ -250,4 +255,5 @@ assert(loadfile("tests/minimap.lua"))()(R, eq, yes, near, widget, function(v) cl
 assert(loadfile("tests/reactivity.lua"))()(R, eq, yes, near, function(v) clock = v end, function(v) combat = v end, secret, hbd, gm)
 assert(loadfile("tests/banner.lua"))()(R, eq, yes, near, function(v) clock = v end)
 assert(loadfile("tests/arrival.lua"))()(R, eq, yes, near, function(v) clock = v end, function(v) combat = v end, function(v) inInstance = v end)
+assert(loadfile("tests/notification.lua"))()(R, eq, yes, near, function(v) clock = v end, function(v) combat = v end)
 print(string.format("PASS: %d checks | locale=%s | installed GatherMate iterators=%s", checks, R.locale, tostring(usingInstalled)))
