@@ -1,6 +1,6 @@
 # Récolte · Gathering Alerts
 
-**WoW Forever 1.60.1 · Interface 16001 · By Chamalla · Version 0.2.2 beta**
+**WoW Forever 1.60.1 · Interface 16001 · By Chamalla · Version 0.2.3 beta**
 
 [Documentation française](README.md)
 
@@ -12,12 +12,17 @@ Récolte displays an upper-screen gathering banner with the resource name, icon,
 
 | Edition | Installable addon | Guide |
 | --- | --- | --- |
-| English | [English ZIP](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.2.2-beta/Recolte_v0.2.2_EN_beta.zip) | [English guide](docs/Recolte_Documentation_v0.2.2_EN_beta.md) |
-| French | [French ZIP](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.2.2-beta/Recolte_v0.2.2_FR_beta.zip) | [Guide FR](docs/Recolte_Documentation_v0.2.2_FR_beta.md) |
+| English | [English ZIP](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.2.3-beta/Recolte_v0.2.3_EN_beta.zip) | [English guide](docs/Recolte_Documentation_v0.2.3_EN_beta.md) |
+| French | [French ZIP](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.2.3-beta/Recolte_v0.2.3_FR_beta.zip) | [Guide FR](docs/Recolte_Documentation_v0.2.3_FR_beta.md) |
 
-[Release and files](https://github.com/zornheiliger-chama/Recolte/releases/tag/v0.2.2-beta). Install one edition: both use the same **Recolte** folder and saved settings. The edition fixes the interface language; resource names supplied by GatherMate2 follow its language. The source checkout follows the game client's language automatically.
+[Release and files](https://github.com/zornheiliger-chama/Recolte/releases/tag/v0.2.3-beta). Install one edition: both use the same **Recolte** folder and saved settings. The edition fixes the interface language; resource names supplied by GatherMate2 follow its language. The source checkout follows the game client's language automatically.
 
 ## Changes
+
+- **Next** on the banner immediately skips a point whose marker you cannot see on your minimap. Skipped targets stay handled for this approach; with no alternative, the banner closes and chat gives feedback.
+- A **compass medallion centred below the banner**, with a graduated rim and a filled needle, follows its scale and visibility.
+- **Alliance / Horde / Sober** skins apply to the banner, buttons and compass, including faction background and emblem.
+- **Larger short-range confirmations** gently pulse on a 1.8-second cycle without replaying the sound. Predictions stay steady.
 
 - At approximately **10 metres**, the current location is considered reached. Its banner closes and another nearby target can take over on the next scan, even before the minimum display time.
 - Each handoff selects from the current snapshot. Out-of-range or filtered locations cannot remain in a stale queue.
@@ -56,6 +61,7 @@ Saved settings survive updates and switching editions.
 | Minimap or eye: left click | Enable / pause Récolte |
 | Minimap or eye: right click | Open settings |
 | Minimap: drag | Move the button |
+| Next | Immediately select another eligible nearby location |
 | Close button | Dismiss only the current notification |
 | `/recolte` or `/rcl` | Control panel |
 | `/recolte test` | Fictional preview |
@@ -71,15 +77,15 @@ Saved settings survive updates and switching editions.
 
 Récolte does not read native yellow minimap dots. The arrow and 10 m arrival check require usable position data. If a live resource's position is unavailable, no distance is invented: its banner stops being maintained when that native target is lost or when manually dismissed. Distances are horizontal and do not account for paths or floors.
 
-Scanning is requested every **0.10 s**, with at least **0.35 s** between known-location alerts. This does not guarantee resource-spawn detection within those intervals.
+Scanning is requested every **0.10 s**, with at least **0.35 s** between known-location alerts. This does not guarantee resource-spawn detection within those intervals. An explicit Next click requests an immediate scan and bypasses only notification timing, while respecting filters and pauses.
 
 ## Development and validation
 
-**285 functional checks** pass in French and English using simulated widgets and game APIs, including a pass with GatherMate2 1.52.8's actual iterator code. Packaged editions are also checked with the opposite client language. See [VALIDATION.md](VALIDATION.md).
+**351 functional checks** pass in French and English using simulated widgets and game APIs, including a pass with GatherMate2 1.52.8's actual iterator code. Packaged editions are also checked with the opposite client language. See [VALIDATION.md](VALIDATION.md).
 
 ```sh
 lua tests/run.lua
 python3 scripts/build_release.py
 ```
 
-See the [full guide](docs/Recolte_Documentation_v0.2.2_EN_beta.md) for limitations and in-game checks. Récolte is independent from Atelier. Third-party code and data are not redistributed. The addon does not gather, click, move your character or initiate interactions for you.
+See the [full guide](docs/Recolte_Documentation_v0.2.3_EN_beta.md) for limitations and in-game checks. Récolte is independent from Atelier. Third-party code and data are not redistributed. The addon does not gather, click, move your character or initiate interactions for you.

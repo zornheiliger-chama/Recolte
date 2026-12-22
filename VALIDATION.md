@@ -1,19 +1,23 @@
-# Validation · Récolte 0.2.2 beta
+# Validation · Récolte 0.2.3 beta
 
 Date: **22 December 2026**. Target: WoW Forever **1.60.1**, interface **16001**.
 
 ## Results / Résultats
 
 - Lua 5.1.5 syntax validation for all addon modules and test files.
-- **285 checks** with a French interface and the installed GatherMate2 1.52.8 iterator code.
-- **285 checks** with an English interface and the same iterator code.
-- **285 checks** using standalone GatherMate2 contract fixtures.
-- **286 checks per packaged edition** with the opposite client language; the additional assertion verifies that the release's language override is respected.
+- **351 checks** with a French interface and the installed GatherMate2 1.52.8 iterator code.
+- **351 checks** with an English interface and the same iterator code.
+- **351 checks** using standalone GatherMate2 contract fixtures.
+- **352 checks per packaged edition** with the opposite client language; the additional assertion verifies that the release's language override is respected.
 - ZIP manifests, source equality except intentional edition metadata, dependency exclusion and SHA-256 checksums verified.
 
 These are the same functional checks in multiple configurations, not additive totals. Widgets and native game APIs are simulated. Loading installed iterator code is not an in-game session.
 
 ## New coverage / Nouveaux contrôles
+
+`tests/notification.lua` verifies fresh-snapshot selection by Next, immediate manual handoff before minimum duration and automatic spacing, skip suppression, no-alternative feedback, combat pause preservation, live-target skip cooldown, translated tooltips, and fictional preview handling.
+
+It checks the separate compass's parent and anchors, direction toggling, larger real-confirmation font and scale, centred positioning after enlargement, matching control scale, pulse maximum and minimum, retained fades, stable notification start time, steady predictions and previews, and actual painted banner colours and emblems when changing Alliance/Horde/Sober skins, including subsequent alerts.
 
 `tests/arrival.lua` verifies the 10 m boundary, immediate handoff before a sixty-second minimum, clearing a reached target, suppression when starting directly on a point, the 18 m release margin, cooldowns, no replay of candidates absent from the latest snapshot, minimum duration without hold, and arrival with the direction arrow disabled.
 
@@ -36,6 +40,6 @@ Extract each ZIP into its own temporary directory, then use `RECOLTE_TEST_ADDON=
 
 ## In-game validation / Validation en jeu
 
-The user has tested previous versions. This patch's native rendering and behaviour have not yet been verified in a running game. Confirm arrival with multiple nearby nodes, floors and caves, live-target position availability, slider layout at different UI scales, Alliance/Horde palettes, sounds, combat and instances, and compatibility with other interfaces.
+The user has tested previous versions. This patch's native rendering and behaviour have not yet been verified in a running game. Confirm Next with multiple nearby nodes and with no alternative, compass appearance and orientation below the banner, Alliance/Horde/Sober alert skins, larger gently pulsing live confirmations, and behaviour at different UI scales. Also check floors, caves, native range, sounds, combat, instances and compatibility with other interfaces.
 
 No real client preference, native tracking selection or GatherMate2 data was modified during automated validation. No external detection tool or yellow-dot reader is included. The 0.10-second interval is a polling request and does not guarantee spawn detection in that time.

@@ -1,5 +1,18 @@
 # Récolte · Historique
 
+## 0.2.3 bêta · 22 décembre 2026
+
+- Bouton Suivante dans le bandeau : ignore la cible courante pour cette approche et sélectionne un autre point depuis un contrôle immédiat.
+- Aucun retour immédiat aux points passés ; si aucun autre point n'est admissible, fermeture et retour dans le chat. Les filtres et pauses restent respectés.
+- Médaillon de direction graphique séparé, centré sous le bandeau, suivant sa position, son échelle, sa visibilité et le thème.
+- Bandeau Alliance bleu, Horde rouge, emblèmes correspondants et thème Sobre, appliqués aussi aux boutons et à la direction.
+- Confirmations réelles : nom plus grand, taille augmentée de 12 %, pulsation d'opacité douce sur 1,8 seconde, sans répétition du son.
+- Éditions FR et EN et guides actualisés. 351 vérifications fonctionnelles et 352 par édition distribuée.
+
+### English
+
+Next skips the current target and selects another eligible location from a fresh scan, while preserving filters and pauses. A separate compass medallion is centred below the banner. Alliance/Horde/Sober skins apply throughout the alert. Real short-range confirmations are larger and gently pulse without repeating their sound. French and English packages and guides are updated.
+
 ## 0.2.2 bêta · 22 décembre 2026
 
 - Arrivée à 10 m : fermeture et passage à une autre cible proche, même avant la durée minimale.
