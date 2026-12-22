@@ -44,6 +44,9 @@ local en = {
     ARRIVAL_HELP = "At about 10 m, the banner closes and another nearby location can take over, even before the minimum duration.",
     KEEP_HELP = "Keeps the same target beyond the minimum duration until arrival or loss of proximity. Known locations do not confirm a spawn.",
     CLOSE_ALERT = "Close this alert", CLOSE_HELP = "Closes this notification. Other resources remain monitored.",
+    NEXT = "Next", NEXT_TITLE = "Next resource",
+    NEXT_HELP = "Skip this target for this approach and show the next eligible nearby location. Use this when its minimap marker is absent.",
+    NEXT_EMPTY = "No other eligible resource location nearby.",
     EYE_TITLE = "Récolte · alerts", EYE_ENABLE = "Left click: enable Récolte", EYE_DISABLE = "Left click: pause Récolte",
     EYE_HELP = "Right click: settings. Tracking follows the same option as the minimap button.",
 }
@@ -90,6 +93,9 @@ local fr = {
     ARRIVAL_HELP = "À environ 10 m, le bandeau disparaît et un autre point proche peut prendre le relais, même avant la durée minimale.",
     KEEP_HELP = "Conserve la cible au-delà de la durée minimale, jusqu'à l'arrivée ou la perte de proximité. Un point connu ne confirme pas une apparition.",
     CLOSE_ALERT = "Fermer cette alerte", CLOSE_HELP = "Ferme cette notification. Les autres ressources restent surveillées.",
+    NEXT = "Suivante", NEXT_TITLE = "Ressource suivante",
+    NEXT_HELP = "Ignore cette cible pour cette approche et affiche le prochain point proche admissible. Utile si son repère est absent de la mini-carte.",
+    NEXT_EMPTY = "Aucun autre emplacement de ressource admissible à proximité.",
     EYE_TITLE = "Récolte · alertes", EYE_ENABLE = "Clic gauche : activer Récolte", EYE_DISABLE = "Clic gauche : suspendre Récolte",
     EYE_HELP = "Clic droit : réglages. Le pistage suit la même option que le bouton de mini-carte.",
 }

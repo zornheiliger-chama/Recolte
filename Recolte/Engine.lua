@@ -12,8 +12,15 @@ function E.Arrive(key, now)
     s.arrived, s.announced, s.last, s.seen = true, true, now, now
 end
 
+function E.Skip(key, now)
+    if type(key) ~= "string" then return end
+    local s = E.states[key] or {}
+    E.states[key] = s
+    s.announced, s.last, s.seen = true, now, now
+end
+
 -- Selection and cooldowns are independent of UI and game APIs.
-function E.Evaluate(nodes, now, canShow)
+function E.Evaluate(nodes, now, canShow, manual)
     local settings, chosen, seen = R.settings, nil, {}
     for _, node in ipairs(nodes) do
         if type(node.key) == "string" and R.Number(node.distance) and node.distance >= 0 then
@@ -36,7 +43,7 @@ function E.Evaluate(nodes, now, canShow)
         if not seen[key] then s.inside, s.announced = false, false end
         if now - (s.seen or now) > math.max(1800, settings.cooldown * 2) then E.states[key] = nil end
     end
-    if not chosen or not canShow or now - E.lastAlert < (R.alertSpacing or .35) then return nil end
+    if not chosen or not canShow or (not manual and now - E.lastAlert < (R.alertSpacing or .35)) then return nil end
     -- Only the displayed target is consumed. Every handoff selects from the
     -- current snapshot, so departed or filtered points cannot form a stale queue.
     local state = E.states[chosen.key]

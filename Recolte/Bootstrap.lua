@@ -2,7 +2,7 @@ local addonName, R = ...
 local frame = CreateFrame("Frame")
 R.eventFrame = frame
 
-function R.Scan()
+function R.Scan(manual)
     if not R.settings then return end
     R.Alert.sourcePresent = false
     local s = R.settings
@@ -30,7 +30,7 @@ function R.Scan()
     local nearby = 0
     for _, node in ipairs(nodes) do if node.distance <= s.radius then nearby = nearby + 1 end end
     R.SetStatus(status, count, nearby)
-    local chosen = R.Engine.Evaluate(nodes, R.Now(), R.Alert.CanShowKnown())
+    local chosen = R.Engine.Evaluate(nodes, R.Now(), R.Alert.CanShowKnown(), manual == true)
     if chosen then R.Alert.ShowNode(chosen) end
 end
 

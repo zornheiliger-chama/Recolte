@@ -15,8 +15,11 @@ function A.Place()
     local f = A.frame
     if not f then return end
     local w, h = UIParent:GetWidth(), UIParent:GetHeight()
-    local scale = R.settings.scale
+    local scale = f:GetScale()
     local x, y = (R.settings.posX or .5) * w, (R.settings.posY or .84) * h
+    local bottom = (54 + (R.settings.direction and 120 or 0)) * scale + 12
+    x = math.max(250 * scale + 12, math.min(w - 250 * scale - 12, x))
+    y = math.max(bottom, math.min(h - 54 * scale - 12, y))
     -- SetPoint offsets are measured in the alert's local units, not its parent's.
     f:ClearAllPoints(); f:SetPoint("CENTER", UIParent, "BOTTOMLEFT", x / scale, y / scale)
 end
@@ -71,9 +74,7 @@ function A.Dismiss()
     local node = A.currentNode
     if node and not A.isTest then
         if node.live then R.Live.Mark(node)
-        elseif node.key and R.Engine.states[node.key] then
-            R.Engine.states[node.key].announced, R.Engine.states[node.key].last = true, R.Now()
-        end
+        else R.Engine.Skip(node.key, R.Now()) end
     end
     if A.unlocked then
         A.unlocked = false; A.frame:StopMovingOrSizing(); A.frame:EnableMouse(false)
@@ -82,6 +83,43 @@ function A.Dismiss()
     if A.frame then A.frame:Hide() end
     A.UpdateControls()
     if R.Options then R.Options.Refresh() end
+end
+
+function A.Next()
+    if not A.frame or not A.frame:IsShown() then return false end
+    if A.isTest then A.Test(true); return true end
+    if not R.settings.enabled then return false end
+    A.Dismiss()
+    -- This is a deliberate user action: use a fresh snapshot and bypass only
+    -- automatic alert spacing, never tracking, category or pause filters.
+    R.Scan(true)
+    local shown = A.frame:IsShown()
+    if not shown and (R.status.key == "ACTIVE" or R.status.key == "EMPTY") then R.Print(R.L.NEXT_EMPTY) end
+    return shown
+end
+
+function A.CreateNext(parent)
+    local b = CreateFrame("Button", nil, parent, "BackdropTemplate")
+    A.nextButton = b
+    b:SetPoint("BOTTOMRIGHT", -12, 10); b:SetSize(104, 26)
+    R.Theme.Frame(b, "button", "button", "gold")
+    b.text = b:CreateFontString(nil, "OVERLAY")
+    R.Theme.Font(b.text, 12); R.Theme.Text(b.text, "text")
+    b.text:SetPoint("CENTER", -9, 0); b.text:SetText(R.L.NEXT)
+    b.chevrons = {}
+    for i, p in ipairs({{-4, -4, 0, 0}, {-4, 4, 0, 0}, {1, -4, 5, 0}, {1, 4, 5, 0}}) do
+        local line = b:CreateLine(nil, "OVERLAY")
+        line:SetThickness(2); line:SetStartPoint("RIGHT", b, p[1] - 13, p[2]); line:SetEndPoint("RIGHT", b, p[3] - 13, p[4])
+        b.chevrons[i] = line
+    end
+    b:SetScript("OnClick", A.Next)
+    b:SetScript("OnEnter", function(self)
+        if not GameTooltip then return end
+        GameTooltip:SetOwner(self, "ANCHOR_TOP"); GameTooltip:SetText(R.L.NEXT_TITLE)
+        GameTooltip:AddLine(R.L.NEXT_HELP, .8, .85, .85, true); GameTooltip:Show()
+    end)
+    b:SetScript("OnLeave", function() if GameTooltip then GameTooltip:Hide() end end)
+    b:SetScript("OnHide", function() if GameTooltip and GameTooltip:GetOwner() == b then GameTooltip:Hide() end end)
 end
 
 function A.ControlTooltip(owner, eye)
@@ -150,7 +188,7 @@ end
 function A.UpdateControls()
     if not A.controls or not A.frame or not R.settings then return end
     local f, controls = A.frame, A.controls
-    controls:SetScale(R.settings.scale)
+    controls:SetScale(f:GetScale())
     controls:SetFrameStrata(f:GetFrameStrata()); controls:SetFrameLevel(f:GetFrameLevel() + 10)
     controls:ClearAllPoints(); controls:SetPoint("TOPRIGHT", f, "TOPRIGHT", -8, -7)
     local eyeColor = R.settings.enabled and R.Theme.colors.gold or R.Theme.colors.muted
@@ -168,7 +206,11 @@ function A.Create()
     A.frame = f
     f:SetSize(500, 108); f:SetFrameStrata("HIGH"); f:SetClampedToScreen(true)
     f:SetMovable(true); f:EnableMouse(false); f:RegisterForDrag("LeftButton")
-    T.Frame(f, "bg", "panel", "gold")
+    T.Frame(f, "header", "panel", "gold")
+    f.skinMark = f:CreateTexture(nil, "ARTWORK")
+    f.skinMark:SetPoint("RIGHT", -18, 3); f.skinMark:SetSize(82, 82); f.skinMark:SetAlpha(.16)
+    f.accent = f:CreateTexture(nil, "OVERLAY"); f.accent:SetColorTexture(1, 1, 1, 1)
+    f.accent:SetPoint("TOPLEFT", 5, -4); f.accent:SetSize(490, 3); T.Texture(f.accent, "accent")
     f.iconFrame = CreateFrame("Frame", nil, f, "BackdropTemplate")
     f.iconFrame:SetPoint("LEFT", 16, 0); f.iconFrame:SetSize(66, 66); T.Frame(f.iconFrame, "field", "field", "gold")
     f.icon = f.iconFrame:CreateTexture(nil, "ARTWORK")
@@ -183,12 +225,16 @@ function A.Create()
     f.detail = label(12, "muted"); f.detail:SetPoint("TOPLEFT", 100, -76); f.detail:SetWidth(380)
     f.direction = R.Direction.Create(f)
     A.CreateControls()
+    A.CreateNext(f)
     f.progress = f:CreateTexture(nil, "OVERLAY"); f.progress:SetColorTexture(1, 1, 1, 1)
     T.Texture(f.progress, "accent"); f.progress:SetPoint("BOTTOMLEFT", 1, 1); f.progress:SetHeight(2)
     f:SetScript("OnDragStart", function(self) if A.unlocked then self:StartMoving() end end)
     f:SetScript("OnDragStop", function(self) self:StopMovingOrSizing(); A.SavePosition() end)
     f:SetScript("OnShow", A.UpdateControls)
-    f:SetScript("OnHide", A.UpdateControls)
+    f:SetScript("OnHide", function()
+        if GameTooltip and GameTooltip:GetOwner() == A.nextButton then GameTooltip:Hide() end
+        A.UpdateControls()
+    end)
     f:SetScript("OnUpdate", function(self, elapsed)
         A.directionElapsed = (A.directionElapsed or 0) + (elapsed or .05)
         if A.directionElapsed >= .05 then A.directionElapsed = 0; A.UpdateDynamic() end
@@ -196,7 +242,7 @@ function A.Create()
         local now, duration = R.Now(), R.settings.duration
         local t, remaining = now - (A.started or 0), A.ExpiresAt() - now
         if remaining <= 0 then self:Hide(); return end
-        local alpha = math.min(1, math.max(0, t / .18), math.max(0, remaining / .45))
+        local alpha = A.VisualAlpha(t, remaining)
         self:SetAlpha(alpha)
         f.progress:SetWidth(A.IsHolding() and 498 or math.max(1, 498 * math.min(1, remaining / duration)))
     end)
@@ -204,20 +250,34 @@ function A.Create()
     return f
 end
 
+function A.VisualAlpha(elapsed, remaining)
+    local alpha = math.min(1, math.max(0, elapsed / .18), math.max(0, remaining / .45))
+    if A.currentNode and A.currentNode.live and not A.isTest then
+        alpha = alpha * (.91 + .09 * math.sin(elapsed * math.pi * 2 / 1.8))
+    end
+    return alpha
+end
+
 function A.ApplySettings()
     if not A.frame then return end
     local f, icon = A.frame, R.settings.icon
-    f:SetScale(R.settings.scale); A.Place()
+    local confirmed = A.currentNode and A.currentNode.live and not A.isTest
+    f:SetScale(R.settings.scale * (confirmed and 1.12 or 1)); A.Place()
+    R.Theme.Frame(f, "header", "panel", "gold")
+    local crest = R.Theme.icons[R.Theme.current]
+    f.skinMark:SetTexture(crest); f.skinMark:SetShown(crest ~= nil)
     f.iconFrame:SetShown(icon)
+    local width = icon and 380 or 460
     for _, text in ipairs({ f.heading, f.name, f.detail }) do
         local _, _, _, _, y = text:GetPoint(1)
         text:ClearAllPoints(); text:SetPoint("TOPLEFT", icon and 100 or 20, y)
-        text:SetWidth((icon and 380 or 460) - (R.settings.direction and 60 or 0))
     end
-    if f:IsShown() then
-        local _, size = f.name:GetFont()
-        if size then R.Theme.Font(f.name, size) end
-    end
+    f.heading:SetWidth(width - 54); f.name:SetWidth(width); f.detail:SetWidth(width - 120)
+    f.name:SetHeight(confirmed and 36 or 32)
+    R.Theme.Font(f.heading, confirmed and 12 or 10)
+    R.Theme.Font(f.name, confirmed and 32 or 26)
+    if f.name:GetStringWidth() > width then R.Theme.Font(f.name, confirmed and 24 or 19) end
+    for _, line in ipairs(A.nextButton.chevrons) do line:SetColorTexture(unpack(R.Theme.colors.gold)) end
     A.UpdateDynamic()
     A.UpdateControls()
 end
@@ -239,15 +299,13 @@ function A.ShowNode(node, test, silent)
     local f = A.Create()
     -- Keep tests and the movable preview visible above the settings window.
     f:SetFrameStrata(test and "TOOLTIP" or "HIGH")
-    A.currentNode, A.controlsPinned = node, false
+    A.currentNode, A.controlsPinned, A.isTest = node, false, test
     f.heading:SetText(test and R.L.TEST or node.live and R.L.LIVE or R.L.KNOWN)
     f.name:SetText(node.name or R.L.RESOURCE)
     f.icon:SetTexture(node.icon or "Interface\\Icons\\Trade_Herbalism")
     f.detail:SetText(A.unlocked and R.L.DRAG or test and R.L.DEMO_DETAIL
         or R.Number(node.distance) and string.format(R.L.DISTANCE, math.floor(node.distance + .5)) or R.L.UNVERIFIED)
-    -- Shrink only exceptionally long node names; preserve the full string in the label.
-    R.Theme.Font(f.name, 26)
-    if f.name:GetStringWidth() > f.name:GetWidth() then R.Theme.Font(f.name, 19) end
+    A.ApplySettings()
     A.started, A.isTest = R.Now(), test
     A.holdUntil = not test and R.Now() + 1.5 or nil
     A.UpdateDynamic()
