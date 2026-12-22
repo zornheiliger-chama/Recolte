@@ -1,5 +1,19 @@
 # Récolte · Historique
 
+## 0.2.4 bêta · 22 décembre 2026
+
+- Priorité par qualité du matériau principal avant la distance, pour les plantes, minerais et Suivante.
+- Qualités du client, chargement asynchrone, cache et secours pour les matériaux verts classiques ; aucune priorité déduite des prix ou du butin secondaire.
+- Un point connu de meilleure qualité peut remplacer une route de moindre qualité ; la route interrompue reste disponible. Les confirmations réelles gardent la priorité.
+- Nouveau bandeau doré, fonds et emblèmes de faction, nom coloré selon la qualité, flèche pleine et médaillon : dix textures HD transparentes avec filtrage, remplaçant les segments de lignes.
+- Suspension automatique en taxi et autres états de vol identifiables, reprise à l'atterrissage, sans modification du pistage ni de l'activation choisie.
+- Nouveau réglage d'autorisation des alertes en vol, décoché initialement.
+- 410 vérifications fonctionnelles et 411 par édition installable. Éditions FR et EN actualisées.
+
+### English
+
+Primary resource quality now precedes distance, including Next. Higher-quality known locations can interrupt lower-quality routes, while confirmed live resources retain priority. The approved gold/faction banner and filled compass arrow use ten high-resolution transparent textures. Taxi and other detectable flying states automatically pause resource scans and alerts, with monitoring resuming on landing. French and English editions and documentation are updated.
+
 ## 0.2.3 bêta · 22 décembre 2026
 
 - Bouton Suivante dans le bandeau : ignore la cible courante pour cette approche et sélectionne un autre point depuis un contrôle immédiat.

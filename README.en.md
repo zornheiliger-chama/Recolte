@@ -1,6 +1,6 @@
 # Récolte · Gathering Alerts
 
-**WoW Forever 1.60.1 · Interface 16001 · By Chamalla · Version 0.2.3 beta**
+**WoW Forever 1.60.1 · Interface 16001 · By Chamalla · Version 0.2.4 beta**
 
 [Documentation française](README.md)
 
@@ -12,22 +12,27 @@ Récolte displays an upper-screen gathering banner with the resource name, icon,
 
 | Edition | Installable addon | Guide |
 | --- | --- | --- |
-| English | [English ZIP](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.2.3-beta/Recolte_v0.2.3_EN_beta.zip) | [English guide](docs/Recolte_Documentation_v0.2.3_EN_beta.md) |
-| French | [French ZIP](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.2.3-beta/Recolte_v0.2.3_FR_beta.zip) | [Guide FR](docs/Recolte_Documentation_v0.2.3_FR_beta.md) |
+| English | [English ZIP](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.2.4-beta/Recolte_v0.2.4_EN_beta.zip) | [English guide](docs/Recolte_Documentation_v0.2.4_EN_beta.md) |
+| French | [French ZIP](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.2.4-beta/Recolte_v0.2.4_FR_beta.zip) | [Guide FR](docs/Recolte_Documentation_v0.2.4_FR_beta.md) |
 
-[Release and files](https://github.com/zornheiliger-chama/Recolte/releases/tag/v0.2.3-beta). Install one edition: both use the same **Recolte** folder and saved settings. The edition fixes the interface language; resource names supplied by GatherMate2 follow its language. The source checkout follows the game client's language automatically.
+[Release and files](https://github.com/zornheiliger-chama/Recolte/releases/tag/v0.2.4-beta). Install one edition: both use the same **Recolte** folder and saved settings. The edition fixes the interface language; resource names supplied by GatherMate2 follow its language. The source checkout follows the game client's language automatically.
 
 ## Changes
 
+- **Quality before distance**: uncommon herbs and ores before common ones, then the nearest location at the same quality. Black Lotus therefore precedes Dreamfoil. Next respects this order.
+- A higher-quality known location can replace a lower-quality maintained route. Confirmed live resources retain priority.
+- **Approved graphic style**: gold-framed faction banner, quality-coloured name, filled needle and compass using high-resolution transparent, filtered textures.
+- **Automatic flight pause**: no resource alerts or scans during taxi travel or detectable flying states; monitoring resumes on landing.
+
 - **Next** on the banner immediately skips a point whose marker you cannot see on your minimap. Skipped targets stay handled for this approach; with no alternative, the banner closes and chat gives feedback.
-- A **compass medallion centred below the banner**, with a graduated rim and a filled needle, follows its scale and visibility.
+- A **compass medallion centred below the banner**, with a clean rim and a filled needle, follows its scale and visibility.
 - **Alliance / Horde / Sober** skins apply to the banner, buttons and compass, including faction background and emblem.
 - **Larger short-range confirmations** gently pulse on a 1.8-second cycle without replaying the sound. Predictions stay steady.
 
 - At approximately **10 metres**, the current location is considered reached. Its banner closes and another nearby target can take over on the next scan, even before the minimum display time.
 - Each handoff selects from the current snapshot. Out-of-range or filtered locations cannot remain in a stale queue.
 - Reached locations stay suppressed until you move beyond **18 metres** and the repeat cooldown has elapsed.
-- Other known-location replacements respect the minimum display time. A newly detected real resource remains higher priority.
+- Other known-location replacements of equal or lower quality respect the minimum display time. A newly detected real resource remains higher priority.
 - Open the control panel with **right click on the minimap button** or `/recolte`.
 
 ## Control panel
@@ -40,9 +45,9 @@ Récolte displays an upper-screen gathering banner with the resource name, icon,
 | Maintain nearby target | On / off, initially on, until arrival or loss of proximity |
 | Banner size | Slider, 60–160%, default 100% |
 | Herbs and ore | Independent toggles |
-| Alerts in combat and instances | Independent toggles, initially paused |
+| Alerts in combat, instances and flight | Independent toggles, initially paused |
 
-Sound, icon, direction arrow, GatherMate2 filters, tracking linkage, cooldown and banner position are also configurable.
+Sound, icon, direction arrow, GatherMate2 filters, tracking linkage, cooldown and banner position are also configurable. Quality refers to the primary material, not auction value or possible rare bonus loot; unrecognised locations retain neutral priority.
 
 ## Installation
 
@@ -81,11 +86,11 @@ Scanning is requested every **0.10 s**, with at least **0.35 s** between known-l
 
 ## Development and validation
 
-**351 functional checks** pass in French and English using simulated widgets and game APIs, including a pass with GatherMate2 1.52.8's actual iterator code. Packaged editions are also checked with the opposite client language. See [VALIDATION.md](VALIDATION.md).
+**410 functional checks** pass in French and English using simulated widgets and game APIs, including a pass with GatherMate2 1.52.8's actual iterator code. Packaged editions are also checked with the opposite client language. See [VALIDATION.md](VALIDATION.md).
 
 ```sh
 lua tests/run.lua
 python3 scripts/build_release.py
 ```
 
-See the [full guide](docs/Recolte_Documentation_v0.2.3_EN_beta.md) for limitations and in-game checks. Récolte is independent from Atelier. Third-party code and data are not redistributed. The addon does not gather, click, move your character or initiate interactions for you.
+See the [full guide](docs/Recolte_Documentation_v0.2.4_EN_beta.md) for limitations and in-game checks. Récolte is independent from Atelier. Third-party code and data are not redistributed. The addon does not gather, click, move your character or initiate interactions for you.

@@ -1,19 +1,27 @@
-# Validation · Récolte 0.2.3 beta
+# Validation · Récolte 0.2.4 beta
 
 Date: **22 December 2026**. Target: WoW Forever **1.60.1**, interface **16001**.
 
 ## Results / Résultats
 
 - Lua 5.1.5 syntax validation for all addon modules and test files.
-- **351 checks** with a French interface and the installed GatherMate2 1.52.8 iterator code.
-- **351 checks** with an English interface and the same iterator code.
-- **351 checks** using standalone GatherMate2 contract fixtures.
-- **352 checks per packaged edition** with the opposite client language; the additional assertion verifies that the release's language override is respected.
+- **410 checks** with a French interface and the installed GatherMate2 1.52.8 iterator code.
+- **410 checks** with an English interface and the same iterator code.
+- **410 checks** using standalone GatherMate2 contract fixtures.
+- **411 checks per packaged edition** with the opposite client language; the additional assertion verifies that the release's language override is respected.
 - ZIP manifests, source equality except intentional edition metadata, dependency exclusion and SHA-256 checksums verified.
 
 These are the same functional checks in multiple configurations, not additive totals. Widgets and native game APIs are simulated. Loading installed iterator code is not an in-game session.
 
 ## New coverage / Nouveaux contrôles
+
+`tests/priority.lua` checks Black Lotus versus Dreamfoil, Silver/Gold/Truesilver and ore variants, exclusion of bonus loot, client-quality overrides, safe fallback and restricted values, load-event cache refresh, stable quality/distance order, radius and arrival preservation, promotion of a higher-quality location during a maintained route, return to its interrupted route with Next, live confirmation priority, and actual quality propagation through GatherMate2 iterators.
+
+It also checks the HD needle's rotation in the four directions and asset selection. The former banner colour assertions now verify the real faction texture paths, compass skin and emblem.
+
+`tests/flight.lua` checks immediate taxi departure pause, hidden banner and compass, no source scans in flight, manual Next respecting pause, automatic landing resume, preservation of enabled preference, other flying states, explicit flight setting, unavailable or restricted APIs, and continued manual pause after landing.
+
+Ten TGA media files are checked for power-of-two dimensions, 32-bit RGBA format, complete pixel payload and antialiased alpha edges. Installable archives are checked to include every media file exactly. Assets are original vector artwork rasterized with AppKit; no third-party media is bundled. Native glyphs and faction/resource icons are loaded from installed game/dependency textures.
 
 `tests/notification.lua` verifies fresh-snapshot selection by Next, immediate manual handoff before minimum duration and automatic spacing, skip suppression, no-alternative feedback, combat pause preservation, live-target skip cooldown, translated tooltips, and fictional preview handling.
 
@@ -40,6 +48,6 @@ Extract each ZIP into its own temporary directory, then use `RECOLTE_TEST_ADDON=
 
 ## In-game validation / Validation en jeu
 
-The user has tested previous versions. This patch's native rendering and behaviour have not yet been verified in a running game. Confirm Next with multiple nearby nodes and with no alternative, compass appearance and orientation below the banner, Alliance/Horde/Sober alert skins, larger gently pulsing live confirmations, and behaviour at different UI scales. Also check floors, caves, native range, sounds, combat, instances and compatibility with other interfaces.
+The user has tested previous versions. This patch's native rendering and behaviour have not yet been verified in a running game. Confirm higher-quality resource selection and handoff, the texture-based banner and compass at different UI scales, native TGA loading and filtering, faction emblems, and automatic taxi departure/landing behaviour. Also confirm Next, larger gently pulsing live confirmations, floors, caves, native range, sounds, combat, instances and compatibility with other interfaces.
 
 No real client preference, native tracking selection or GatherMate2 data was modified during automated validation. No external detection tool or yellow-dot reader is included. The 0.10-second interval is a polling request and does not guarantee spawn detection in that time.
