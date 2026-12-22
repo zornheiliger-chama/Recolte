@@ -1,80 +1,85 @@
 # Récolte · Alertes
 
-**WoW Forever 1.60.1 · Interface 16001 · Par Chamalla · Version 0.2.1 bêta**
+**WoW Forever 1.60.1 · Interface 16001 · Par Chamalla · Version 0.2.2 bêta**
 
-Récolte affiche une alerte visuelle et sonore pour les métiers de récolte, avec nom, icône et flèche de direction lorsque la position est accessible. L'interface est en français sur un client FR et en anglais sur les autres clients.
+[English documentation](README.en.md)
+
+Récolte affiche un bandeau haut avec nom, icône, son et flèche de direction pour les métiers de récolte.
+
+**Prérequis : installer [GatherMate2](https://www.curseforge.com/wow/addons/gathermate2) ET [GatherMate2_Data](https://www.curseforge.com/wow/addons/gathermate2_data), versions Forever, puis importer les données de plantes et minerais dans `/gathermate`. Installer la DB ne réalise pas l'import. Ces dépendances ne sont pas incluses.**
 
 ## Télécharger
 
-| Fichier | Lien |
+| Édition | Add-on installable | Guide |
+| --- | --- | --- |
+| Française | [ZIP FR](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.2.2-beta/Recolte_v0.2.2_FR_beta.zip) | [Guide FR](docs/Recolte_Documentation_v0.2.2_FR_beta.md) |
+| Anglaise | [ZIP EN](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.2.2-beta/Recolte_v0.2.2_EN_beta.zip) | [English guide](docs/Recolte_Documentation_v0.2.2_EN_beta.md) |
+
+[Version et fichiers](https://github.com/zornheiliger-chama/Recolte/releases/tag/v0.2.2-beta). Choisis une seule édition : elles utilisent le même dossier **Recolte** et les mêmes préférences. L'édition fixe la langue de l'interface ; les noms de ressources fournis par GatherMate2 suivent sa langue.
+
+## Nouveautés
+
+- À environ **10 mètres**, le point est considéré comme atteint : le bandeau disparaît et une autre cible proche peut prendre le relais dès le prochain contrôle, même avant la durée minimale.
+- La sélection utilise les positions du contrôle courant. Un point disparu du rayon ou filtré ne reste pas dans une file d'attente.
+- Un point atteint reste ignoré jusqu'à un éloignement au-delà de **18 mètres** et l'expiration du délai de répétition.
+- Les autres changements de prédiction respectent la durée minimale. Une détection réelle reste prioritaire.
+- Panneau de commande accessible par **clic droit sur la mini-carte** ou `/recolte`.
+
+## Panneau de commande
+
+| Paramètre | Choix |
 | --- | --- |
-| Add-on installable, FR et EN dans le même package | [Recolte_v0.2.1_beta.zip](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.2.1-beta/Recolte_v0.2.1_beta.zip) |
-| Guide complet | [Recolte_Documentation_v0.2.1_beta.md](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.2.1-beta/Recolte_Documentation_v0.2.1_beta.md) |
-| Notes de version | [Release v0.2.1-beta](https://github.com/zornheiliger-chama/Recolte/releases/tag/v0.2.1-beta) |
+| Skin du bandeau | Sobre, Alliance, Horde |
+| Rayon des emplacements connus | Curseur de 20 à 200 m, initialement 80 m |
+| Durée minimale du bandeau | Curseur de 2 à 60 s, initialement 6 s, sauf arrivée ou détection réelle prioritaire |
+| Maintien de la cible proche | Oui / non, activé initialement, jusqu'à l'arrivée ou la perte de proximité |
+| Taille du bandeau | Curseur de 60 à 160 %, initialement 100 % |
+| Plantes et minerais | Activables séparément |
+| Alertes en combat et en instance | Activables séparément, suspendues initialement |
 
-## Fonctions
-
-- Bandeau placé en haut de l'écran, avec nom et icône de la ressource.
-- Flèche relative à l'orientation du personnage si une position exploitable est disponible.
-- Affichage de six secondes minimum, prolongeable tant que la cible reste suivie à proximité.
-- Croix pour fermer seulement la notification et œil pour activer ou suspendre Récolte.
-- Bouton de mini-carte avec liaison facultative au pistage du jeu.
-- Sons, position, taille, durée, filtres et thèmes Sobre / Alliance / Horde réglables.
-- Emplacements connus issus de GatherMate2 et mode expérimental d'interaction à courte portée, distingués à l'écran.
+Sons, flèche, icône, filtres GatherMate2, liaison au pistage, délai de répétition et position restent réglables.
 
 ## Installation
 
-1. Installe [GatherMate2](https://www.curseforge.com/wow/addons/gathermate2) et [GatherMate2_Data](https://www.curseforge.com/wow/addons/gathermate2_data), versions Forever.
-2. Télécharge le ZIP nommé ci-dessus et décompresse-le. Les archives de code source générées automatiquement par GitHub contiennent aussi le projet de développement.
-3. Copie uniquement le dossier **Recolte** dans `World of Warcraft/_forever_/Interface/AddOns/`.
-4. Ferme et relance le jeu pour charger le nouvel add-on, puis active Récolte dans la liste des add-ons.
-5. Dans `/gathermate`, importe les données Forever de plantes et minerais. L'installation du module Data ne réalise pas cet import.
-6. Ouvre `/recolte`, puis clique **Tester l'alerte**.
-7. Pour essayer la détection réelle à courte portée, clique **Activer la proximité**, hors combat. **Rétablir l'interaction** permet de restaurer les paramètres précédents restés inchangés.
+1. Installe et active les **deux dépendances**, puis importe la DB Forever dans GatherMate2.
+2. Télécharge un ZIP **FR ou EN** ci-dessus. Les archives « Source code » de GitHub contiennent le projet de développement.
+3. Ferme WoW et copie uniquement son dossier **Recolte** dans `World of Warcraft/_forever_/Interface/AddOns/`, en remplaçant l'ancien.
+4. Relance le jeu et ouvre `/recolte`, puis **Tester l'alerte**.
+5. Pour le mode expérimental d'interaction, clique **Activer la proximité**, hors combat. **Rétablir l'interaction** restaure les préférences précédentes restées inchangées.
 
-Lors d'une mise à jour, remplace le dossier `Recolte`. Les préférences sont conservées ; l'ancienne durée par défaut de quatre secondes passe à six secondes.
+Les préférences sont conservées lors des mises à jour et du changement d'édition.
 
-## Commandes et contrôles
+## Contrôles
 
 | Action | Résultat |
 | --- | --- |
-| `/recolte` ou `/rcl` | Ouvrir les réglages |
-| `/recolte test` | Aperçu fictif |
-| `/recolte move` | Déplacer ou verrouiller le bandeau |
-| `/recolte on` / `/recolte off` | Activer / suspendre les alertes |
-| `/recolte diag` | Diagnostic |
 | Mini-carte ou œil : clic gauche | Activer / suspendre Récolte |
-| Mini-carte ou œil : clic droit | Réglages |
-| Croix | Fermer la notification courante |
+| Mini-carte ou œil : clic droit | Ouvrir les réglages |
+| Mini-carte : glisser | Déplacer le bouton |
+| Croix | Fermer seulement la notification courante |
+| `/recolte` ou `/rcl` | Panneau de commande |
+| `/recolte test` | Aperçu fictif |
+| `/recolte move` | Déplacer / verrouiller le bandeau |
+| `/recolte on` / `/recolte off` | Activer / suspendre |
+| `/recolte diag` | Diagnostic |
 
-## Ce que l'alerte détecte
+## Ce que l'alerte indique
 
-**Emplacement connu à proximité** : une position enregistrée ou importée dans GatherMate2. Elle ne confirme pas la présence actuelle de la ressource.
+**Emplacement connu à proximité** : position enregistrée ou importée dans GatherMate2, avec présence actuelle non vérifiée.
 
-**Ressource détectée à proximité** : une cible d'interaction native actuellement identifiable comme plante ou minerai. Sa portée est inférieure à celle de la mini-carte et dépend du terrain et de ce que le client expose. Ce mode reste expérimental.
+**Ressource détectée à proximité** : cible native d'interaction actuellement identifiable comme plante ou minerai. Sa portée dépend du terrain et des informations exposées par le client. Ce mode est expérimental.
 
-Récolte ne lit pas les points jaunes natifs de la mini-carte et n'annonce pas chacune de leurs apparitions. Il ne récolte, ne clique, ne déplace le personnage et ne déclenche aucune interaction à ta place.
+Récolte ne lit pas les points jaunes natifs de la mini-carte. La flèche et l'arrivée à 10 m utilisent uniquement une position exploitable. Pour une cible réelle sans position accessible, aucune distance n'est inventée : son maintien prend fin à la perte de la cible native ou à la fermeture manuelle. Les distances sont horizontales, sans calcul de chemin ni d'étage.
 
-Le [guide complet](docs/Recolte_Documentation_v0.2.1_beta.md) précise les modes, les réglages d'interaction, les limitations et les étapes de test.
+Le contrôle est demandé toutes les **0,10 s**, avec un intervalle de **0,35 s** entre deux alertes de positions connues. Cela ne garantit pas la détection d'une apparition dans ces délais.
 
-## Validation
+## Développement et validation
 
-**242 vérifications fonctionnelles** passent en français et en anglais, avec des API et widgets simulés, dont une passe utilisant les itérateurs réels de GatherMate2 1.52.8. Le comportement natif, le rendu et la portée restent à confirmer en jeu. Voir [VALIDATION.md](VALIDATION.md).
-
-Avec Lua 5.1, depuis la racine du projet :
+**285 vérifications fonctionnelles** passent en FR et EN avec les API et widgets simulés, dont une passe avec les itérateurs réels de GatherMate2 1.52.8. Les éditions distribuées sont aussi vérifiées sur un client de langue opposée. Voir [VALIDATION.md](VALIDATION.md).
 
 ```sh
 lua tests/run.lua
+python3 scripts/build_release.py
 ```
 
-Les détails d'exécution et le test facultatif avec une installation GatherMate2 figurent dans le rapport de validation.
-
-## English quick start
-
-Download the named ZIP from the release, copy its **Recolte** folder into `_forever_/Interface/AddOns/`, restart WoW, import Forever gathering data through GatherMate2, then open `/recolte`. Both French and English interfaces are included in the same package.
-
-Known-location alerts are predictions from stored positions. The experimental proximity mode uses the native interaction target and does not read yellow minimap dots. The direction arrow is shown only when usable position data is available. The banner stays for at least six seconds and can remain visible while its target is followed nearby.
-
-## Projet
-
-Récolte est indépendant d'Atelier. GatherMate2, ses bibliothèques et ses données ne sont pas redistribués dans ce dépôt. Les versions publiées et le [journal des modifications](CHANGELOG.md) sont conservés pour suivre l'évolution de la bêta.
+Le [guide complet](docs/Recolte_Documentation_v0.2.2_FR_beta.md) décrit les limites et les tests en jeu. Récolte est indépendant d'Atelier. Aucun code ni base de données tiers n'est redistribué. Récolte ne récolte, ne clique, ne déplace le personnage et ne déclenche aucune interaction à ta place.
