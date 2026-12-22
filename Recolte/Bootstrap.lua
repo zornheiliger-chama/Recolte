@@ -9,6 +9,9 @@ function R.Scan(manual)
     if not s.enabled then R.Alert.Hide(); R.SetStatus("PAUSED"); return end
     if s.pauseCombat and R.Call(InCombatLockdown) then R.Alert.Hide(); R.SetStatus("PAUSED_COMBAT"); return end
     if s.pauseInstance and R.Call(IsInInstance) then R.Alert.Hide(); R.SetStatus("PAUSED_INSTANCE"); return end
+    if s.pauseFlight and (R.Call(UnitOnTaxi, "player") == true or R.Call(IsFlying) == true) then
+        R.Alert.Hide(); R.SetStatus("PAUSED_FLIGHT"); return
+    end
     if R.Call(UnitIsDeadOrGhost, "player") then R.Alert.Hide(); R.SetStatus("PAUSED_DEAD"); return end
     if R.Alert.unlocked then return end
     local liveOK, live = pcall(R.Live.Pending)
@@ -30,7 +33,7 @@ function R.Scan(manual)
     local nearby = 0
     for _, node in ipairs(nodes) do if node.distance <= s.radius then nearby = nearby + 1 end end
     R.SetStatus(status, count, nearby)
-    local chosen = R.Engine.Evaluate(nodes, R.Now(), R.Alert.CanShowKnown(), manual == true)
+    local chosen = R.Engine.Evaluate(nodes, R.Now(), R.Alert.CanShowKnown(), manual == true, R.Alert.PriorityTarget())
     if chosen then R.Alert.ShowNode(chosen) end
 end
 
@@ -66,12 +69,18 @@ frame:RegisterEvent("DISPLAY_SIZE_CHANGED")
 frame:RegisterEvent("UI_SCALE_CHANGED")
 frame:RegisterEvent("MINIMAP_UPDATE_TRACKING")
 frame:RegisterEvent("PLAYER_SOFT_INTERACT_CHANGED")
-frame:SetScript("OnEvent", function(_, event, name)
+frame:RegisterEvent("GET_ITEM_INFO_RECEIVED")
+frame:RegisterEvent("ITEM_DATA_LOAD_RESULT")
+frame:RegisterEvent("PLAYER_CONTROL_LOST")
+frame:RegisterEvent("PLAYER_CONTROL_GAINED")
+frame:SetScript("OnEvent", function(_, event, name, success)
     if event == "ADDON_LOADED" then
         if name == addonName then R.Initialize() end
     elseif event == "PLAYER_LOGIN" then R.Initialize(); R.Minimap.Create()
     elseif R.initialized then
-        if event == "PLAYER_SOFT_INTERACT_CHANGED" then R.Scan()
+        if event == "GET_ITEM_INFO_RECEIVED" or event == "ITEM_DATA_LOAD_RESULT" then
+            if R.Priority.Loaded(name, success) then R.scanElapsed = 1 end
+        elseif event == "PLAYER_SOFT_INTERACT_CHANGED" or event == "PLAYER_CONTROL_LOST" or event == "PLAYER_CONTROL_GAINED" then R.Scan()
         elseif event == "MINIMAP_UPDATE_TRACKING" then
             R.Tracking.Active(); R.Scan(); R.Minimap.Update()
             if R.status.key == "NO_TRACKING" then R.Alert.Hide(true) end

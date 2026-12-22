@@ -58,10 +58,11 @@ function V.Read()
     local guid = R.Call(UnitGUID, "softinteract")
     if type(guid) ~= "string" then guid = nil end
     local icon = id and gm and gm.nodeTextures and gm.nodeTextures[kind] and gm.nodeTextures[kind][id]
+    local quality, itemID = R.Priority.Quality(kind, id)
     return { key = "live:" .. (guid or kind .. ":" .. (foundName or "?")), guid = guid,
         name = foundName or (kind == "Mining" and R.L.ORE_NEAR or R.L.HERB_NEAR), kind = kind,
         icon = icon or (kind == "Mining" and "Interface\\Icons\\Trade_Mining" or "Interface\\Icons\\Trade_Herbalism"),
-        live = true, unit = "softinteract" }
+        live = true, unit = "softinteract", nodeID = id, quality = quality, itemID = itemID }
 end
 
 function V.Pending()

@@ -20,7 +20,7 @@ function E.Skip(key, now)
 end
 
 -- Selection and cooldowns are independent of UI and game APIs.
-function E.Evaluate(nodes, now, canShow, manual)
+function E.Evaluate(nodes, now, canShow, manual, current)
     local settings, chosen, seen = R.settings, nil, {}
     for _, node in ipairs(nodes) do
         if type(node.key) == "string" and R.Number(node.distance) and node.distance >= 0 then
@@ -35,7 +35,7 @@ function E.Evaluate(nodes, now, canShow, manual)
             if node.distance <= settings.radius then s.inside = true
             elseif node.distance > settings.radius + 12 then s.inside, s.announced = false, false end
             if node.distance <= settings.radius and not s.arrived and not s.announced and now - s.last >= settings.cooldown then
-                if not chosen or node.distance < chosen.distance or (node.distance == chosen.distance and node.key < chosen.key) then chosen = node end
+                if R.Priority.Before(node, chosen) then chosen = node end
             end
         end
     end
@@ -43,7 +43,14 @@ function E.Evaluate(nodes, now, canShow, manual)
         if not seen[key] then s.inside, s.announced = false, false end
         if now - (s.seen or now) > math.max(1800, settings.cooldown * 2) then E.states[key] = nil end
     end
-    if not chosen or not canShow or (not manual and now - E.lastAlert < (R.alertSpacing or .35)) then return nil end
+    local promotes = chosen and current and not current.live and current.key ~= chosen.key
+        and R.Priority.Rank(chosen) > R.Priority.Rank(current)
+    if not chosen or (not canShow and not promotes) or (not manual and now - E.lastAlert < (R.alertSpacing or .35)) then return nil end
+    if promotes and E.states[current.key] then
+        -- A lower-quality route interrupted by a better resource is deferred,
+        -- not dismissed. It can be offered again after the priority target.
+        E.states[current.key].announced, E.states[current.key].last = false, -math.huge
+    end
     -- Only the displayed target is consumed. Every handoff selects from the
     -- current snapshot, so departed or filtered points cannot form a stale queue.
     local state = E.states[chosen.key]

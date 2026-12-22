@@ -17,9 +17,9 @@ function A.Place()
     local w, h = UIParent:GetWidth(), UIParent:GetHeight()
     local scale = f:GetScale()
     local x, y = (R.settings.posX or .5) * w, (R.settings.posY or .84) * h
-    local bottom = (54 + (R.settings.direction and 120 or 0)) * scale + 12
-    x = math.max(250 * scale + 12, math.min(w - 250 * scale - 12, x))
-    y = math.max(bottom, math.min(h - 54 * scale - 12, y))
+    local bottom = (56 + (R.settings.direction and 132 or 0)) * scale + 12
+    x = math.max(280 * scale + 12, math.min(w - 280 * scale - 12, x))
+    y = math.max(bottom, math.min(h - 56 * scale - 12, y))
     -- SetPoint offsets are measured in the alert's local units, not its parent's.
     f:ClearAllPoints(); f:SetPoint("CENTER", UIParent, "BOTTOMLEFT", x / scale, y / scale)
 end
@@ -56,7 +56,8 @@ function A.RefreshPresence(nodes, live)
     else
         for _, node in ipairs(nodes or {}) do
             if node.key == current.key and R.Number(node.distance) and node.distance <= R.settings.radius + 12 then
-                current.distance = node.distance; distance = node.distance; present = true; break
+                current.distance, current.quality, current.itemID = node.distance, node.quality, node.itemID
+                distance = node.distance; present = true; break
             end
         end
     end
@@ -102,7 +103,8 @@ function A.CreateNext(parent)
     local b = CreateFrame("Button", nil, parent, "BackdropTemplate")
     A.nextButton = b
     b:SetPoint("BOTTOMRIGHT", -12, 10); b:SetSize(104, 26)
-    R.Theme.Frame(b, "button", "button", "gold")
+    b.art = b:CreateTexture(nil, "BACKGROUND"); b.art:SetAllPoints(b)
+    R.Theme.Asset(b.art, "Button")
     b.text = b:CreateFontString(nil, "OVERLAY")
     R.Theme.Font(b.text, 12); R.Theme.Text(b.text, "text")
     b.text:SetPoint("CENTER", -9, 0); b.text:SetText(R.L.NEXT)
@@ -144,7 +146,8 @@ function A.CreateControls()
         local b = CreateFrame("Button", nil, controls, "BackdropTemplate")
         b:SetPoint("TOPLEFT", x, 0); b:SetSize(24, 24); b:EnableMouse(true)
         b:RegisterForClicks("LeftButtonUp", "RightButtonUp")
-        R.Theme.Frame(b, "button", "button")
+        b.art = b:CreateTexture(nil, "BACKGROUND"); b.art:SetAllPoints(b)
+        R.Theme.Asset(b.art, "Control")
         b.lines = {}
         local points = eye and {
             { -7, 0, -4, 4 }, { -4, 4, 0, 5 }, { 0, 5, 4, 4 }, { 4, 4, 7, 0 },
@@ -190,7 +193,7 @@ function A.UpdateControls()
     local f, controls = A.frame, A.controls
     controls:SetScale(f:GetScale())
     controls:SetFrameStrata(f:GetFrameStrata()); controls:SetFrameLevel(f:GetFrameLevel() + 10)
-    controls:ClearAllPoints(); controls:SetPoint("TOPRIGHT", f, "TOPRIGHT", -8, -7)
+    controls:ClearAllPoints(); controls:SetPoint("TOPRIGHT", f, "TOPRIGHT", -14, -12)
     local eyeColor = R.settings.enabled and R.Theme.colors.gold or R.Theme.colors.muted
     for _, line in ipairs(A.eyeButton.lines) do line:SetColorTexture(unpack(eyeColor)) end
     A.eyeButton.slash:SetColorTexture(unpack(R.Theme.colors.red)); A.eyeButton.slash:SetShown(not R.settings.enabled)
@@ -204,30 +207,34 @@ function A.Create()
     local T = R.Theme
     local f = CreateFrame("Frame", "RecolteAlertFrame", UIParent, "BackdropTemplate")
     A.frame = f
-    f:SetSize(500, 108); f:SetFrameStrata("HIGH"); f:SetClampedToScreen(true)
+    f:SetSize(560, 112); f:SetFrameStrata("HIGH"); f:SetClampedToScreen(true)
     f:SetMovable(true); f:EnableMouse(false); f:RegisterForDrag("LeftButton")
-    T.Frame(f, "header", "panel", "gold")
+    f.background = f:CreateTexture(nil, "BACKGROUND"); f.background:SetAllPoints(f)
+    -- The power-of-two 2048x512 texture contains an undistorted 5:1 banner.
+    f.background:SetTexCoord(0, 1, .1, .9); T.Asset(f.background, "Banner", true)
     f.skinMark = f:CreateTexture(nil, "ARTWORK")
-    f.skinMark:SetPoint("RIGHT", -18, 3); f.skinMark:SetSize(82, 82); f.skinMark:SetAlpha(.16)
-    f.accent = f:CreateTexture(nil, "OVERLAY"); f.accent:SetColorTexture(1, 1, 1, 1)
-    f.accent:SetPoint("TOPLEFT", 5, -4); f.accent:SetSize(490, 3); T.Texture(f.accent, "accent")
+    f.skinMark:SetPoint("LEFT", 21, 4); f.skinMark:SetSize(38, 48)
+    f.soberMark = f:CreateFontString(nil, "OVERLAY"); T.Font(f.soberMark, 32); T.Text(f.soberMark, "gold")
+    f.soberMark:SetPoint("LEFT", 29, 4); f.soberMark:SetText("R")
     f.iconFrame = CreateFrame("Frame", nil, f, "BackdropTemplate")
-    f.iconFrame:SetPoint("LEFT", 16, 0); f.iconFrame:SetSize(66, 66); T.Frame(f.iconFrame, "field", "field", "gold")
+    f.iconFrame:SetPoint("LEFT", 78, 0); f.iconFrame:SetSize(70, 70)
     f.icon = f.iconFrame:CreateTexture(nil, "ARTWORK")
-    f.icon:SetPoint("TOPLEFT", 4, -4); f.icon:SetPoint("BOTTOMRIGHT", -4, 4); f.icon:SetTexCoord(.04, .96, .04, .96)
+    f.icon:SetPoint("TOPLEFT", 6, -6); f.icon:SetPoint("BOTTOMRIGHT", -6, 6); f.icon:SetTexCoord(.04, .96, .04, .96)
+    f.iconBorder = f.iconFrame:CreateTexture(nil, "OVERLAY"); f.iconBorder:SetAllPoints(f.iconFrame)
+    T.Asset(f.iconBorder, "IconFrame")
     local function label(size, role)
         local text = f:CreateFontString(nil, "OVERLAY"); T.Font(text, size); T.Text(text, role)
         text:SetJustifyH("LEFT"); text:SetWordWrap(false)
         return text
     end
-    f.heading = label(10, "gold"); f.heading:SetPoint("TOPLEFT", 100, -18); f.heading:SetWidth(380)
-    f.name = label(26, "text"); f.name:SetPoint("TOPLEFT", 100, -37); f.name:SetSize(380, 32)
-    f.detail = label(12, "muted"); f.detail:SetPoint("TOPLEFT", 100, -76); f.detail:SetWidth(380)
+    f.heading = label(10, "gold"); f.heading:SetPoint("TOPLEFT", 166, -19); f.heading:SetWidth(310)
+    f.name = label(26, "text"); f.name:SetPoint("TOPLEFT", 166, -39); f.name:SetSize(374, 32)
+    f.detail = label(12, "muted"); f.detail:SetPoint("TOPLEFT", 166, -82); f.detail:SetWidth(254)
     f.direction = R.Direction.Create(f)
     A.CreateControls()
     A.CreateNext(f)
     f.progress = f:CreateTexture(nil, "OVERLAY"); f.progress:SetColorTexture(1, 1, 1, 1)
-    T.Texture(f.progress, "accent"); f.progress:SetPoint("BOTTOMLEFT", 1, 1); f.progress:SetHeight(2)
+    T.Texture(f.progress, "gold"); f.progress:SetPoint("BOTTOMLEFT", 74, 8); f.progress:SetHeight(1.5)
     f:SetScript("OnDragStart", function(self) if A.unlocked then self:StartMoving() end end)
     f:SetScript("OnDragStop", function(self) self:StopMovingOrSizing(); A.SavePosition() end)
     f:SetScript("OnShow", A.UpdateControls)
@@ -238,13 +245,13 @@ function A.Create()
     f:SetScript("OnUpdate", function(self, elapsed)
         A.directionElapsed = (A.directionElapsed or 0) + (elapsed or .05)
         if A.directionElapsed >= .05 then A.directionElapsed = 0; A.UpdateDynamic() end
-        if A.unlocked then self:SetAlpha(1); f.progress:SetWidth(498); return end
+        if A.unlocked then self:SetAlpha(1); f.progress:SetWidth(472); return end
         local now, duration = R.Now(), R.settings.duration
         local t, remaining = now - (A.started or 0), A.ExpiresAt() - now
         if remaining <= 0 then self:Hide(); return end
         local alpha = A.VisualAlpha(t, remaining)
         self:SetAlpha(alpha)
-        f.progress:SetWidth(A.IsHolding() and 498 or math.max(1, 498 * math.min(1, remaining / duration)))
+        f.progress:SetWidth(A.IsHolding() and 472 or math.max(1, 472 * math.min(1, remaining / duration)))
     end)
     f:Hide(); A.ApplySettings()
     return f
@@ -263,20 +270,22 @@ function A.ApplySettings()
     local f, icon = A.frame, R.settings.icon
     local confirmed = A.currentNode and A.currentNode.live and not A.isTest
     f:SetScale(R.settings.scale * (confirmed and 1.12 or 1)); A.Place()
-    R.Theme.Frame(f, "header", "panel", "gold")
     local crest = R.Theme.icons[R.Theme.current]
     f.skinMark:SetTexture(crest); f.skinMark:SetShown(crest ~= nil)
+    f.soberMark:SetShown(crest == nil)
     f.iconFrame:SetShown(icon)
-    local width = icon and 380 or 460
+    local start = icon and 166 or 84
+    local width = 540 - start
     for _, text in ipairs({ f.heading, f.name, f.detail }) do
         local _, _, _, _, y = text:GetPoint(1)
-        text:ClearAllPoints(); text:SetPoint("TOPLEFT", icon and 100 or 20, y)
+        text:ClearAllPoints(); text:SetPoint("TOPLEFT", start, y)
     end
     f.heading:SetWidth(width - 54); f.name:SetWidth(width); f.detail:SetWidth(width - 120)
     f.name:SetHeight(confirmed and 36 or 32)
     R.Theme.Font(f.heading, confirmed and 12 or 10)
     R.Theme.Font(f.name, confirmed and 32 or 26)
     if f.name:GetStringWidth() > width then R.Theme.Font(f.name, confirmed and 24 or 19) end
+    if A.currentNode then f.name:SetTextColor(R.Priority.Color(A.currentNode)) end
     for _, line in ipairs(A.nextButton.chevrons) do line:SetColorTexture(unpack(R.Theme.colors.gold)) end
     A.UpdateDynamic()
     A.UpdateControls()
@@ -285,6 +294,7 @@ end
 function A.UpdateDynamic()
     if not A.frame or not A.currentNode then return end
     local node, f = A.currentNode, A.frame
+    f.name:SetTextColor(R.Priority.Color(node))
     local distance = R.Direction.Update(f.direction, node)
     if A.unlocked then f.detail:SetText(R.L.DRAG)
     elseif A.isTest then f.detail:SetText(R.L.DEMO_DETAIL)
@@ -325,6 +335,11 @@ function A.CanShowKnown()
     if not A.frame or not A.frame:IsShown() then return true end
     if R.Now() >= A.ExpiresAt() then A.frame:Hide(); return true end
     return false
+end
+function A.PriorityTarget()
+    if A.unlocked or A.isTest or not A.frame or not A.frame:IsShown() then return nil end
+    local node = A.currentNode
+    if node and not node.live then return node end
 end
 function A.Hide(force)
     if A.frame and not A.unlocked and (force or not A.isTest) then A.frame:Hide() end

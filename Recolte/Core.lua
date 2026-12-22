@@ -1,10 +1,10 @@
 local addonName, R = ...
-R.name, R.version, R.author = addonName, "0.2.3-beta", "Chamalla"
+R.name, R.version, R.author = addonName, "0.2.4-beta", "Chamalla"
 R.scanInterval, R.alertSpacing = .10, .35
 R.arrivalRadius, R.arrivalRelease = 10, 18
 R.defaults = {
     enabled = true, herbs = true, ore = true, sound = true, icon = true, direction = true, liveEnabled = true, keepVisible = true,
-    pauseCombat = true, pauseInstance = true, trackingOnly = true, respectFilters = true, linkTracking = true,
+    pauseCombat = true, pauseInstance = true, pauseFlight = true, trackingOnly = true, respectFilters = true, linkTracking = true,
     radius = 80, duration = 6, cooldown = 180, scale = 1, theme = "Sobre", soundChoice = "ping",
 }
 R.bounds = { radius = { 20, 200 }, duration = { 2, 60 }, cooldown = { 30, 600 }, scale = { .6, 1.6 } }

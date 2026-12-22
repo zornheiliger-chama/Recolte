@@ -1,6 +1,7 @@
 local _, R = ...
 local T = { widgets = setmetatable({}, { __mode = "k" }), colors = {}, current = "Alliance" }
 R.Theme = T
+T.assetRoot = "Interface\\AddOns\\" .. R.name .. "\\Media\\"
 
 T.icons = {
     Alliance = "Interface\\ICONS\\INV_SideTab_Honor_Alliance_c60",
@@ -83,7 +84,14 @@ local function Paint(widget, entry)
         widget:SetTexture(entry.horizontal and not modern and T.media.slider or "Interface\\Buttons\\WHITE8X8")
         widget:SetSize(entry.horizontal and (modern and 12 or 28) or 10, entry.horizontal and (modern and 18 or 22) or 28)
         widget:SetVertexColor(unpack(T.colors.gold))
+    elseif entry.kind == "asset" then
+        widget:SetTexture(T.assetRoot .. entry.name .. (entry.themed and T.current or "") .. ".tga", "CLAMP", "CLAMP", "TRILINEAR")
+        widget:SetVertexColor(1, 1, 1, 1)
     end
+end
+function T.Asset(widget, name, themed)
+    local entry = { kind = "asset", name = name, themed = not not themed }
+    T.widgets[widget] = entry; Paint(widget, entry)
 end
 
 function T.Frame(widget, role, style, border)

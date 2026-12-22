@@ -52,9 +52,11 @@ function S.Snapshot()
                     local dx, dy = (nx - x) * width * .9144, (ny - y) * height * .9144
                     local texture = gm.nodeTextures and gm.nodeTextures[kind] and gm.nodeTextures[kind][nodeID]
                     local name = R.Call(gm.GetNameForNode, gm, kind, nodeID)
+                    local quality, itemID = R.Priority.Quality(kind, nodeID)
                     list[#list + 1] = {
                         key = tostring(zone) .. ":" .. kind .. ":" .. tostring(coord), zone = zone,
-                        kind = kind, nodeID = nodeID, name = type(name) == "string" and name or R.L.RESOURCE,
+                        kind = kind, nodeID = nodeID, quality = quality, itemID = itemID,
+                        name = type(name) == "string" and name or R.L.RESOURCE,
                         icon = texture or (kind == "Mining" and "Interface\\Icons\\Trade_Mining" or "Interface\\Icons\\Trade_Herbalism"),
                         distance = math.sqrt(dx * dx + dy * dy), dx = dx, dy = dy, x = nx, y = ny,
                     }
