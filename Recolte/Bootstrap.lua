@@ -1,0 +1,100 @@
+local addonName, R = ...
+local frame = CreateFrame("Frame")
+R.eventFrame = frame
+
+function R.Scan()
+    if not R.settings then return end
+    R.Alert.sourcePresent = false
+    local s = R.settings
+    if not s.enabled then R.Alert.Hide(); R.SetStatus("PAUSED"); return end
+    if s.pauseCombat and R.Call(InCombatLockdown) then R.Alert.Hide(); R.SetStatus("PAUSED_COMBAT"); return end
+    if s.pauseInstance and R.Call(IsInInstance) then R.Alert.Hide(); R.SetStatus("PAUSED_INSTANCE"); return end
+    if R.Call(UnitIsDeadOrGhost, "player") then R.Alert.Hide(); R.SetStatus("PAUSED_DEAD"); return end
+    if R.Alert.unlocked then return end
+    local liveOK, live = pcall(R.Live.Pending)
+    if not liveOK then R.lastLiveError = type(live) == "string" and R.Plain(live) and live or "Unavailable live data"
+    else
+        R.lastLiveError = nil
+        if live and not (R.Alert.frame and R.Alert.frame:IsShown() and R.Alert.isTest) then
+            R.Alert.ShowNode(live); R.Live.Mark(live)
+        end
+    end
+    local ok, nodes, status, count = pcall(R.Source.Snapshot)
+    R.Alert.RefreshPresence(ok and nodes or nil, liveOK and R.Live.lastRead or nil)
+    if not ok then
+        R.lastError = R.Plain(nodes) and type(nodes) == "string" and nodes or "Restricted or unknown source error"
+        R.SetStatus("ERROR"); return
+    end
+    R.lastError = nil
+    if not nodes then R.SetStatus(status); return end
+    local nearby = 0
+    for _, node in ipairs(nodes) do if node.distance <= s.radius then nearby = nearby + 1 end end
+    R.SetStatus(status, count, nearby)
+    local chosen = R.Engine.Evaluate(nodes, R.Now(), R.Alert.CanShowKnown())
+    if chosen then R.Alert.ShowNode(chosen) end
+end
+
+function R.Diagnostic()
+    local gm, build = R.Source.GetGatherMate(), { R.Call(GetBuildInfo) }
+    R.Print("v" .. R.version .. " | client " .. tostring(build[1]) .. " | interface " .. tostring(build[4]))
+    R.Print("GatherMate2: " .. tostring(gm ~= nil) .. " | " .. R.StatusText())
+    R.Print("radius=" .. tostring(R.settings.radius) .. " m | tracking=" .. tostring(R.settings.trackingOnly)
+        .. " | filters=" .. tostring(R.settings.respectFilters) .. " | enabled=" .. tostring(R.settings.enabled)
+        .. " | linked=" .. tostring(R.settings.linkTracking))
+    if R.lastError then R.Print(R.lastError) end
+    local interact = C_CVar and R.Call(C_CVar.GetCVar, "SoftTargetInteract")
+    R.Print("live=" .. tostring(R.settings.liveEnabled) .. " | interaction=" .. tostring(interact) .. " | interval=" .. tostring(R.scanInterval))
+    if R.lastLiveError then R.Print(R.lastLiveError) end
+end
+
+function R.Initialize()
+    if R.initialized then return end
+    RecolteDB = type(RecolteDB) == "table" and RecolteDB or {}
+    RecolteDB.schema = 1; RecolteDB.settings = R.Validate(RecolteDB.settings)
+    R.settings, R.initialized = RecolteDB.settings, true
+    R.Theme.Initialize()
+    R.Minimap.Create()
+    R.scanElapsed = 1
+    R.Print(R.L.READY)
+end
+
+frame:RegisterEvent("ADDON_LOADED")
+frame:RegisterEvent("PLAYER_LOGIN")
+frame:RegisterEvent("PLAYER_ENTERING_WORLD")
+frame:RegisterEvent("ZONE_CHANGED_NEW_AREA")
+frame:RegisterEvent("DISPLAY_SIZE_CHANGED")
+frame:RegisterEvent("UI_SCALE_CHANGED")
+frame:RegisterEvent("MINIMAP_UPDATE_TRACKING")
+frame:RegisterEvent("PLAYER_SOFT_INTERACT_CHANGED")
+frame:SetScript("OnEvent", function(_, event, name)
+    if event == "ADDON_LOADED" then
+        if name == addonName then R.Initialize() end
+    elseif event == "PLAYER_LOGIN" then R.Initialize(); R.Minimap.Create()
+    elseif R.initialized then
+        if event == "PLAYER_SOFT_INTERACT_CHANGED" then R.Scan()
+        elseif event == "MINIMAP_UPDATE_TRACKING" then
+            R.Tracking.Active(); R.Scan(); R.Minimap.Update()
+            if R.status.key == "NO_TRACKING" then R.Alert.Hide(true) end
+        elseif event == "DISPLAY_SIZE_CHANGED" or event == "UI_SCALE_CHANGED" then R.Alert.Place(); R.Minimap.Place()
+        else R.Engine.LeaveAll(); R.Alert.Hide(true); R.Minimap.Create(); R.scanElapsed = 1 end
+    end
+end)
+frame:SetScript("OnUpdate", function(_, elapsed)
+    if not R.initialized then return end
+    R.scanElapsed = (R.scanElapsed or 0) + elapsed
+    if R.scanElapsed >= R.scanInterval then R.scanElapsed = 0; R.Scan() end
+end)
+
+SLASH_RECOLTE1, SLASH_RECOLTE2 = "/recolte", "/rcl"
+SlashCmdList.RECOLTE = function(text)
+    if not R.initialized then R.Initialize() end
+    local command = (text or ""):lower():match("^%s*(%S+)") or ""
+    if command == "test" then R.Alert.Test()
+    elseif command == "move" or command == "deplacer" then R.Alert.ToggleMove()
+    elseif command == "diag" then R.Scan(); R.Diagnostic()
+    elseif command == "interact" or command == "proximite" then R.Live.Setup()
+    elseif command == "on" or command == "off" then
+        R.SetEnabled(command == "on"); R.Print(R.StatusText())
+    else R.Options.Toggle() end
+end
+function Recolte_OnAddonCompartmentClick() R.Options.Toggle() end
