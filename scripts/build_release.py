@@ -1,0 +1,48 @@
+#!/usr/bin/env python3
+"""Build the two installable editions without bundling third-party dependencies."""
+from pathlib import Path
+import hashlib
+import re
+import zipfile
+
+ROOT = Path(__file__).resolve().parents[1]
+VERSION = re.search(r'R.name, R.version, R.author = addonName, "([^"]+)"', (ROOT / 'Recolte/Core.lua').read_text()).group(1)
+STEM = VERSION.replace('-beta', '_beta')
+OUT = ROOT / 'dist'
+OUT.mkdir(exist_ok=True)
+outputs = []
+for locale in ('fr', 'en'):
+    edition = locale.upper()
+    name = f'Recolte_v{STEM[:-5]}_{edition}_beta.zip'
+    guide = f'Recolte_Documentation_v{STEM[:-5]}_{edition}_beta.md'
+    source_guide = ROOT / 'docs' / guide
+    package = OUT / name
+    with zipfile.ZipFile(package, 'w', compression=zipfile.ZIP_DEFLATED) as z:
+        for path in sorted((ROOT / 'Recolte').iterdir()):
+            if path.suffix not in ('.lua', '.toc'):
+                continue
+            data = path.read_text()
+            if path.name == 'Edition.lua':
+                data = f'local _, R = ...\nR.edition = "{locale}"\n'
+            if path.suffix == '.toc' and locale == 'en':
+                data = data.replace('## Title: Récolte | Alertes', '## Title: Récolte | Gathering Alerts')
+                data = data.replace("## Notes: Alertes visuelles et sonores à l'approche des emplacements GatherMate2.",
+                                    '## Notes: Visual and audio alerts near recorded GatherMate2 gathering locations.')
+            z.writestr('Recolte/' + path.name, data)
+        readme = (ROOT / ('README.en.md' if locale == 'en' else 'README.md')).read_text()
+        for target in ('README.md', 'README.en.md'):
+            readme = readme.replace(f']({target})', f'](https://github.com/zornheiliger-chama/Recolte/blob/main/{target})')
+        other = 'EN' if edition == 'FR' else 'FR'
+        other_guide = f'docs/Recolte_Documentation_v{STEM[:-5]}_{other}_beta.md'
+        readme = readme.replace(f']({other_guide})', f'](https://github.com/zornheiliger-chama/Recolte/blob/main/{other_guide})')
+        z.writestr('README.md', readme)
+        z.write(source_guide, 'docs/' + guide)
+        for path in [ROOT / 'CHANGELOG.md', ROOT / 'VALIDATION.md', *sorted((ROOT / 'tests').glob('*.lua'))]:
+            z.write(path, str(path.relative_to(ROOT)))
+    target_guide = OUT / guide
+    target_guide.write_bytes(source_guide.read_bytes())
+    outputs.extend((package, target_guide))
+checksum = OUT / f'SHA256SUMS_v{STEM}.txt'
+checksum.write_text(''.join(f'{hashlib.sha256(path.read_bytes()).hexdigest()}  {path.name}\n' for path in outputs))
+for path in (*outputs, checksum):
+    print(f'{path.name}: {path.stat().st_size} bytes')
