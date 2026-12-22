@@ -1,0 +1,8 @@
+# Local build outputs and editor files
+.DS_Store
+__MACOSX/
+dist/
+*.luac
+*.log
+.vscode/
+.idea/
