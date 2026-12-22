@@ -56,13 +56,14 @@ local function widget(parent)
     end
     function m:SetChecked(a) self.checked = a end
     function m:GetChecked() return self.checked end
+    function m:SetMinMaxValues(a, b) self.minimum, self.maximum = a, b end
     function m:Show() local old = self.shown; self.shown = true; if not old and self.scripts.OnShow then self.scripts.OnShow(self) end end
     function m:Hide() local old = self.shown; self.shown = false; if old and self.scripts.OnHide then self.scripts.OnHide(self) end end
     function m:SetShown(a) if a then self:Show() else self:Hide() end end
     function m:IsShown() return self.shown end
     for _, k in ipairs({ "SetClampedToScreen", "SetMovable", "EnableMouse", "RegisterForDrag", "SetBackdrop", "SetBackdropColor",
         "SetBackdropBorderColor", "SetTextColor", "SetVertexColor", "SetShadowColor", "SetShadowOffset", "SetJustifyH", "SetWordWrap", "SetTexCoord",
-        "SetColorTexture", "StartMoving", "StopMovingOrSizing", "SetOrientation", "SetMinMaxValues", "SetValueStep", "SetObeyStepOnDrag", "SetCheckedTexture", "RegisterEvent", "RegisterForClicks", "SetHighlightTexture" }) do
+        "SetColorTexture", "StartMoving", "StopMovingOrSizing", "SetOrientation", "SetValueStep", "SetObeyStepOnDrag", "SetCheckedTexture", "RegisterEvent", "RegisterForClicks", "SetHighlightTexture" }) do
         m[k] = function() end
     end
     return setmetatable(w, { __index = function(_, k) assert(m[k], "Unknown widget API: " .. k); return m[k] end })
@@ -85,10 +86,12 @@ function IsInInstance() return inInstance end
 function UnitIsDeadOrGhost() return dead end
 
 local R = {}
-for _, name in ipairs({ "Locale", "Core", "Themes", "Tracking", "Source", "Live", "Engine", "Direction", "Alert", "Options", "Minimap", "Bootstrap" }) do
-    assert(loadfile("Recolte/" .. name .. ".lua"))("Recolte", R)
+for _, name in ipairs({ "Edition", "Locale", "Core", "Themes", "Tracking", "Source", "Live", "Engine", "Direction", "Alert", "Options", "Minimap", "Bootstrap" }) do
+    assert(loadfile((os.getenv("RECOLTE_TEST_ADDON") or "Recolte") .. "/" .. name .. ".lua"))("Recolte", R)
 end
 R.Initialize()
+local expectedEdition = os.getenv("RECOLTE_TEST_EDITION")
+if expectedEdition then eq(R.locale, expectedEdition, "release edition overrides client language") end
 eq(R.settings.duration, 6, "six-second minimum default")
 eq(R.settings.radius, 80, "80 metre default")
 eq(R.settings.theme, "Sobre", "independent sober default theme")
@@ -109,16 +112,16 @@ local far, close = n("far", 70), n("close", 20)
 eq(R.Engine.Evaluate({far, close}, 0, true), close, "nearest eligible location first")
 local fresh = n("fresh", 40, -40, 0)
 eq(R.Engine.Evaluate({far, close, fresh}, .1, true), nil, "short global spacing prevents rapid bursts")
-eq(R.Engine.Evaluate({far, close, fresh}, .4, true), fresh, "new location may replace a four-second banner within 0.4 seconds")
-eq(R.Engine.Evaluate({far, close, fresh}, 5, true), nil, "initial batch does not become delayed messages")
+eq(R.Engine.Evaluate({far, close, fresh}, .4, true), fresh, "fresh snapshot chooses the nearest remaining location")
+eq(R.Engine.Evaluate({far, close, fresh}, 5, true), far, "unshown nearby candidate remains available for a handoff")
 eq(R.Engine.Evaluate({far, close}, 500, true), nil, "no stationary repeat after cooldown")
 eq(R.Engine.Evaluate({}, 501, true), nil, "leave detection")
 eq(R.Engine.Evaluate({close}, 502, true), close, "return after cooldown can alert")
 reset()
 local a, b = n("a", 20), n("b", 22)
 eq(R.Engine.Evaluate({a, b}, 0, false), nil, "preview or live alert suppresses known-location notifications")
-eq(R.Engine.Evaluate({a, b}, 1, true), nil, "suppressed known locations do not create a delayed backlog")
-eq(R.Engine.Evaluate({a, b}, 200, true), nil, "near duplicate grouped")
+eq(R.Engine.Evaluate({a, b}, 1, true), a, "waiting candidates are not consumed behind another banner")
+eq(R.Engine.Evaluate({a, b}, 200, true), b, "only the displayed candidate is consumed")
 R.Engine.Evaluate({n("a", 85)}, 201, true)
 eq(R.Engine.Evaluate({a}, 202, true), nil, "boundary jitter does not rearm")
 R.Engine.Evaluate({n("a", 95)}, 203, true)
@@ -246,4 +249,5 @@ SlashCmdList.RECOLTE("diag")
 assert(loadfile("tests/minimap.lua"))()(R, eq, yes, near, widget, function(v) clock = v end, function(v) combat = v end, secret)
 assert(loadfile("tests/reactivity.lua"))()(R, eq, yes, near, function(v) clock = v end, function(v) combat = v end, secret, hbd, gm)
 assert(loadfile("tests/banner.lua"))()(R, eq, yes, near, function(v) clock = v end)
+assert(loadfile("tests/arrival.lua"))()(R, eq, yes, near, function(v) clock = v end, function(v) combat = v end, function(v) inInstance = v end)
 print(string.format("PASS: %d checks | locale=%s | installed GatherMate iterators=%s", checks, R.locale, tostring(usingInstalled)))
