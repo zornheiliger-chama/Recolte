@@ -15,6 +15,8 @@ local function widget(parent)
         if type(b) == "number" then self.point = { a, self.parent, a, b, c }
         else self.point = { a, b, c, d or 0, e or 0 } end
     end
+    function m:SetAllPoints(target) self.allPoints = target end
+    function m:SetRotation(value) self.rotation = value end
     function m:GetPoint() return unpack(self.point) end
     function m:ClearAllPoints() self.point = nil end
     function m:SetSize(a, b) self.width, self.height = a, b end
@@ -62,12 +64,13 @@ local function widget(parent)
     function m:SetBackdropColor(...) self.backdropColor = {...} end
     function m:SetBackdropBorderColor(...) self.borderColor = {...} end
     function m:SetColorTexture(...) self.color = {...} end
+    function m:SetTextColor(...) self.textColor = {...} end
     function m:Show() local old = self.shown; self.shown = true; if not old and self.scripts.OnShow then self.scripts.OnShow(self) end end
     function m:Hide() local old = self.shown; self.shown = false; if old and self.scripts.OnHide then self.scripts.OnHide(self) end end
     function m:SetShown(a) if a then self:Show() else self:Hide() end end
     function m:IsShown() return self.shown end
     for _, k in ipairs({ "SetClampedToScreen", "SetMovable", "EnableMouse", "RegisterForDrag",
-        "SetTextColor", "SetVertexColor", "SetShadowColor", "SetShadowOffset", "SetJustifyH", "SetWordWrap", "SetTexCoord",
+        "SetVertexColor", "SetShadowColor", "SetShadowOffset", "SetJustifyH", "SetWordWrap", "SetTexCoord",
         "StartMoving", "StopMovingOrSizing", "SetOrientation", "SetValueStep", "SetObeyStepOnDrag", "SetCheckedTexture", "RegisterEvent", "RegisterForClicks", "SetHighlightTexture" }) do
         m[k] = function() end
     end
@@ -91,7 +94,7 @@ function IsInInstance() return inInstance end
 function UnitIsDeadOrGhost() return dead end
 
 local R = {}
-for _, name in ipairs({ "Edition", "Locale", "Core", "Themes", "Tracking", "Source", "Live", "Engine", "Direction", "Alert", "Options", "Minimap", "Bootstrap" }) do
+for _, name in ipairs({ "Edition", "Locale", "Core", "Themes", "Tracking", "Priority", "Source", "Live", "Engine", "Direction", "Alert", "Options", "Minimap", "Bootstrap" }) do
     assert(loadfile((os.getenv("RECOLTE_TEST_ADDON") or "Recolte") .. "/" .. name .. ".lua"))("Recolte", R)
 end
 R.Initialize()
@@ -227,7 +230,7 @@ near(f.point[4] * 1.5, 960, "scaling preserves horizontal position")
 near(f.point[5] * 1.5, 907.2, "scaling preserves vertical position")
 R.Alert.SavePosition(); near(R.settings.posX, .5, "saved normalized x"); near(R.settings.posY, .84, "saved normalized y")
 R.settings.icon = false; R.Alert.ApplySettings(); eq(f.iconFrame:IsShown(), false, "icon toggle")
-eq(f.name:GetWidth(), 460, "text uses freed icon space with the direction below the banner")
+eq(f.name:GetWidth(), 456, "text uses freed icon space with the direction below the banner")
 for _, theme in ipairs({ "Alliance", "Horde", "Sobre" }) do
     yes(R.Theme.Select(theme), "theme applies"); eq(R.settings.theme, theme, "theme persists")
 end
@@ -256,4 +259,6 @@ assert(loadfile("tests/reactivity.lua"))()(R, eq, yes, near, function(v) clock =
 assert(loadfile("tests/banner.lua"))()(R, eq, yes, near, function(v) clock = v end)
 assert(loadfile("tests/arrival.lua"))()(R, eq, yes, near, function(v) clock = v end, function(v) combat = v end, function(v) inInstance = v end)
 assert(loadfile("tests/notification.lua"))()(R, eq, yes, near, function(v) clock = v end, function(v) combat = v end)
+assert(loadfile("tests/priority.lua"))()(R, eq, yes, near, function(v) clock = v end, secret, gm)
+assert(loadfile("tests/flight.lua"))()(R, eq, yes, near, function(v) clock = v end, secret)
 print(string.format("PASS: %d checks | locale=%s | installed GatherMate iterators=%s", checks, R.locale, tostring(usingInstalled)))

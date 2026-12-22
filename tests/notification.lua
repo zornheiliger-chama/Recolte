@@ -91,12 +91,13 @@ return function(R, eq, yes, near, setClock, setCombat)
 
     for _, theme in ipairs({"Alliance", "Horde", "Sobre"}) do
         R.Theme.Select(theme)
-        local expected = R.Theme.palettes[theme].header
-        for i = 1, 4 do near(A.frame.backdropColor[i], expected[i], "selected skin paints the live banner") end
+        local expected = R.Theme.assetRoot .. "Banner" .. theme .. ".tga"
+        eq(A.frame.background:GetTexture(), expected, "selected skin paints the live banner")
+        eq(A.frame.direction.ring:GetTexture(), R.Theme.assetRoot .. "Compass" .. theme .. ".tga", "compass matches the selected banner skin")
         eq(A.frame.skinMark:IsShown(), theme ~= "Sobre", "faction emblem follows selected skin")
         if theme ~= "Sobre" then eq(A.frame.skinMark:GetTexture(), R.Theme.icons[theme], "correct faction emblem") end
         A.Hide(true); A.ShowNode(actual, false, true)
-        near(A.frame.backdropColor[1], expected[1], "skin persists on the next banner")
+        eq(A.frame.background:GetTexture(), expected, "skin persists on the next banner")
     end
 
     A.ShowNode({name = "Known", directionDemo = true}, false, true)
