@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 256 256"><defs><linearGradient id="gold" x1="0" y1="0" x2="0.85" y2="1"><stop offset="0" stop-color="#fff3b1"/><stop offset=".2" stop-color="#e9bf58"/><stop offset=".45" stop-color="#8d5b19"/><stop offset=".62" stop-color="#ffdf82"/><stop offset=".85" stop-color="#b4832e"/><stop offset="1" stop-color="#fff0ad"/></linearGradient><linearGradient id="edge" x2="0" y2="1"><stop stop-color="#ffeca4"/><stop offset=".5" stop-color="#c99436"/><stop offset="1" stop-color="#57350f"/></linearGradient><radialGradient id="disc"><stop stop-color="#601627" stop-opacity=".7"/><stop offset="1" stop-color="#21070d" stop-opacity=".48"/></radialGradient></defs>
+<circle cx="128" cy="128" r="100" fill="url(#disc)"/>
+<circle cx="128" cy="129" r="102" fill="none" stroke="#000" stroke-opacity=".65" stroke-width="7"/>
+<circle cx="128" cy="128" r="102" fill="none" stroke="url(#gold)" stroke-width="3.5"/>
+<circle cx="128" cy="128" r="98" fill="none" stroke="#f9dfa1" stroke-opacity=".55" stroke-width=".8"/>
+<path d="M128 14L132 39L128 34L124 39ZM242 128L217 132L222 128L217 124ZM128 242L124 217L128 222L132 217ZM14 128L39 124L34 128L39 132Z" fill="url(#gold)" stroke="#6e4414" stroke-width=".7"/>
+</svg>

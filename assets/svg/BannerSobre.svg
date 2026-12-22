@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="512" viewBox="0 0 560 112"><defs><linearGradient id="gold" x1="0" y1="0" x2="0.85" y2="1"><stop offset="0" stop-color="#fff3b1"/><stop offset=".2" stop-color="#e9bf58"/><stop offset=".45" stop-color="#8d5b19"/><stop offset=".62" stop-color="#ffdf82"/><stop offset=".85" stop-color="#b4832e"/><stop offset="1" stop-color="#fff0ad"/></linearGradient><linearGradient id="edge" x2="0" y2="1"><stop stop-color="#ffeca4"/><stop offset=".5" stop-color="#c99436"/><stop offset="1" stop-color="#57350f"/></linearGradient><linearGradient id="cloth" x2=".2" y2="1"><stop stop-color="#15292d"/><stop offset="1" stop-color="#071014"/></linearGradient><linearGradient id="pennant" x1="0" y1="0" x2="1" y2=".1"><stop stop-color="#071014"/><stop offset=".45" stop-color="#29474c"/><stop offset="1" stop-color="#071014"/></linearGradient><pattern id="weave" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 0L4 4M-2 2L2 6M2 -2L6 2" stroke="#ffffff" stroke-opacity=".025" stroke-width=".45"/></pattern></defs>
+<path d="M18 7H548L557 17V96L546 106H16L5 96V21Z" fill="#000" opacity=".55"/>
+<path d="M18 5H547L556 16V94L546 104H16L4 94V19Z" fill="url(#gold)" stroke="#39220a" stroke-width="1"/>
+<path d="M20 9H545L551 18V92L543 99H18L10 91V22Z" fill="url(#cloth)" stroke="#5d411e" stroke-width="1.7"/>
+<path d="M21 12H542L548 20V89L541 96H20L14 89V24Z" fill="url(#weave)" stroke="#e5c779" stroke-opacity=".85" stroke-width=".65"/>
+<path d="M67 6H545L553 17" fill="none" stroke="#ffedb3" stroke-width="1.1"/><path d="M70 101H544L553 92" fill="none" stroke="#5a3913" stroke-width="1.5"/>
+<path d="M14 4H67V96L41 110L14 96Z" fill="url(#gold)" stroke="#4f3012" stroke-width="1"/>
+<path d="M19 5H62V92L41 104L19 92Z" fill="url(#pennant)" stroke="#e0b65c" stroke-width=".85"/>
+<path d="M21 5H60V91L41 101L21 91Z" fill="url(#weave)"/>
+<path d="M15 5H66V10H15Z" fill="url(#edge)"/>
+<path d="M7 25L12 21V87L7 91Z" fill="#e9c16a"/><path d="M550 22L553 24V88L550 92Z" fill="#6e491a"/>
+</svg>
