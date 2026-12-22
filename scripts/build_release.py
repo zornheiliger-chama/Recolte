@@ -18,8 +18,11 @@ for locale in ('fr', 'en'):
     source_guide = ROOT / 'docs' / guide
     package = OUT / name
     with zipfile.ZipFile(package, 'w', compression=zipfile.ZIP_DEFLATED) as z:
-        for path in sorted((ROOT / 'Recolte').iterdir()):
-            if path.suffix not in ('.lua', '.toc'):
+        for path in sorted((ROOT / 'Recolte').rglob('*')):
+            if not path.is_file() or path.suffix not in ('.lua', '.toc', '.tga'):
+                continue
+            if path.suffix == '.tga':
+                z.write(path, str(path.relative_to(ROOT)))
                 continue
             data = path.read_text()
             if path.name == 'Edition.lua':
@@ -28,7 +31,7 @@ for locale in ('fr', 'en'):
                 data = data.replace('## Title: Récolte | Alertes', '## Title: Récolte | Gathering Alerts')
                 data = data.replace("## Notes: Alertes visuelles et sonores à l'approche des emplacements GatherMate2.",
                                     '## Notes: Visual and audio alerts near recorded GatherMate2 gathering locations.')
-            z.writestr('Recolte/' + path.name, data)
+            z.writestr(str(path.relative_to(ROOT)), data)
         readme = (ROOT / ('README.en.md' if locale == 'en' else 'README.md')).read_text()
         for target in ('README.md', 'README.en.md'):
             readme = readme.replace(f']({target})', f'](https://github.com/zornheiliger-chama/Recolte/blob/main/{target})')
