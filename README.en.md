@@ -1,6 +1,6 @@
 # Récolte · Gathering Alerts
 
-**WoW Forever 1.60.1 · Interface 16001 · By Chamalla · Version 0.4.3 beta**
+**WoW Forever 1.60.1 · Interface 16001 · By Chamalla · Version 0.4.4 beta**
 
 [Documentation française](README.md)
 
@@ -12,18 +12,20 @@ Récolte displays an upper-screen gathering banner with the resource name, icon,
 
 | Edition | Installable addon | Guide |
 | --- | --- | --- |
-| English | [English ZIP](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.4.3-beta/Recolte_v0.4.3_EN_beta.zip) | [English guide](docs/Recolte_Documentation_v0.4.3_EN_beta.md) |
-| French | [French ZIP](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.4.3-beta/Recolte_v0.4.3_FR_beta.zip) | [Guide FR](docs/Recolte_Documentation_v0.4.3_FR_beta.md) |
+| English | [English ZIP](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.4.4-beta/Recolte_v0.4.4_EN_beta.zip) | [English guide](docs/Recolte_Documentation_v0.4.4_EN_beta.md) |
+| French | [French ZIP](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.4.4-beta/Recolte_v0.4.4_FR_beta.zip) | [Guide FR](docs/Recolte_Documentation_v0.4.4_FR_beta.md) |
 
-[Release and files](https://github.com/zornheiliger-chama/Recolte/releases/tag/v0.4.3-beta). Install one edition: both use the same **Recolte** folder and saved settings. The edition fixes the interface language; resource names supplied by GatherMate2 follow its language. The source checkout follows the game client's language automatically.
+[Release and files](https://github.com/zornheiliger-chama/Recolte/releases/tag/v0.4.4-beta). Install one edition: both use the same **Recolte** folder and saved settings. The edition fixes the interface language; resource names supplied by GatherMate2 follow its language. The source checkout follows the game client's language automatically.
 
 ## Changes
 
-- **One line at the banner's right edge**, vertically aligned with the resource name: rank/cap, dash, coloured dot, dash and parenthesized message.
-- Compact rank, for example **112/224**, followed by the dot and **(+1 possible)**. The message remains on one line and scales down when needed.
-- The indicator has no box. Dot colour represents estimated difficulty; resource names keep item-quality colour. Hover details remain on the right.
+The banner content now uses **three left-aligned rows**:
 
-Skill gains are estimates, not guaranteed points. `/recolte test`, then Next, cycles four fictional states.
+1. Resource name, with more available width.
+2. Distance and presence status, or an explicit fictional-preview label.
+3. Rank/cap, dash, coloured dot, dash and parenthesized message, for example **220/240 · orange dot · (+1 possible)**.
+
+The unboxed progression row sits below distance and clear of **Next**. Controls and themes remain; the skill tooltip on the right also identifies whether the target is known or confirmed. Gain remains an estimate, never a guaranteed point. `/recolte test`, then Next, cycles four fictional states.
 
 ## Session report
 
@@ -106,4 +108,4 @@ lua tests/run.lua
 python3 scripts/build_release.py
 ```
 
-See the [full guide](docs/Recolte_Documentation_v0.4.3_EN_beta.md) for limitations and in-game checks. Récolte is independent from Atelier. Third-party code and data are not redistributed. The addon does not gather, click, move your character or initiate interactions for you.
+See the [full guide](docs/Recolte_Documentation_v0.4.4_EN_beta.md) for limitations and in-game checks. Récolte is independent from Atelier. Third-party code and data are not redistributed. The addon does not gather, click, move your character or initiate interactions for you.

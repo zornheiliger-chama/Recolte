@@ -1,6 +1,6 @@
 # Récolte · Alertes
 
-**WoW Forever 1.60.1 · Interface 16001 · Par Chamalla · Version 0.4.3 bêta**
+**WoW Forever 1.60.1 · Interface 16001 · Par Chamalla · Version 0.4.4 bêta**
 
 [English documentation](README.en.md)
 
@@ -12,18 +12,20 @@ Récolte affiche un bandeau haut avec nom, icône, son et flèche de direction p
 
 | Édition | Add-on installable | Guide |
 | --- | --- | --- |
-| Française | [ZIP FR](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.4.3-beta/Recolte_v0.4.3_FR_beta.zip) | [Guide FR](docs/Recolte_Documentation_v0.4.3_FR_beta.md) |
-| Anglaise | [ZIP EN](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.4.3-beta/Recolte_v0.4.3_EN_beta.zip) | [English guide](docs/Recolte_Documentation_v0.4.3_EN_beta.md) |
+| Française | [ZIP FR](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.4.4-beta/Recolte_v0.4.4_FR_beta.zip) | [Guide FR](docs/Recolte_Documentation_v0.4.4_FR_beta.md) |
+| Anglaise | [ZIP EN](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.4.4-beta/Recolte_v0.4.4_EN_beta.zip) | [English guide](docs/Recolte_Documentation_v0.4.4_EN_beta.md) |
 
-[Version et fichiers](https://github.com/zornheiliger-chama/Recolte/releases/tag/v0.4.3-beta). Choisis une seule édition : elles utilisent le même dossier **Recolte** et les mêmes préférences. L'édition fixe la langue de l'interface ; les noms de ressources fournis par GatherMate2 suivent sa langue.
+[Version et fichiers](https://github.com/zornheiliger-chama/Recolte/releases/tag/v0.4.4-beta). Choisis une seule édition : elles utilisent le même dossier **Recolte** et les mêmes préférences. L'édition fixe la langue de l'interface ; les noms de ressources fournis par GatherMate2 suivent sa langue.
 
 ## Nouveautés
 
-- **Une seule ligne à droite du bandeau**, alignée verticalement sur le nom de la ressource : niveau/plafond, tiret, rond coloré, tiret et message entre parenthèses.
-- Format compact, par exemple **112/224**, suivi du rond puis de **(+1 possible)**. Le message reste sur une ligne et adapte sa taille si nécessaire.
-- L'ensemble reste sans encadré. Le rond indique la difficulté estimée ; le nom garde sa couleur de qualité. Les détails de compétence restent dans l'infobulle à droite.
+Le contenu du bandeau occupe désormais **trois lignes alignées à gauche** :
 
-Le gain reste estimé, sans point garanti. `/recolte test`, puis Suivante, parcourt les quatre états fictifs.
+1. Nom de la ressource, avec davantage de largeur.
+2. Distance et état de présence, ou indication de l'aperçu fictif.
+3. Niveau/plafond, tiret, rond coloré, tiret et message entre parenthèses, par exemple **220/240 · rond orange · (+1 possible)**.
+
+La progression reste intégrée, sans encadré, sous la distance et à l'écart de **Suivante**. Les commandes et les thèmes sont conservés ; l'infobulle de compétence à droite précise aussi l'origine connue ou confirmée de la cible. Le gain reste estimé, sans point garanti. `/recolte test`, puis Suivante, parcourt les quatre états fictifs.
 
 ## Rapport de session
 
@@ -106,4 +108,4 @@ lua tests/run.lua
 python3 scripts/build_release.py
 ```
 
-Le [guide complet](docs/Recolte_Documentation_v0.4.3_FR_beta.md) décrit les limites et les tests en jeu. Récolte est indépendant d'Atelier. Aucun code ni base de données tiers n'est redistribué. Récolte ne récolte, ne clique, ne déplace le personnage et ne déclenche aucune interaction à ta place.
+Le [guide complet](docs/Recolte_Documentation_v0.4.4_FR_beta.md) décrit les limites et les tests en jeu. Récolte est indépendant d'Atelier. Aucun code ni base de données tiers n'est redistribué. Récolte ne récolte, ne clique, ne déplace le personnage et ne déclenche aucune interaction à ta place.

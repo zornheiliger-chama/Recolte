@@ -1,5 +1,17 @@
 # Récolte · Historique
 
+## 0.4.4 bêta · 23 décembre 2026
+
+- Application du rendu validé sur trois lignes alignées à gauche : nom, distance et présence, puis progression.
+- Nom et distance plus larges ; niveau/plafond, rond et message entre parenthèses sous la distance, à l'écart de Suivante.
+- Suppression du titre supplémentaire dans le bandeau ; origine de la cible conservée dans l'infobulle, présence réelle ou non vérifiée toujours explicite.
+- Thèmes et commandes conservés, textes longs adaptés, éditions FR et EN actualisées.
+- 610 vérifications fonctionnelles et 611 par édition installable. Rendu natif à confirmer en jeu.
+
+### English
+
+The approved three-row layout is applied: resource name, distance/presence, then rank/cap, coloured dot and parenthesized gain. Rows share a left edge; name and distance have more width, and progression stays clear of Next. The extra heading is removed; source details remain in the tooltip and presence status stays explicit. Themes and controls are retained in both editions.
+
 ## 0.4.3 bêta · 23 décembre 2026
 
 - Indicateur de progression sur une ligne : niveau/plafond compact, tiret, rond coloré, tiret, message entre parenthèses.
