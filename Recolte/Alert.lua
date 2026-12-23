@@ -213,6 +213,10 @@ function A.UpdateGain()
     local result = R.Growth.Assess(A.currentNode, A.isTest)
     local f = A.frame
     f.gainTitle:SetText("(" .. R.Growth.Title(result) .. ")"); f.gainDetail:SetText(R.Growth.Progress(result))
+    -- Reserve the full rendered rank/cap width before placing the dot and message.
+    local rankWidth = math.max(64, math.ceil(f.gainDetail:GetStringWidth()) + 8)
+    f.gainDetail:SetWidth(rankWidth)
+    f.gainTitle:SetWidth(math.max(1, f.gainFrame:GetWidth() - rankWidth - 42))
     R.Theme.Font(f.gainTitle, 12); f.gainTitle:SetWordWrap(false)
     if f.gainTitle:GetStringWidth() > f.gainTitle:GetWidth() then R.Theme.Font(f.gainTitle, 11) end
     if f.gainTitle:GetStringWidth() > f.gainTitle:GetWidth() then R.Theme.Font(f.gainTitle, 10) end
@@ -269,20 +273,20 @@ function A.Create()
     f.gainFrame = CreateFrame("Frame", nil, f)
     -- Third content line: align with the name and distance, clear of Next.
     f.gainFrame:SetPoint("TOPLEFT", 166, -91); f.gainFrame:SetSize(230, 24); f.gainFrame:EnableMouse(true)
+    f.gainDetail = f.gainFrame:CreateFontString(nil, "OVERLAY"); T.Font(f.gainDetail, 11); T.Text(f.gainDetail, "text")
+    f.gainDetail:SetPoint("LEFT", 0, 0); f.gainDetail:SetSize(64, 20)
+    f.gainDetail:SetJustifyH("LEFT"); f.gainDetail:SetWordWrap(false)
     f.gainSwatch = f.gainFrame:CreateTexture(nil, "OVERLAY")
-    f.gainSwatch:SetPoint("LEFT", 59, 0); f.gainSwatch:SetSize(12, 12)
+    f.gainSwatch:SetPoint("LEFT", f.gainDetail, "RIGHT", 13, 0); f.gainSwatch:SetSize(12, 12)
     T.Asset(f.gainSwatch, "StatusDot")
-    for _, x in ipairs({47, 74}) do
+    for _, x in ipairs({1, 28}) do
         local separator = f.gainFrame:CreateFontString(nil, "OVERLAY")
         T.Font(separator, 11); T.Text(separator, "muted")
-        separator:SetPoint("LEFT", x, 0); separator:SetSize(8, 20); separator:SetText("-")
+        separator:SetPoint("LEFT", f.gainDetail, "RIGHT", x, 0); separator:SetSize(8, 20); separator:SetText("-")
     end
     f.gainTitle = f.gainFrame:CreateFontString(nil, "OVERLAY"); T.Font(f.gainTitle, 13)
-    f.gainTitle:SetPoint("LEFT", 88, 0); f.gainTitle:SetSize(142, 20)
+    f.gainTitle:SetPoint("LEFT", f.gainDetail, "RIGHT", 42, 0); f.gainTitle:SetSize(124, 20)
     f.gainTitle:SetJustifyH("LEFT"); f.gainTitle:SetJustifyV("MIDDLE")
-    f.gainDetail = f.gainFrame:CreateFontString(nil, "OVERLAY"); T.Font(f.gainDetail, 11); T.Text(f.gainDetail, "text")
-    f.gainDetail:SetPoint("LEFT", 0, 0); f.gainDetail:SetSize(46, 20)
-    f.gainDetail:SetJustifyH("LEFT"); f.gainDetail:SetWordWrap(false)
     f.gainFrame:SetScript("OnEnter", function() A.gainHover = true; A.GainTooltip() end)
     f.gainFrame:SetScript("OnLeave", function() A.gainHover = false; if GameTooltip then GameTooltip:Hide() end end)
     f.direction = R.Direction.Create(f)
@@ -340,7 +344,7 @@ function A.ApplySettings()
     local gainWidth = width - A.nextButton:GetWidth() - 16
     f.name:SetWidth(nameWidth); f.detail:SetWidth(width)
     f.gainFrame:ClearAllPoints(); f.gainFrame:SetPoint("TOPLEFT", start, -91)
-    f.gainFrame:SetSize(gainWidth, 24); f.gainTitle:SetWidth(gainWidth - 88)
+    f.gainFrame:SetSize(gainWidth, 24)
     f.name:SetHeight(confirmed and 36 or 32)
     f.name:SetWordWrap(false)
     R.Theme.Font(f.name, confirmed and 32 or 26)
