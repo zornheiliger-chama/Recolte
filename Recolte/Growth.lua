@@ -96,6 +96,11 @@ function G.Summary(result)
     return result.reason == "NODE" and R.L.GAIN_NODE_UNKNOWN or R.L.GAIN_SKILL_UNKNOWN
 end
 
+function G.Progress(result)
+    if result.rank and result.cap then return string.format(R.L.GAIN_PROGRESS, result.rank, result.cap) end
+    return R.L.GAIN_PROGRESS_UNKNOWN
+end
+
 function G.Profession(kind)
     return kind == "Mining" and R.L.MINING or kind == "Herb Gathering" and R.L.HERBALISM or R.L.GAIN_PROFESSION
 end
