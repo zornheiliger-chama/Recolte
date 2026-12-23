@@ -1,6 +1,7 @@
 local _,R=...
-local U={page=1,recipePage=1,rows={},recipeRows={}}
+local U={page=1,recipePage=1,rows={},recipeRows={},headers={}}
 R.SessionUI=U
+local sortFields={resource="name",quantity="quantity",unit="price",value="value",recipes="recipeCount"}
 local function text(parent,value,x,y,width,size,role)
     local t=parent:CreateFontString(nil,"OVERLAY")
     R.Theme.Font(t,size or 12); R.Theme.Text(t,role or "text")
@@ -19,6 +20,52 @@ local function tooltip(owner,title)
     return true
 end
 local function leave() if GameTooltip then GameTooltip:Hide() end; U.hover=nil end
+function U.SortRows(rows)
+    local field=sortFields[U.sortKey]
+    if not field then return end
+    table.sort(rows,function(a,b)
+        local av,bv=a[field],b[field]
+        if field=="name" then av,bv=av:lower(),bv:lower() end
+        if av~=bv then
+            -- Missing prices/recipe data are unknown, not zero, in either direction.
+            if av==nil then return false end
+            if bv==nil then return true end
+            if U.sortAscending then return av<bv else return av>bv end
+        end
+        local an,bn=a.name:lower(),b.name:lower()
+        if an~=bn then return an<bn end
+        if a.kind~=b.kind then return a.kind<b.kind end
+        return a.id<b.id
+    end)
+end
+function U.SetSort(key)
+    if not sortFields[key] then return end
+    if U.sortKey==key then U.sortAscending=not U.sortAscending
+    else U.sortKey,U.sortAscending=key,key=="resource" end
+    U.page=1; U.Refresh()
+end
+function U.HeaderTooltip(b)
+    if not tooltip(b,b.label) then return end
+    local ascending=b.key==U.sortKey and not U.sortAscending or b.key~=U.sortKey and b.key=="resource"
+    local L=R.L
+    if b.key==U.sortKey then GameTooltip:AddLine(string.format(L.SESSION_SORT_CURRENT,U.sortAscending and L.SESSION_SORT_ASC or L.SESSION_SORT_DESC),1,.82,.4) end
+    GameTooltip:AddLine(string.format(L.SESSION_SORT_ACTION,ascending and L.SESSION_SORT_ASC or L.SESSION_SORT_DESC),.8,.85,.85,true)
+    if b.key=="resource" then GameTooltip:AddLine(L.SESSION_SORT_NAME,.7,.75,.8,true)
+    elseif b.key~="quantity" then GameTooltip:AddLine(L.SESSION_SORT_MISSING,.7,.75,.8,true) end
+    GameTooltip:Show()
+end
+function U.RefreshHeaders()
+    for key,b in pairs(U.headers) do
+        b.arrow:SetShown(key==U.sortKey)
+        local y=U.sortAscending and 2 or -2
+        for i,line in ipairs(b.lines) do
+            line:SetStartPoint("CENTER",b.arrow,i==1 and -3 or 3,-y)
+            line:SetEndPoint("CENTER",b.arrow,0,y)
+            line:SetColorTexture(unpack(R.Theme.colors.gold))
+        end
+        if U.hover==b and GameTooltip and GameTooltip:GetOwner()==b then U.HeaderTooltip(b) end
+    end
+end
 function U.Create(parent)
     if U.frame then return end
     local L=R.L
@@ -34,7 +81,18 @@ function U.Create(parent)
     end)
     U.summary=text(f,"",0,-36,720,13,"accent")
     U.bridge=text(f,"",0,-61,720,11,"muted"); U.bridge:SetWordWrap(true); U.bridge:SetHeight(42)
-    for _,col in ipairs({{L.SESSION_RESOURCE,32,260},{L.SESSION_QUANTITY,300,55},{L.SESSION_UNIT,360,100},{L.SESSION_VALUE,470,110},{L.SESSION_RECIPES,590,125}}) do text(f,col[1],col[2],-112,col[3],11,"gold") end
+    for _,col in ipairs({{"resource",L.SESSION_RESOURCE,32,260},{"quantity",L.SESSION_QUANTITY,300,55},{"unit",L.SESSION_UNIT,360,100},{"value",L.SESSION_VALUE,470,110},{"recipes",L.SESSION_RECIPES,590,125}}) do
+        local key,label,x,width=unpack(col)
+        local b=CreateFrame("Button",nil,f,"BackdropTemplate"); U.headers[key]=b
+        b.key,b.label=key,label; b:SetPoint("TOPLEFT",x-4,-105); b:SetSize(width+4,24)
+        R.Theme.Frame(b,"panel","row"); b.text=text(b,label,4,-7,width-16,11,"gold")
+        b.arrow=CreateFrame("Frame",nil,b); b.arrow:SetPoint("RIGHT",-4,0); b.arrow:SetSize(8,8)
+        b.lines={b.arrow:CreateLine(nil,"OVERLAY"),b.arrow:CreateLine(nil,"OVERLAY")}
+        for _,line in ipairs(b.lines) do line:SetThickness(1.5) end
+        b:SetScript("OnClick",function() U.SetSort(key) end)
+        b:SetScript("OnEnter",function() U.HeaderTooltip(b) end); b:SetScript("OnLeave",leave)
+    end
+    U.RefreshHeaders()
     for i=1,8 do
         local b=CreateFrame("Button",nil,f,"BackdropTemplate")
         U.rows[i]=b; b:SetPoint("TOPLEFT",0,-132-(i-1)*34); b:SetSize(720,32)
@@ -94,22 +152,27 @@ function U.Refresh()
     if not U.frame then return end
     local L,E,S=R.L,R.Economy,R.Session
     local rows,stats=E.Rows()
+    local character,market=E.Context()
+    if U.sortKey=="recipes" and character then
+        for _,d in ipairs(rows) do d.recipeCount=#E.ForItem(d.id) end
+    end
+    U.SortRows(rows); U.RefreshHeaders()
     U.pages=math.max(1,math.ceil(#rows/8)); U.page=math.min(U.page,U.pages)
     local seconds=math.floor(S.Seconds())
     U.duration:SetText(string.format(L.SESSION_DURATION,math.floor(seconds/3600),math.floor(seconds/60)%60,seconds%60))
     U.pause.text:SetText(S.db and S.db.paused and L.SESSION_RESUME or L.SESSION_PAUSE)
     U.reset.text:SetText(U.confirmUntil and R.Now()<U.confirmUntil and L.SESSION_CONFIRM or L.SESSION_NEW)
     U.summary:SetText(string.format(L.SESSION_TOTAL,stats.quantity,stats.types,E.Money(stats.value),stats.known,stats.types))
-    local character,market=E.Context()
     U.bridge:SetText(not character and L.SESSION_NO_ATELIER or not market and L.SESSION_NO_MARKET or L.SESSION_BRIDGE)
     if not U.selected or not (S.db and S.db.items[U.selected]) then U.selected=rows[1] and rows[1].id end
     for i,b in ipairs(U.rows) do
         local d=rows[(U.page-1)*8+i]; b.data=d; b:SetShown(d~=nil)
         if d then
+            if d.recipeCount==nil and character then d.recipeCount=#E.ForItem(d.id) end
             b.name:SetText(d.name); b.category:SetText(R.Growth.Profession(d.kind))
             b.icon:SetTexture(d.icon or "Interface\\Icons\\INV_Misc_QuestionMark")
             b.quantity:SetText(d.quantity); b.unit:SetText(E.Money(d.price)); b.value:SetText(E.Money(d.value))
-            b.recipes:SetText(character and tostring(#E.ForItem(d.id)) or L.SESSION_UNKNOWN)
+            b.recipes:SetText(d.recipeCount~=nil and tostring(d.recipeCount) or L.SESSION_UNKNOWN)
             R.Theme.Frame(b,U.selected==d.id and "selected" or i%2==0 and "panel" or "subtle","row")
         end
     end
