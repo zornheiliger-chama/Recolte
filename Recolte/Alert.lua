@@ -199,6 +199,7 @@ function A.GainTooltip()
     GameTooltip:ClearAllPoints(); GameTooltip:SetPoint("TOPLEFT", A.frame.gainFrame, "TOPRIGHT", 12, 0)
     GameTooltip:SetText(string.format(R.L.GAIN_TOOLTIP, profession))
     GameTooltip:AddLine(A.currentNode.name or R.L.RESOURCE, R.Priority.Color(A.currentNode))
+    GameTooltip:AddLine(A.sourceLabel or R.L.KNOWN, .7, .75, .8, true)
     if result.rank then GameTooltip:AddLine(string.format(R.L.GAIN_RANK, profession, result.rank, result.cap), 1, 1, 1) end
     if result.bonus and result.bonus ~= 0 then GameTooltip:AddLine(string.format(R.L.GAIN_BONUS, result.bonus), .8, .85, .85) end
     if result.required then GameTooltip:AddLine(string.format(R.L.GAIN_REQUIRED, result.required), .8, .85, .85) end
@@ -263,12 +264,11 @@ function A.Create()
         text:SetJustifyH("LEFT"); text:SetWordWrap(false)
         return text
     end
-    f.heading = label(10, "gold"); f.heading:SetPoint("TOPLEFT", 166, -19); f.heading:SetWidth(310)
-    f.name = label(26, "text"); f.name:SetPoint("TOPLEFT", 166, -39); f.name:SetSize(374, 32)
-    f.detail = label(12, "muted"); f.detail:SetPoint("TOPLEFT", 166, -80); f.detail:SetWidth(254)
+    f.name = label(26, "text"); f.name:SetPoint("TOPLEFT", 166, -22); f.name:SetSize(320, 32)
+    f.detail = label(12, "muted"); f.detail:SetPoint("TOPLEFT", 166, -65); f.detail:SetSize(374, 18)
     f.gainFrame = CreateFrame("Frame", nil, f)
-    -- One unboxed row, right-aligned and vertically centred on the resource name.
-    f.gainFrame:SetPoint("RIGHT", f, "TOPRIGHT", -14, -55); f.gainFrame:SetSize(184, 24); f.gainFrame:EnableMouse(true)
+    -- Third content line: align with the name and distance, clear of Next.
+    f.gainFrame:SetPoint("TOPLEFT", 166, -91); f.gainFrame:SetSize(230, 24); f.gainFrame:EnableMouse(true)
     f.gainSwatch = f.gainFrame:CreateTexture(nil, "OVERLAY")
     f.gainSwatch:SetPoint("LEFT", 59, 0); f.gainSwatch:SetSize(12, 12)
     T.Asset(f.gainSwatch, "StatusDot")
@@ -278,11 +278,11 @@ function A.Create()
         separator:SetPoint("LEFT", x, 0); separator:SetSize(8, 20); separator:SetText("-")
     end
     f.gainTitle = f.gainFrame:CreateFontString(nil, "OVERLAY"); T.Font(f.gainTitle, 13)
-    f.gainTitle:SetPoint("LEFT", 88, 0); f.gainTitle:SetSize(96, 20)
+    f.gainTitle:SetPoint("LEFT", 88, 0); f.gainTitle:SetSize(142, 20)
     f.gainTitle:SetJustifyH("LEFT"); f.gainTitle:SetJustifyV("MIDDLE")
     f.gainDetail = f.gainFrame:CreateFontString(nil, "OVERLAY"); T.Font(f.gainDetail, 11); T.Text(f.gainDetail, "text")
     f.gainDetail:SetPoint("LEFT", 0, 0); f.gainDetail:SetSize(46, 20)
-    f.gainDetail:SetJustifyH("RIGHT"); f.gainDetail:SetWordWrap(false)
+    f.gainDetail:SetJustifyH("LEFT"); f.gainDetail:SetWordWrap(false)
     f.gainFrame:SetScript("OnEnter", function() A.gainHover = true; A.GainTooltip() end)
     f.gainFrame:SetScript("OnLeave", function() A.gainHover = false; if GameTooltip then GameTooltip:Hide() end end)
     f.direction = R.Direction.Create(f)
@@ -332,22 +332,21 @@ function A.ApplySettings()
     f.iconFrame:SetShown(icon)
     local start = icon and 166 or 84
     local width = 540 - start
-    for _, text in ipairs({ f.heading, f.name, f.detail }) do
+    for _, text in ipairs({ f.name, f.detail }) do
         local _, _, _, _, y = text:GetPoint(1)
         text:ClearAllPoints(); text:SetPoint("TOPLEFT", start, y)
     end
-    local nameWidth = width - f.gainFrame:GetWidth() - 12
-    f.heading:SetWidth(width - 54); f.name:SetWidth(nameWidth); f.detail:SetWidth(width - A.nextButton:GetWidth() - 16)
+    local nameWidth = width - 54
+    local gainWidth = width - A.nextButton:GetWidth() - 16
+    f.name:SetWidth(nameWidth); f.detail:SetWidth(width)
+    f.gainFrame:ClearAllPoints(); f.gainFrame:SetPoint("TOPLEFT", start, -91)
+    f.gainFrame:SetSize(gainWidth, 24); f.gainTitle:SetWidth(gainWidth - 88)
     f.name:SetHeight(confirmed and 36 or 32)
     f.name:SetWordWrap(false)
-    R.Theme.Font(f.heading, confirmed and 12 or 10)
     R.Theme.Font(f.name, confirmed and 32 or 26)
     if f.name:GetStringWidth() > nameWidth then R.Theme.Font(f.name, confirmed and 24 or 19) end
     if f.name:GetStringWidth() > nameWidth then R.Theme.Font(f.name, confirmed and 18 or 16) end
     if f.name:GetStringWidth() > nameWidth then f.name:SetWordWrap(true); f.name:SetHeight(38) end
-    local _, _, _, _, nameY = f.name:GetPoint(1)
-    f.gainFrame:ClearAllPoints()
-    f.gainFrame:SetPoint("RIGHT", f, "TOPRIGHT", -14, nameY - f.name:GetHeight() / 2)
     if A.currentNode then f.name:SetTextColor(R.Priority.Color(A.currentNode)) end
     for _, line in ipairs(A.nextButton.chevrons) do line:SetColorTexture(unpack(R.Theme.colors.gold)) end
     A.UpdateDynamic()
@@ -368,6 +367,9 @@ function A.UpdateDynamic()
         distance = distance or node.distance
         f.detail:SetText(R.Number(distance) and string.format(R.L.DISTANCE, math.floor(distance + .5)) or R.L.UNVERIFIED)
     end
+    R.Theme.Font(f.detail, 12)
+    if f.detail:GetStringWidth() > f.detail:GetWidth() then R.Theme.Font(f.detail, 11) end
+    if f.detail:GetStringWidth() > f.detail:GetWidth() then R.Theme.Font(f.detail, 10) end
 end
 
 function A.ShowNode(node, test, silent)
@@ -376,7 +378,7 @@ function A.ShowNode(node, test, silent)
     -- Keep tests and the movable preview visible above the settings window.
     f:SetFrameStrata(test and "TOOLTIP" or "HIGH")
     A.currentNode, A.controlsPinned, A.isTest = node, false, test
-    f.heading:SetText(test and R.L.TEST or node.live and R.L.LIVE or R.L.KNOWN)
+    A.sourceLabel = test and R.L.TEST or node.live and R.L.LIVE or R.L.KNOWN
     f.name:SetText(node.name or R.L.RESOURCE)
     f.icon:SetTexture(node.icon or "Interface\\Icons\\Trade_Herbalism")
     f.detail:SetText(A.unlocked and R.L.DRAG or test and R.L.DEMO_DETAIL

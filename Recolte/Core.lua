@@ -1,5 +1,5 @@
 local addonName, R = ...
-R.name, R.version, R.author = addonName, "0.4.3-beta", "Chamalla"
+R.name, R.version, R.author = addonName, "0.4.4-beta", "Chamalla"
 R.scanInterval, R.alertSpacing = .10, .35
 R.arrivalRadius, R.arrivalRelease = 10, 18
 R.defaults = {
