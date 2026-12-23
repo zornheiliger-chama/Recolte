@@ -211,11 +211,11 @@ function A.UpdateGain()
     if not A.frame or not A.currentNode then return end
     local result = R.Growth.Assess(A.currentNode, A.isTest)
     local f = A.frame
-    f.gainTitle:SetText(R.Growth.Title(result)); f.gainDetail:SetText(R.Growth.Progress(result))
+    f.gainTitle:SetText("(" .. R.Growth.Title(result) .. ")"); f.gainDetail:SetText(R.Growth.Progress(result))
     R.Theme.Font(f.gainTitle, 12); f.gainTitle:SetWordWrap(false)
     if f.gainTitle:GetStringWidth() > f.gainTitle:GetWidth() then R.Theme.Font(f.gainTitle, 11) end
     if f.gainTitle:GetStringWidth() > f.gainTitle:GetWidth() then R.Theme.Font(f.gainTitle, 10) end
-    if f.gainTitle:GetStringWidth() > f.gainTitle:GetWidth() then f.gainTitle:SetWordWrap(true) end
+    if f.gainTitle:GetStringWidth() > f.gainTitle:GetWidth() then R.Theme.Font(f.gainTitle, 9) end
     f.gainTitle:SetTextColor(unpack(R.Theme.colors.text))
     local color = result.order > 0 and R.Growth.colors[result.status] or R.Growth.colors.GRAY
     f.gainSwatch:SetVertexColor(unpack(color))
@@ -267,17 +267,22 @@ function A.Create()
     f.name = label(26, "text"); f.name:SetPoint("TOPLEFT", 166, -39); f.name:SetSize(374, 32)
     f.detail = label(12, "muted"); f.detail:SetPoint("TOPLEFT", 166, -80); f.detail:SetWidth(254)
     f.gainFrame = CreateFrame("Frame", nil, f)
-    -- Unboxed status: dot above its rank, with the message beside their centre.
-    f.gainFrame:SetPoint("TOPRIGHT", -14, -40); f.gainFrame:SetSize(164, 44); f.gainFrame:EnableMouse(true)
+    -- One unboxed row, right-aligned and vertically centred on the resource name.
+    f.gainFrame:SetPoint("RIGHT", f, "TOPRIGHT", -14, -55); f.gainFrame:SetSize(184, 24); f.gainFrame:EnableMouse(true)
     f.gainSwatch = f.gainFrame:CreateTexture(nil, "OVERLAY")
-    f.gainSwatch:SetPoint("TOPLEFT", 20, 0); f.gainSwatch:SetSize(20, 20)
+    f.gainSwatch:SetPoint("LEFT", 59, 0); f.gainSwatch:SetSize(12, 12)
     T.Asset(f.gainSwatch, "StatusDot")
+    for _, x in ipairs({47, 74}) do
+        local separator = f.gainFrame:CreateFontString(nil, "OVERLAY")
+        T.Font(separator, 11); T.Text(separator, "muted")
+        separator:SetPoint("LEFT", x, 0); separator:SetSize(8, 20); separator:SetText("-")
+    end
     f.gainTitle = f.gainFrame:CreateFontString(nil, "OVERLAY"); T.Font(f.gainTitle, 13)
-    f.gainTitle:SetPoint("CENTER", f.gainFrame, "TOPLEFT", 118, -21); f.gainTitle:SetSize(92, 34)
+    f.gainTitle:SetPoint("LEFT", 88, 0); f.gainTitle:SetSize(96, 20)
     f.gainTitle:SetJustifyH("LEFT"); f.gainTitle:SetJustifyV("MIDDLE")
     f.gainDetail = f.gainFrame:CreateFontString(nil, "OVERLAY"); T.Font(f.gainDetail, 11); T.Text(f.gainDetail, "text")
-    f.gainDetail:SetPoint("TOPLEFT", -4, -27); f.gainDetail:SetSize(68, 14)
-    f.gainDetail:SetJustifyH("CENTER"); f.gainDetail:SetWordWrap(false)
+    f.gainDetail:SetPoint("LEFT", 0, 0); f.gainDetail:SetSize(46, 20)
+    f.gainDetail:SetJustifyH("RIGHT"); f.gainDetail:SetWordWrap(false)
     f.gainFrame:SetScript("OnEnter", function() A.gainHover = true; A.GainTooltip() end)
     f.gainFrame:SetScript("OnLeave", function() A.gainHover = false; if GameTooltip then GameTooltip:Hide() end end)
     f.direction = R.Direction.Create(f)
@@ -340,6 +345,9 @@ function A.ApplySettings()
     if f.name:GetStringWidth() > nameWidth then R.Theme.Font(f.name, confirmed and 24 or 19) end
     if f.name:GetStringWidth() > nameWidth then R.Theme.Font(f.name, confirmed and 18 or 16) end
     if f.name:GetStringWidth() > nameWidth then f.name:SetWordWrap(true); f.name:SetHeight(38) end
+    local _, _, _, _, nameY = f.name:GetPoint(1)
+    f.gainFrame:ClearAllPoints()
+    f.gainFrame:SetPoint("RIGHT", f, "TOPRIGHT", -14, nameY - f.name:GetHeight() / 2)
     if A.currentNode then f.name:SetTextColor(R.Priority.Color(A.currentNode)) end
     for _, line in ipairs(A.nextButton.chevrons) do line:SetColorTexture(unpack(R.Theme.colors.gold)) end
     A.UpdateDynamic()
