@@ -1,4 +1,4 @@
-# Validation · Récolte 0.4.2 beta
+# Validation · Récolte 0.4.3 beta
 
 Date: **23 December 2026**. Target: WoW Forever **1.60.1**, interface **16001**.
 
@@ -14,6 +14,8 @@ Date: **23 December 2026**. Target: WoW Forever **1.60.1**, interface **16001**.
 These are the same functional checks in multiple configurations, not additive totals. Widgets and native game APIs are simulated. Loading installed iterator code is not an in-game session.
 
 ## New coverage / Nouveaux contrôles
+
+This version moves the indicator to one horizontal row, aligns its vertical centre with the resource name's actual height, uses compact rank/cap formatting and parenthesizes the gain message. Existing checks have been adapted for these text values and the reserved name width. All 610 functional checks remain; no new tests mirror purely cosmetic coordinates. Native alignment, long messages and both name-height states remain to be confirmed in game at different UI scales.
 
 This version integrates the approved unboxed status layout. Existing growth checks now inspect the dot tint and separately rendered rank rather than the former coloured title/combined label. The free-icon-space assertion reserves the wider invisible hover group. All 610 functional checks remain; no new tests mirror purely cosmetic coordinates. StatusDot.tga is validated for its 128 × 128 dimensions, white RGB mask, complete 32-bit alpha payload and antialiased circular edge, and inclusion in both release archives. Native placement, long messages, all four colours and the three themes still require in-game confirmation.
 

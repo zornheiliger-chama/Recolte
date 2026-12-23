@@ -1,5 +1,16 @@
 # Récolte · Historique
 
+## 0.4.3 bêta · 23 décembre 2026
+
+- Indicateur de progression sur une ligne : niveau/plafond compact, tiret, rond coloré, tiret, message entre parenthèses.
+- Ligne placée à droite du bandeau, alignée verticalement sur le centre du nom de la ressource, y compris les noms sur deux lignes.
+- Rond HD affiché à 12 unités, messages longs réduits sans retour à la ligne, espace du nom ajusté ; infobulle toujours à droite.
+- 610 vérifications fonctionnelles et 611 par édition installable. Éditions FR et EN actualisées.
+
+### English
+
+The unboxed skill indicator is now a single right-aligned row: compact rank/cap, dash, coloured dot, dash and parenthesized gain message. It follows the vertical centre of the resource name, including wrapped names. The smaller HD dot and adapted single-line text retain hover details on the right.
+
 ## 0.4.2 bêta · 23 décembre 2026
 
 - Application du rendu validé : indicateur de compétence intégré au bandeau, sans fond ni bordure de bouton.

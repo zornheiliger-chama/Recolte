@@ -1,6 +1,6 @@
 # Récolte · Gathering Alerts
 
-**WoW Forever 1.60.1 · Interface 16001 · By Chamalla · Version 0.4.2 beta**
+**WoW Forever 1.60.1 · Interface 16001 · By Chamalla · Version 0.4.3 beta**
 
 [Documentation française](README.md)
 
@@ -12,19 +12,18 @@ Récolte displays an upper-screen gathering banner with the resource name, icon,
 
 | Edition | Installable addon | Guide |
 | --- | --- | --- |
-| English | [English ZIP](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.4.2-beta/Recolte_v0.4.2_EN_beta.zip) | [English guide](docs/Recolte_Documentation_v0.4.2_EN_beta.md) |
-| French | [French ZIP](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.4.2-beta/Recolte_v0.4.2_FR_beta.zip) | [Guide FR](docs/Recolte_Documentation_v0.4.2_FR_beta.md) |
+| English | [English ZIP](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.4.3-beta/Recolte_v0.4.3_EN_beta.zip) | [English guide](docs/Recolte_Documentation_v0.4.3_EN_beta.md) |
+| French | [French ZIP](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.4.3-beta/Recolte_v0.4.3_FR_beta.zip) | [Guide FR](docs/Recolte_Documentation_v0.4.3_FR_beta.md) |
 
-[Release and files](https://github.com/zornheiliger-chama/Recolte/releases/tag/v0.4.2-beta). Install one edition: both use the same **Recolte** folder and saved settings. The edition fixes the interface language; resource names supplied by GatherMate2 follow its language. The source checkout follows the game client's language automatically.
+[Release and files](https://github.com/zornheiliger-chama/Recolte/releases/tag/v0.4.3-beta). Install one edition: both use the same **Recolte** folder and saved settings. The edition fixes the interface language; resource names supplied by GatherMate2 follow its language. The source checkout follows the game client's language automatically.
 
 ## Changes
 
-- **Integrated skill indicator without a box**: an orange, yellow, green or gray dot on the banner surface.
-- Current rank and trained cap are centered below the dot, for example **195 / 225**. **+1 possible** or **No skill gain** appears on the right, centered between dot and rank.
-- Caps, inaccessible resources and unknown gains retain explicit messages with a gray dot. An unavailable rank shows **? / ?**.
-- Hover for skill details in the tooltip on the right. Sober / Alliance / Horde themes, progression filtering and the session report remain available.
+- **One line at the banner's right edge**, vertically aligned with the resource name: rank/cap, dash, coloured dot, dash and parenthesized message.
+- Compact rank, for example **112/224**, followed by the dot and **(+1 possible)**. The message remains on one line and scales down when needed.
+- The indicator has no box. Dot colour represents estimated difficulty; resource names keep item-quality colour. Hover details remain on the right.
 
-**Dot colour represents estimated difficulty; the resource name keeps its item-quality colour.** Skill gains are estimates, not guaranteed points. `/recolte test`, then Next, cycles four fictional states.
+Skill gains are estimates, not guaranteed points. `/recolte test`, then Next, cycles four fictional states.
 
 ## Session report
 
@@ -107,4 +106,4 @@ lua tests/run.lua
 python3 scripts/build_release.py
 ```
 
-See the [full guide](docs/Recolte_Documentation_v0.4.2_EN_beta.md) for limitations and in-game checks. Récolte is independent from Atelier. Third-party code and data are not redistributed. The addon does not gather, click, move your character or initiate interactions for you.
+See the [full guide](docs/Recolte_Documentation_v0.4.3_EN_beta.md) for limitations and in-game checks. Récolte is independent from Atelier. Third-party code and data are not redistributed. The addon does not gather, click, move your character or initiate interactions for you.
