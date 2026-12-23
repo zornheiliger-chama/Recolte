@@ -124,6 +124,98 @@ return function(R,eq,yes,near,setClock,secret)
     yes(U.recipeRows[1]:IsShown(),"linked recipes appear in report")
     U.rows[2].scripts.OnEnter(); eq(GameTooltip:GetOwner(),U.rows[2],"resource tooltip exposes price context")
     U.rows[2].scripts.OnLeave()
+    -- Sort through the real header callbacks and pagination, including numeric
+    -- values that would be misordered as text and missing versus zero quotes.
+    local original={rows=E.Rows,context=E.Context,forItem=E.ForItem,item=E.Item,items=S.db.items,
+        key=U.sortKey,ascending=U.sortAscending,page=U.page,selected=U.selected,recipePage=U.recipePage}
+    local fixture={
+        {id=1,name="Zinc",quantity=2,price=10,count=1},
+        {id=3,name="beta",quantity=10,price=100,count=2},
+        {id=4,name="Gamma",quantity=5,price=0,count=0},
+        {id=5,name="Delta",quantity=1,count=0},
+        {id=10,name="Equal",quantity=7,price=10,count=1},
+        {id=9,name="Equal",quantity=7,price=10,count=1},
+        {id=8,name="Equal",quantity=7,price=10,count=1},
+        {id=7,name="Equal",quantity=7,price=10,count=1},
+        {id=6,name="Equal",quantity=7,price=10,count=1},
+        {id=2,name="Alpha",quantity=100,price=2,count=10},
+    }
+    local byID,available,empty={},true,false
+    S.db.items={}
+    for _,d in ipairs(fixture) do byID[d.id]=d; S.db.items[d.id]={quantity=d.quantity,kind="Mining"} end
+    E.Context=function() if available then return {},{} end end
+    E.Item=function(id) return byID[id] and byID[id].name or original.item(id) end
+    E.ForItem=function(id)
+        local matches={}
+        for i=1,byID[id] and byID[id].count or 0 do matches[i]={recipe=bar,route="direct"} end
+        return matches
+    end
+    E.Rows=function()
+        local result,totals={},{quantity=0,types=0,known=0,value=0}
+        if not empty then
+            for _,d in ipairs(fixture) do
+                local v=d.price and d.price*d.quantity
+                result[#result+1]={id=d.id,name=d.name,kind="Mining",quantity=d.quantity,price=d.price,value=v}
+                totals.quantity=totals.quantity+d.quantity; totals.types=totals.types+1
+                if v then totals.known=totals.known+1; totals.value=totals.value+v end
+            end
+        end
+        return result,totals
+    end
+    local function click(key) U.headers[key].scripts.OnClick() end
+    local function ids()
+        local result={}
+        for page=1,U.pages do
+            U.page=page; U.Refresh()
+            for _,b in ipairs(U.rows) do local d=rawget(b,"data"); if d then result[#result+1]=d.id end end
+        end
+        return result
+    end
+    U.selected,U.recipePage=2,2; U.page=2
+    click("resource"); local sorted=ids()
+    eq(sorted[1],2,"resource header sorts names across all pages, ignoring ASCII case")
+    eq(sorted[#sorted],1,"alphabetic sort includes the original last-page candidate")
+    yes(U.headers.resource.arrow:IsShown(),"active header shows its direction indicator")
+    eq(U.headers.quantity.arrow:IsShown(),false,"inactive headers do not claim the active sort")
+    click("resource"); eq(U.rows[1].data.id,1,"second resource click reverses name order")
+    eq(U.page,1,"changing sort returns to the first page")
+    click("quantity"); sorted=ids()
+    eq(sorted[1],2,"quantity sorts numerically, with 100 before 10 and 2")
+    eq(sorted[2],3,"numeric quantity sort does not use rendered strings")
+    eq(table.concat(sorted,","),"2,3,6,7,8,9,10,4,1,5","numeric ties keep deterministic item identity order across pages")
+    click("quantity"); eq(U.rows[1].data.id,5,"second quantity click selects ascending order")
+    click("unit"); sorted=ids()
+    eq(sorted[1],3,"unit quote sorts by raw currency amount descending")
+    eq(sorted[#sorted],5,"missing quote stays last in descending order")
+    click("unit"); sorted=ids()
+    eq(sorted[1],4,"a known zero quote precedes positive quotes ascending")
+    eq(sorted[#sorted],5,"unknown quote is not treated as zero ascending")
+    click("value"); eq(U.rows[1].data.id,3,"gross value sorts by quantity times quote")
+    eq(U.rows[2].data.id,2,"gross value ordering differs from unit-price ordering")
+    click("value"); sorted=ids()
+    eq(sorted[1],4,"known zero gross value remains eligible for ascending order")
+    eq(sorted[#sorted],5,"missing gross value stays last ascending")
+    click("recipes"); eq(U.rows[1].data.id,2,"recipes sort numerically with ten ahead of two")
+    click("recipes"); eq(U.rows[1].data.id,5,"known zero recipe count sorts ahead of positive counts")
+    eq(U.selected,2,"sorting preserves the selected resource identity")
+    eq(U.recipePage,2,"sorting preserves the selected recipe page")
+    click("quantity"); fixture[1].quantity=200; U.Refresh()
+    eq(U.rows[1].data.id,1,"periodic refresh applies the chosen sort to new quantities")
+    eq(U.sortKey,"quantity","periodic refresh retains the active column")
+    U.headers.quantity.scripts.OnEnter()
+    eq(GameTooltip:GetOwner(),U.headers.quantity,"header tooltip belongs to the clicked column")
+    eq(GameTooltip:GetText(),R.L.SESSION_QUANTITY,"header tooltip is localized")
+    O.SetTab("general"); eq(GameTooltip:IsShown(),false,"leaving report hides header tooltip")
+    O.SetTab("session"); eq(U.sortKey,"quantity","tab changes preserve the chosen column")
+    eq(U.sortAscending,false,"tab changes preserve the chosen direction")
+    available=false; click("recipes")
+    eq(U.rows[1].recipes:GetText(),R.L.SESSION_UNKNOWN,"missing Atelier recipes stay unknown instead of becoming zero")
+    click("recipes"); yes(U.rows[1].data~=nil,"unknown recipe data sorts safely in both directions")
+    empty=true; click("unit"); yes(U.empty:IsShown(),"sorting an empty session is safe")
+    E.Rows,E.Context,E.ForItem,E.Item=original.rows,original.context,original.forItem,original.item
+    S.db.items=original.items
+    U.sortKey,U.sortAscending,U.page,U.selected,U.recipePage=original.key,original.ascending,original.page,original.selected,original.recipePage
+    U.Refresh()
     U.reset.scripts.OnClick(); eq(S.db.items[2770].quantity,5,"new session needs a second deliberate click")
     U.reset.scripts.OnClick(); eq(next(S.db.items),nil,"confirmed new session clears quantities")
     U.Refresh(); yes(U.empty:IsShown(),"empty report explains how collection starts")
