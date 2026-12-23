@@ -1,6 +1,6 @@
 # Récolte · Alertes
 
-**WoW Forever 1.60.1 · Interface 16001 · Par Chamalla · Version 0.4.5 bêta**
+**WoW Forever 1.60.1 · Interface 16001 · Par Chamalla · Version 0.4.6 bêta**
 
 [English documentation](README.en.md)
 
@@ -12,22 +12,18 @@ Récolte affiche un bandeau haut avec nom, icône, son et flèche de direction p
 
 | Édition | Add-on installable | Guide |
 | --- | --- | --- |
-| Française | [ZIP FR](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.4.5-beta/Recolte_v0.4.5_FR_beta.zip) | [Guide FR](docs/Recolte_Documentation_v0.4.5_FR_beta.md) |
-| Anglaise | [ZIP EN](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.4.5-beta/Recolte_v0.4.5_EN_beta.zip) | [English guide](docs/Recolte_Documentation_v0.4.5_EN_beta.md) |
+| Française | [ZIP FR](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.4.6-beta/Recolte_v0.4.6_FR_beta.zip) | [Guide FR](docs/Recolte_Documentation_v0.4.6_FR_beta.md) |
+| Anglaise | [ZIP EN](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.4.6-beta/Recolte_v0.4.6_EN_beta.zip) | [English guide](docs/Recolte_Documentation_v0.4.6_EN_beta.md) |
 
-[Version et fichiers](https://github.com/zornheiliger-chama/Recolte/releases/tag/v0.4.5-beta). Choisis une seule édition : elles utilisent le même dossier **Recolte** et les mêmes préférences. L'édition fixe la langue de l'interface ; les noms de ressources fournis par GatherMate2 suivent sa langue.
+[Version et fichiers](https://github.com/zornheiliger-chama/Recolte/releases/tag/v0.4.6-beta). Choisis une seule édition : elles utilisent le même dossier **Recolte** et les mêmes préférences. L'édition fixe la langue de l'interface ; les noms de ressources fournis par GatherMate2 suivent sa langue.
 
 ## Nouveautés
 
-**Chiffres complets :** le niveau et son plafond disposent maintenant d'une largeur calculée sur la police réellement affichée, avec une marge. **239/300** et **300/300** restent entiers ; le rond et le message se décalent automatiquement à leur suite.
+Les cinq en-têtes du rapport sont cliquables : **Ressource / catégorie**, **Qté**, **HDV unité**, **Estimation brute** et **Recettes liées**. Un clic trie, le suivant inverse le sens ; une flèche indique le tri actif. Le premier clic trie les noms par ordre croissant et les colonnes chiffrées par ordre décroissant.
 
-Le contenu du bandeau occupe désormais **trois lignes alignées à gauche** :
+Le tri porte sur **toute la session avant pagination**. Les prix et nombres de recettes inconnus restent en bas dans les deux sens ; un zéro connu reste une valeur valable. Les montants sont comparés numériquement. Le tri reste actif lors des rafraîchissements et des changements d'onglet ou de la réouverture des options, jusqu'à la déconnexion. Changer de tri revient à la première page et conserve la ressource sélectionnée et ses recettes. La catégorie reste sous le nom ; le premier en-tête trie par nom.
 
-1. Nom de la ressource, avec davantage de largeur.
-2. Distance et état de présence, ou indication de l'aperçu fictif.
-3. Niveau/plafond, tiret, rond coloré, tiret et message entre parenthèses, par exemple **220/240 · rond orange · (+1 possible)**.
-
-La progression reste intégrée, sans encadré, sous la distance et à l'écart de **Suivante**. Les commandes et les thèmes sont conservés ; l'infobulle de compétence à droite précise aussi l'origine connue ou confirmée de la cible. Le gain reste estimé, sans point garanti. `/recolte test`, puis Suivante, parcourt les quatre états fictifs.
+Le bandeau conserve ses trois lignes et l'affichage complet du niveau/plafond, jusqu'à **300/300**.
 
 ## Rapport de session
 
@@ -103,11 +99,11 @@ Le contrôle est demandé toutes les **0,10 s**, avec un intervalle de **0,35 s*
 
 ## Développement et validation
 
-**616 vérifications fonctionnelles** passent en FR et EN avec les API et widgets simulés, dont une passe avec les itérateurs réels de GatherMate2 1.52.8. Les éditions distribuées sont aussi vérifiées sur un client de langue opposée. Voir [VALIDATION.md](VALIDATION.md).
+**648 vérifications fonctionnelles** passent en FR et EN avec les API et widgets simulés, dont une passe avec les itérateurs réels de GatherMate2 1.52.8. Les éditions distribuées sont aussi vérifiées sur un client de langue opposée. Voir [VALIDATION.md](VALIDATION.md).
 
 ```sh
 lua tests/run.lua
 python3 scripts/build_release.py
 ```
 
-Le [guide complet](docs/Recolte_Documentation_v0.4.5_FR_beta.md) décrit les limites et les tests en jeu. Récolte est indépendant d'Atelier. Aucun code ni base de données tiers n'est redistribué. Récolte ne récolte, ne clique, ne déplace le personnage et ne déclenche aucune interaction à ta place.
+Le [guide complet](docs/Recolte_Documentation_v0.4.6_FR_beta.md) décrit les limites et les tests en jeu. Récolte est indépendant d'Atelier. Aucun code ni base de données tiers n'est redistribué. Récolte ne récolte, ne clique, ne déplace le personnage et ne déclenche aucune interaction à ta place.

@@ -1,19 +1,21 @@
-# Validation · Récolte 0.4.5 beta
+# Validation · Récolte 0.4.6 beta
 
 Date: **23 December 2026**. Target: WoW Forever **1.60.1**, interface **16001**.
 
 ## Results / Résultats
 
 - Lua 5.1.5 syntax validation for all addon modules and test files.
-- **616 checks** with a French interface and the installed GatherMate2 1.52.8 iterator code.
-- **616 checks** with an English interface and the same iterator code.
-- **616 checks** using standalone GatherMate2 contract fixtures.
-- **617 checks per packaged edition** with the opposite client language; the additional assertion verifies that the release's language override is respected.
+- **648 checks** with a French interface and the installed GatherMate2 1.52.8 iterator code.
+- **648 checks** with an English interface and the same iterator code.
+- **648 checks** using standalone GatherMate2 contract fixtures.
+- **649 checks per packaged edition** with the opposite client language; the additional assertion verifies that the release's language override is respected.
 - ZIP manifests, source equality except intentional edition metadata, dependency exclusion and SHA-256 checksums verified.
 
 These are the same functional checks in multiple configurations, not additive totals. Widgets and native game APIs are simulated. Loading installed iterator code is not an in-game session.
 
 ## New coverage / Nouveaux contrôles
+
+`tests/session.lua` adds 32 checks through the actual report header callbacks and refresh/pagination paths. They cover all five columns in both directions, numeric versus lexical order, whole-session pagination, deterministic ties, known zero versus missing quotes, unknown values last, recipe count sorting with and without Atelier, selection and recipe-page preservation, updated quantities, tab persistence, localized header tooltips and empty reports. Displayed rows and real callbacks are used with isolated report data fixtures. All earlier 616 functional checks remain. Native header hit areas and arrows still need a live client check.
 
 The reported clipping was reproduced by the growth regression with wider simulated digit metrics: the old fixed 46-unit rank field failed to contain the full text. The fixed version measures the entire rank/cap string, adds eight units of padding and reserves at least 64 units. Dot, separators and gain message follow the field's right edge. Six new assertions cover complete 239/300 and 300/300 text, adequate width and dot clearance; all earlier 610 checks remain. These simulated metrics exercise the failure but do not replace native font rendering checks.
 
@@ -72,6 +74,6 @@ Extract each ZIP into its own temporary directory, then use `RECOLTE_TEST_ADDON=
 
 ## In-game validation / Validation en jeu
 
-The user has tested previous versions. This version's native rendering and behaviour have not yet been verified in a running game. Confirm the character's profession ranks and caps, colour transitions after skill-ups, progression-first selection across both professions, the badge and its tooltip, and handoff. The catalogued required ranks and colour bands are estimates of known original-world thresholds; server-specific changes can differ. No exact skill-up probability or guaranteed point is claimed. Also confirm the gain tooltip to the right, the three left-aligned content rows, clearance from Next, long names and capped messages, progression-only filtering, the tooltip below Next, the taller banner and raised distance line, the texture-based banner and compass at different UI scales, native TGA loading and filtering, faction emblems, and automatic taxi departure/landing behaviour. Also confirm Next, larger gently pulsing live confirmations, floors, caves, native range, sounds, combat, instances and compatibility with other interfaces.
+The user has tested previous versions. This version's native rendering and behaviour have not yet been verified in a running game. Confirm the character's profession ranks and caps, colour transitions after skill-ups, progression-first selection across both professions, the badge and its tooltip, and handoff. The catalogued required ranks and colour bands are estimates of known original-world thresholds; server-specific changes can differ. No exact skill-up probability or guaranteed point is claimed. Also confirm all five clickable report headers, direction arrows, both sort orders across pages and refreshes, then the gain tooltip to the right, the three left-aligned content rows, clearance from Next, long names and capped messages, progression-only filtering, the tooltip below Next, the taller banner and raised distance line, the texture-based banner and compass at different UI scales, native TGA loading and filtering, faction emblems, and automatic taxi departure/landing behaviour. Also confirm Next, larger gently pulsing live confirmations, floors, caves, native range, sounds, combat, instances and compatibility with other interfaces.
 
 No real client preference, native tracking selection or GatherMate2 data was modified during automated validation. No external detection tool or yellow-dot reader is included. The 0.10-second interval is a polling request and does not guarantee spawn detection in that time.

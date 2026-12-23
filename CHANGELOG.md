@@ -1,5 +1,17 @@
 # Récolte · Historique
 
+## 0.4.6 bêta · 23 décembre 2026
+
+- Tri cliquable sur les cinq colonnes du rapport : ressource, quantité, prix unitaire HDV, estimation brute et recettes liées.
+- Sens croissant / décroissant au clic, flèche active et infobulles FR / EN. Premier clic alphabétique croissant ou numérique décroissant.
+- Tri global avant pagination, montants numériques, inconnus en bas dans les deux sens et égalités stables.
+- Tri conservé pendant les rafraîchissements et changements d'onglet ; retour à la première page lors d'un choix, sélection et détail des recettes conservés.
+- 648 vérifications fonctionnelles et 649 par édition installable. Éditions FR et EN actualisées ; rendu natif à confirmer en jeu.
+
+### English
+
+All five report headers support ascending/descending sorting with an active arrow and localized tooltips. Sorting applies globally before pagination, compares raw numeric amounts and keeps unknown prices or recipe counts last in both directions. Ties are deterministic. Refreshes, tab changes and reopening options retain the chosen sort during the login session; changing sort resets the resource page while preserving selection and recipe details.
+
 ## 0.4.5 bêta · 23 décembre 2026
 
 - Correction du niveau tronqué : largeur calculée sur le texte complet et la police du jeu, avec une marge et un minimum élargi.
