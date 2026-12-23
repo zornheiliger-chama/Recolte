@@ -52,10 +52,10 @@ return function(R, eq, yes, near, setClock, setCombat, secret, hbd, gm)
     R.Live.told, R.Live.currentKey = {}, nil
     R.Engine.states, R.Engine.lastAlert = {}, -math.huge
     R.Alert.Hide(true); setClock(1100)
-    R.Scan(); eq(R.Alert.frame.heading:GetText(), R.L.KNOWN, "known-location mode remains distinct")
+    R.Scan(); eq(R.Alert.sourceLabel, R.L.KNOWN, "known-location mode remains distinct")
     present = true
     R.Scan()
-    eq(R.Alert.frame.heading:GetText(), R.L.LIVE, "real proximity immediately replaces a known-location banner")
+    eq(R.Alert.sourceLabel, R.L.LIVE, "real proximity immediately replaces a known-location banner")
     eq(R.Alert.currentNode.name, R.L.COPPER, "live native name displayed")
     eq(R.Alert.currentNode.icon, "copper-icon", "live icon comes from matched catalogue entry")
     eq(R.Alert.frame.detail:GetText(), R.L.LIVE_DETAIL, "live detection is not presented as an unverified map prediction")

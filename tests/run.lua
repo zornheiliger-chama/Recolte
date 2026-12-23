@@ -219,7 +219,7 @@ LibStub = oldStub
 R.Theme.Initialize(); R.Options.Toggle()
 yes(R.Options.frame:IsShown(), "settings opens")
 R.Alert.Test(); local f = R.Alert.frame
-yes(f:IsShown(), "preview displayed"); eq(f.heading:GetText(), R.L.TEST, "preview honestly labelled")
+yes(f:IsShown(), "preview displayed"); eq(f.detail:GetText(), R.L.DEMO_DETAIL, "preview honestly labelled")
 eq(f.strata, "TOOLTIP", "preview stays above the settings window")
 near(f.point[4], 960, "default horizontally centred"); near(f.point[5], 907.2, "banner moved to 16 percent below top")
 local before = sounds
@@ -231,7 +231,7 @@ near(f.point[4] * 1.5, 960, "scaling preserves horizontal position")
 near(f.point[5] * 1.5, 907.2, "scaling preserves vertical position")
 R.Alert.SavePosition(); near(R.settings.posX, .5, "saved normalized x"); near(R.settings.posY, .84, "saved normalized y")
 R.settings.icon = false; R.Alert.ApplySettings(); eq(f.iconFrame:IsShown(), false, "icon toggle")
-eq(f.name:GetWidth(), 260, "text uses freed icon space while reserving the skill gain indicator")
+eq(f.name:GetWidth(), 402, "resource name uses the freed icon space on its own row")
 for _, theme in ipairs({ "Alliance", "Horde", "Sobre" }) do
     yes(R.Theme.Select(theme), "theme applies"); eq(R.settings.theme, theme, "theme persists")
 end
@@ -245,7 +245,7 @@ combat, inInstance = false, true; R.Scan(); eq(R.status.key, "PAUSED_INSTANCE", 
 inInstance, dead = false, true; R.Scan(); eq(R.status.key, "PAUSED_DEAD", "death pause")
 dead = false; trackHerbs, trackOre = true, true
 R.Scan(); yes(R.Alert.frame:IsShown(), "automatic alert shown")
-eq(f.heading:GetText(), R.L.KNOWN, "automatic alert never claims live detection")
+eq(R.Alert.sourceLabel, R.L.KNOWN, "automatic alert never claims live detection")
 eq(f.strata, "HIGH", "automatic alert restores ordinary game overlay priority")
 yes(f.detail:GetText():find(R.L.UNVERIFIED:lower(), 1, true), "automatic alert carries uncertainty")
 local oldSource = R.Source.Snapshot

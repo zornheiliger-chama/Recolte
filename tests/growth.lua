@@ -103,7 +103,7 @@ return function(R, eq, yes, near, setClock, secret)
     near(A.frame.gainSwatch.vertexColor[1],1,"orange status dot red channel")
     near(A.frame.gainSwatch.vertexColor[2],.5,"orange status dot green channel")
     near(A.frame.name.textColor[1],1,"common item name remains white, independently of orange progression")
-    yes(A.frame.name.point[4]+A.frame.name:GetWidth()<420,"resource name reserves room for gain indicator")
+    yes(A.frame.name.point[4]+A.frame.name:GetWidth()<A.frame:GetWidth()-14,"resource name remains within the banner")
     setClock(7100.4); A.Next()
     eq(A.currentNode.key,live.key,"Next can offer the lower-gain live resource after orange is skipped")
     local another={kind="Herb Gathering",nodeID=415,key="growth:another-orange",name="Another orange",distance=80,quality=1}
