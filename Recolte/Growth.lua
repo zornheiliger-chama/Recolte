@@ -79,6 +79,10 @@ end
 
 function G.Rank(node) return G.Assess(node).order end
 
+function G.Allowed(node)
+    return not R.settings.gainOnly or G.Rank(node) > 0
+end
+
 function G.Title(result)
     if result.order > 0 then return R.L.GAIN_POSSIBLE end
     return R.L["GAIN_" .. result.status] or R.L.GAIN_UNKNOWN

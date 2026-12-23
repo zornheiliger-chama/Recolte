@@ -69,6 +69,7 @@ function V.Pending()
     local node = V.Read()
     V.lastRead = node
     if not node then V.currentKey = nil; return nil end
+    if not R.Growth.Allowed(node) then return nil end
     local distance = R.Direction.Distance(node)
     if distance and distance <= R.arrivalRadius then V.Mark(node); return nil end
     local now = R.Now()

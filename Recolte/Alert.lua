@@ -17,9 +17,10 @@ function A.Place()
     local w, h = UIParent:GetWidth(), UIParent:GetHeight()
     local scale = f:GetScale()
     local x, y = (R.settings.posX or .5) * w, (R.settings.posY or .84) * h
-    local bottom = (56 + (R.settings.direction and 132 or 0)) * scale + 12
+    local halfHeight = f:GetHeight() / 2
+    local bottom = (halfHeight + (R.settings.direction and 132 or 0)) * scale + 12
     x = math.max(280 * scale + 12, math.min(w - 280 * scale - 12, x))
-    y = math.max(bottom, math.min(h - 56 * scale - 12, y))
+    y = math.max(bottom, math.min(h - halfHeight * scale - 12, y))
     -- SetPoint offsets are measured in the alert's local units, not its parent's.
     f:ClearAllPoints(); f:SetPoint("CENTER", UIParent, "BOTTOMLEFT", x / scale, y / scale)
 end
@@ -102,7 +103,7 @@ end
 function A.CreateNext(parent)
     local b = CreateFrame("Button", nil, parent, "BackdropTemplate")
     A.nextButton = b
-    b:SetPoint("BOTTOMRIGHT", -12, 10); b:SetSize(104, 26)
+    b:SetPoint("BOTTOMRIGHT", -12, 16); b:SetSize(104, 30)
     b.art = b:CreateTexture(nil, "BACKGROUND"); b.art:SetAllPoints(b)
     R.Theme.Asset(b.art, "Button")
     b.text = b:CreateFontString(nil, "OVERLAY")
@@ -117,7 +118,9 @@ function A.CreateNext(parent)
     b:SetScript("OnClick", A.Next)
     b:SetScript("OnEnter", function(self)
         if not GameTooltip then return end
-        GameTooltip:SetOwner(self, "ANCHOR_TOP"); GameTooltip:SetText(R.L.NEXT_TITLE)
+        GameTooltip:SetOwner(self, "ANCHOR_NONE")
+        GameTooltip:ClearAllPoints(); GameTooltip:SetPoint("TOP", self, "BOTTOM", 0, -8)
+        GameTooltip:SetText(R.L.NEXT_TITLE)
         GameTooltip:AddLine(R.L.NEXT_HELP, .8, .85, .85, true); GameTooltip:Show()
     end)
     b:SetScript("OnLeave", function() if GameTooltip then GameTooltip:Hide() end end)
@@ -236,10 +239,10 @@ function A.Create()
     local T = R.Theme
     local f = CreateFrame("Frame", "RecolteAlertFrame", UIParent, "BackdropTemplate")
     A.frame = f
-    f:SetSize(560, 112); f:SetFrameStrata("HIGH"); f:SetClampedToScreen(true)
+    f:SetSize(560, 128); f:SetFrameStrata("HIGH"); f:SetClampedToScreen(true)
     f:SetMovable(true); f:EnableMouse(false); f:RegisterForDrag("LeftButton")
     f.background = f:CreateTexture(nil, "BACKGROUND"); f.background:SetAllPoints(f)
-    -- The power-of-two 2048x512 texture contains an undistorted 5:1 banner.
+    -- Sample the HD artwork's painted area; the taller frame adds breathing room.
     f.background:SetTexCoord(0, 1, .1, .9); T.Asset(f.background, "Banner", true)
     f.skinMark = f:CreateTexture(nil, "ARTWORK")
     f.skinMark:SetPoint("LEFT", 21, 4); f.skinMark:SetSize(38, 48)
@@ -258,7 +261,7 @@ function A.Create()
     end
     f.heading = label(10, "gold"); f.heading:SetPoint("TOPLEFT", 166, -19); f.heading:SetWidth(310)
     f.name = label(26, "text"); f.name:SetPoint("TOPLEFT", 166, -39); f.name:SetSize(374, 32)
-    f.detail = label(12, "muted"); f.detail:SetPoint("TOPLEFT", 166, -82); f.detail:SetWidth(254)
+    f.detail = label(12, "muted"); f.detail:SetPoint("TOPLEFT", 166, -80); f.detail:SetWidth(254)
     f.gainFrame = CreateFrame("Frame", nil, f)
     f.gainFrame:SetPoint("TOPRIGHT", -14, -40); f.gainFrame:SetSize(126, 34); f.gainFrame:EnableMouse(true)
     local art = f.gainFrame:CreateTexture(nil, "BACKGROUND"); art:SetAllPoints(f.gainFrame); T.Asset(art, "Button")
@@ -338,6 +341,7 @@ end
 
 function A.UpdateDynamic()
     if not A.frame or not A.currentNode then return end
+    if A.ClearFiltered() then return end
     local node, f = A.currentNode, A.frame
     A.UpdateGain()
     f.name:SetTextColor(R.Priority.Color(node))
@@ -352,6 +356,7 @@ function A.UpdateDynamic()
 end
 
 function A.ShowNode(node, test, silent)
+    if not test and not R.Growth.Allowed(node) then return false end
     local f = A.Create()
     -- Keep tests and the movable preview visible above the settings window.
     f:SetFrameStrata(test and "TOOLTIP" or "HIGH")
@@ -368,6 +373,18 @@ function A.ShowNode(node, test, silent)
     f:SetAlpha(A.unlocked and 1 or 0); f:Show()
     A.UpdateControls()
     if not silent then A.PlaySound() end
+    return true
+end
+
+-- Filtering is not a manual dismissal: allow this target again if its gain
+-- becomes eligible after training, or when the option is disabled.
+function A.ClearFiltered()
+    local node = A.currentNode
+    if not node or A.isTest or R.Growth.Allowed(node) then return false end
+    if node.live then R.Live.Defer(node) else R.Engine.Defer(node.key) end
+    A.currentNode, A.holdUntil, A.sourcePresent = nil, nil, false
+    A.Hide(true)
+    return true
 end
 
 function A.Test(silent)

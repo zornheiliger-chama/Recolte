@@ -39,7 +39,8 @@ function E.Evaluate(nodes, now, canShow, manual, current)
             end
             if node.distance <= settings.radius then s.inside = true
             elseif node.distance > settings.radius + 12 then s.inside, s.announced = false, false end
-            if node.distance <= settings.radius and not s.arrived and not s.announced and now - s.last >= settings.cooldown then
+            if node.distance <= settings.radius and not s.arrived and not s.announced and now - s.last >= settings.cooldown
+                and R.Growth.Allowed(node) then
                 if R.Priority.Before(node, chosen) then chosen = node end
             end
         end

@@ -26,6 +26,7 @@ function R.Scan(manual)
     if R.Call(UnitIsDeadOrGhost, "player") then R.Alert.Hide(); R.SetStatus("PAUSED_DEAD"); return end
     if R.Alert.unlocked then return end
     R.Growth.Refresh()
+    R.Alert.ClearFiltered()
     local liveOK, live = pcall(R.Live.Pending)
     if not liveOK then R.lastLiveError = type(live) == "string" and R.Plain(live) and live or "Unavailable live data"
     else
@@ -48,7 +49,9 @@ function R.Scan(manual)
         return
     end
     local nearby = 0
-    for _, node in ipairs(nodes) do if node.distance <= s.radius then nearby = nearby + 1 end end
+    for _, node in ipairs(nodes) do
+        if node.distance <= s.radius and R.Growth.Allowed(node) then nearby = nearby + 1 end
+    end
     R.SetStatus(status, count, nearby)
     -- Decide before displaying either candidate: a scan produces one sound.
     -- Progression outranks source confidence; live wins at equal progression.
