@@ -103,7 +103,7 @@ end
 function A.CreateNext(parent)
     local b = CreateFrame("Button", nil, parent, "BackdropTemplate")
     A.nextButton = b
-    b:SetPoint("BOTTOMRIGHT", -12, 16); b:SetSize(104, 30)
+    b:SetPoint("BOTTOMRIGHT", -12, 16); b:SetSize(128, 32)
     b.art = b:CreateTexture(nil, "BACKGROUND"); b.art:SetAllPoints(b)
     R.Theme.Asset(b.art, "Button")
     b.text = b:CreateFontString(nil, "OVERLAY")
@@ -195,7 +195,8 @@ function A.GainTooltip()
     if not GameTooltip or not A.currentNode then return end
     local result = R.Growth.Assess(A.currentNode, A.isTest)
     local profession = R.Growth.Profession(result.kind)
-    GameTooltip:SetOwner(A.frame.gainFrame, "ANCHOR_TOP")
+    GameTooltip:SetOwner(A.frame.gainFrame, "ANCHOR_NONE")
+    GameTooltip:ClearAllPoints(); GameTooltip:SetPoint("TOPLEFT", A.frame.gainFrame, "TOPRIGHT", 12, 0)
     GameTooltip:SetText(string.format(R.L.GAIN_TOOLTIP, profession))
     GameTooltip:AddLine(A.currentNode.name or R.L.RESOURCE, R.Priority.Color(A.currentNode))
     if result.rank then GameTooltip:AddLine(string.format(R.L.GAIN_RANK, profession, result.rank, result.cap), 1, 1, 1) end
@@ -212,7 +213,7 @@ function A.UpdateGain()
     local f = A.frame
     f.gainTitle:SetText(R.Growth.Title(result)); f.gainDetail:SetText(R.Growth.Summary(result))
     R.Theme.Font(f.gainDetail, 10)
-    if f.gainDetail:GetStringWidth() > 112 then R.Theme.Font(f.gainDetail, 9) end
+    if f.gainDetail:GetStringWidth() > f.gainDetail:GetWidth() then R.Theme.Font(f.gainDetail, 9) end
     f.gainTitle:SetTextColor(unpack(R.Growth.colors[result.status]))
     f.gainSwatch:SetColorTexture(unpack(R.Growth.colors[result.status]))
     local token = result.status .. ":" .. tostring(result.rank) .. ":" .. tostring(result.cap) .. ":" .. tostring(result.required)
@@ -239,7 +240,7 @@ function A.Create()
     local T = R.Theme
     local f = CreateFrame("Frame", "RecolteAlertFrame", UIParent, "BackdropTemplate")
     A.frame = f
-    f:SetSize(560, 128); f:SetFrameStrata("HIGH"); f:SetClampedToScreen(true)
+    f:SetSize(560, 136); f:SetFrameStrata("HIGH"); f:SetClampedToScreen(true)
     f:SetMovable(true); f:EnableMouse(false); f:RegisterForDrag("LeftButton")
     f.background = f:CreateTexture(nil, "BACKGROUND"); f.background:SetAllPoints(f)
     -- Sample the HD artwork's painted area; the taller frame adds breathing room.
@@ -263,14 +264,14 @@ function A.Create()
     f.name = label(26, "text"); f.name:SetPoint("TOPLEFT", 166, -39); f.name:SetSize(374, 32)
     f.detail = label(12, "muted"); f.detail:SetPoint("TOPLEFT", 166, -80); f.detail:SetWidth(254)
     f.gainFrame = CreateFrame("Frame", nil, f)
-    f.gainFrame:SetPoint("TOPRIGHT", -14, -40); f.gainFrame:SetSize(126, 34); f.gainFrame:EnableMouse(true)
+    f.gainFrame:SetPoint("TOPRIGHT", -14, -40); f.gainFrame:SetSize(152, 40); f.gainFrame:EnableMouse(true)
     local art = f.gainFrame:CreateTexture(nil, "BACKGROUND"); art:SetAllPoints(f.gainFrame); T.Asset(art, "Button")
     f.gainSwatch = f.gainFrame:CreateTexture(nil, "OVERLAY")
-    f.gainSwatch:SetPoint("TOPLEFT", 6, -7); f.gainSwatch:SetSize(3, 20)
+    f.gainSwatch:SetPoint("TOPLEFT", 9, -10); f.gainSwatch:SetSize(3, 20)
     f.gainTitle = f.gainFrame:CreateFontString(nil, "OVERLAY"); T.Font(f.gainTitle, 13)
-    f.gainTitle:SetPoint("TOP", 3, -5); f.gainTitle:SetWidth(112)
+    f.gainTitle:SetPoint("TOP", 4, -7); f.gainTitle:SetWidth(120)
     f.gainDetail = f.gainFrame:CreateFontString(nil, "OVERLAY"); T.Font(f.gainDetail, 9); T.Text(f.gainDetail, "text")
-    f.gainDetail:SetPoint("TOP", 3, -20); f.gainDetail:SetWidth(112)
+    f.gainDetail:SetPoint("TOP", 4, -23); f.gainDetail:SetWidth(120)
     f.gainFrame:SetScript("OnEnter", function() A.gainHover = true; A.GainTooltip() end)
     f.gainFrame:SetScript("OnLeave", function() A.gainHover = false; if GameTooltip then GameTooltip:Hide() end end)
     f.direction = R.Direction.Create(f)
@@ -324,8 +325,8 @@ function A.ApplySettings()
         local _, _, _, _, y = text:GetPoint(1)
         text:ClearAllPoints(); text:SetPoint("TOPLEFT", start, y)
     end
-    local nameWidth = width - 138
-    f.heading:SetWidth(width - 54); f.name:SetWidth(nameWidth); f.detail:SetWidth(width - 120)
+    local nameWidth = width - f.gainFrame:GetWidth() - 12
+    f.heading:SetWidth(width - 54); f.name:SetWidth(nameWidth); f.detail:SetWidth(width - A.nextButton:GetWidth() - 16)
     f.name:SetHeight(confirmed and 36 or 32)
     f.name:SetWordWrap(false)
     R.Theme.Font(f.heading, confirmed and 12 or 10)
