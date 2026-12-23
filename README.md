@@ -1,6 +1,6 @@
 # Récolte · Alertes
 
-**WoW Forever 1.60.1 · Interface 16001 · Par Chamalla · Version 0.4.1 bêta**
+**WoW Forever 1.60.1 · Interface 16001 · Par Chamalla · Version 0.4.2 bêta**
 
 [English documentation](README.en.md)
 
@@ -12,37 +12,19 @@ Récolte affiche un bandeau haut avec nom, icône, son et flèche de direction p
 
 | Édition | Add-on installable | Guide |
 | --- | --- | --- |
-| Française | [ZIP FR](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.4.1-beta/Recolte_v0.4.1_FR_beta.zip) | [Guide FR](docs/Recolte_Documentation_v0.4.1_FR_beta.md) |
-| Anglaise | [ZIP EN](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.4.1-beta/Recolte_v0.4.1_EN_beta.zip) | [English guide](docs/Recolte_Documentation_v0.4.1_EN_beta.md) |
+| Française | [ZIP FR](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.4.2-beta/Recolte_v0.4.2_FR_beta.zip) | [Guide FR](docs/Recolte_Documentation_v0.4.2_FR_beta.md) |
+| Anglaise | [ZIP EN](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.4.2-beta/Recolte_v0.4.2_EN_beta.zip) | [English guide](docs/Recolte_Documentation_v0.4.2_EN_beta.md) |
 
-[Version et fichiers](https://github.com/zornheiliger-chama/Recolte/releases/tag/v0.4.1-beta). Choisis une seule édition : elles utilisent le même dossier **Recolte** et les mêmes préférences. L'édition fixe la langue de l'interface ; les noms de ressources fournis par GatherMate2 suivent sa langue.
+[Version et fichiers](https://github.com/zornheiliger-chama/Recolte/releases/tag/v0.4.2-beta). Choisis une seule édition : elles utilisent le même dossier **Recolte** et les mêmes préférences. L'édition fixe la langue de l'interface ; les noms de ressources fournis par GatherMate2 suivent sa langue.
 
 ## Nouveautés
 
-- **Correctif de fermeture des options** : la croix ferme la fenêtre complète depuis Général et Rapport de session. La mise à l’échelle porte sur toute la fenêtre.
+- **Indicateur de progression intégré au bandeau**, sans encadré : un rond orange, jaune, vert ou gris.
+- Le niveau actuel et son plafond sont centrés sous le rond, par exemple **195 / 225**. Le texte **+1 possible** ou **Pas d'évolution** se place à droite, centré entre le rond et le niveau.
+- Les plafonds, ressources inaccessibles et gains inconnus gardent un message explicite avec un rond gris. Un niveau indisponible affiche **? / ?**.
+- Le survol conserve les détails de compétence dans l'infobulle à droite. Les thèmes Sobre / Alliance / Horde, le filtre de progression et le rapport de session restent disponibles.
 
-- Deux onglets : **Général** et **Rapport de session**, accessible aussi par `/recolte session`.
-- Ressources réellement récoltées, regroupées par objet et catégorie : quantités, prix unitaire enregistré, valeur brute estimée et recettes liées.
-- Sélection d'une ressource pour voir les recettes apprises du personnage, directement ou via une transformation apprise, et les quantités couvertes par les sacs.
-- Intégration **Atelier facultative**, en lecture seule : synchroniser les métiers et scanner l'HDV dans Atelier. Sans données, le comptage fonctionne et les prix restent inconnus.
-- Rapport conservé après `/reload`, nouvelle session à la connexion ; commandes de pause/reprise et remise à zéro confirmée. Le suivi des récoltes reste indépendant des alertes.
-
-- Infobulle du **gain de compétence à droite de l'encart**, avec une marge, pour dégager les commandes de fermeture et de suspension.
-- Encarts **Gain et Suivante plus larges**, avec davantage de marge intérieure autour du texte. La hauteur du bandeau est ajustée pour conserver leur espacement ; le nom et la distance réservent automatiquement la place nécessaire.
-
-- Option **« Ressources permettant de progresser »**, désactivée initialement : ne conserve que les ressources orange, jaunes ou vertes dans les alertes et Suivante. Les ressources grises, au plafond, inaccessibles ou au gain inconnu sont masquées. Les repères de GatherMate2 ne sont pas modifiés.
-- Une cible qui devient grise ou atteint son plafond disparaît sans attendre la durée minimale. Désactiver le filtre permet à nouveau les ressources sans gain. L'aperçu fictif conserve ses quatre couleurs.
-- Infobulle de **Suivante sous le bouton**, bandeau légèrement plus haut, bouton mieux espacé et ligne de distance remontée.
-- **Progression d'abord : orange → jaune → vert → gris**, en fonction de la compétence actuelle du personnage en minage ou en herboristerie. Suivante applique le même classement.
-- Un encart coloré **« +1 possible »** affiche la difficulté estimée et le niveau actuel, par exemple **« Jaune · 150/225 »**. Gris affiche **« Aucun gain »**, un plafond **« Plafond atteint »**, et une ressource inaccessible **« Trop difficile »**.
-- Le nom garde sa couleur de qualité d'objet. La couleur de l'encart indique le potentiel de progression, qui est une information différente.
-- La progression passe aussi avant la confirmation à courte portée : un emplacement connu orange peut prendre le relais sur une ressource réelle verte. À progression égale, confirmation réelle, qualité du matériau puis distance départagent les cibles.
-- Le niveau est actualisé après un gain de compétence, un apprentissage ou un changement de plafond, sans `/reload`. Les bonus de récolte sont pris en compte pour l'accès à une ressource ; la progression est estimée depuis le niveau de base.
-- Les ressources trop difficiles, les métiers non appris et les seuils inconnus ne reçoivent pas de fausse promesse de gain. Un plafond atteint est classé avec les ressources sans gain.
-
-Le bandeau HD, les thèmes, la flèche, Suivante, la croix, l'œil, les confirmations agrandies et leur pulsation sont conservés. Le passage de cible à 10 m et les pauses en combat, en instance et en vol restent actifs.
-
-**Il s'agit d'une estimation fondée sur les seuils connus : aucun point ni pourcentage de chance n'est garanti.** L'aperçu `/recolte test`, puis Suivante, permet d'essayer les quatre couleurs avec des données fictives.
+**La couleur du rond indique la difficulté estimée ; le nom de la ressource conserve sa couleur de qualité.** Le gain reste estimé, sans point garanti. `/recolte test`, puis Suivante, parcourt les quatre états fictifs.
 
 ## Rapport de session
 
@@ -125,4 +107,4 @@ lua tests/run.lua
 python3 scripts/build_release.py
 ```
 
-Le [guide complet](docs/Recolte_Documentation_v0.4.1_FR_beta.md) décrit les limites et les tests en jeu. Récolte est indépendant d'Atelier. Aucun code ni base de données tiers n'est redistribué. Récolte ne récolte, ne clique, ne déplace le personnage et ne déclenche aucune interaction à ta place.
+Le [guide complet](docs/Recolte_Documentation_v0.4.2_FR_beta.md) décrit les limites et les tests en jeu. Récolte est indépendant d'Atelier. Aucun code ni base de données tiers n'est redistribué. Récolte ne récolte, ne clique, ne déplace le personnage et ne déclenche aucune interaction à ta place.

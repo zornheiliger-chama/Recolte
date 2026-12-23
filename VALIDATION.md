@@ -1,4 +1,4 @@
-# Validation · Récolte 0.4.1 beta
+# Validation · Récolte 0.4.2 beta
 
 Date: **23 December 2026**. Target: WoW Forever **1.60.1**, interface **16001**.
 
@@ -14,6 +14,8 @@ Date: **23 December 2026**. Target: WoW Forever **1.60.1**, interface **16001**.
 These are the same functional checks in multiple configurations, not additive totals. Widgets and native game APIs are simulated. Loading installed iterator code is not an in-game session.
 
 ## New coverage / Nouveaux contrôles
+
+This version integrates the approved unboxed status layout. Existing growth checks now inspect the dot tint and separately rendered rank rather than the former coloured title/combined label. The free-icon-space assertion reserves the wider invisible hover group. All 610 functional checks remain; no new tests mirror purely cosmetic coordinates. StatusDot.tga is validated for its 128 × 128 dimensions, white RGB mask, complete 32-bit alpha payload and antialiased circular edge, and inclusion in both release archives. Native placement, long messages, all four colours and the three themes still require in-game confirmation.
 
 `tests/options_window.lua` first reproduced the reported failure against the pre-fix callback: clicking X left the root window shown. After the fix, the same test verifies closing from General and Session report, unchanged alert preference, reopening with the same selected tab, whole-window scaling at a short screen height, restored scaling and movable-preview cleanup. The callbacks retain a stable root frame reference even though the settings builder later reuses its local panel variable. The earlier 597 checks remain in the suite.
 
@@ -39,7 +41,7 @@ It also checks the HD needle's rotation in the four directions and asset selecti
 
 `tests/flight.lua` checks immediate taxi departure pause, hidden banner and compass, no source scans in flight, manual Next respecting pause, automatic landing resume, preservation of enabled preference, other flying states, explicit flight setting, unavailable or restricted APIs, and continued manual pause after landing.
 
-Ten TGA media files are checked for power-of-two dimensions, 32-bit RGBA format, complete pixel payload and antialiased alpha edges. Installable archives are checked to include every media file exactly. Assets are original vector artwork rasterized with AppKit; no third-party media is bundled. Native glyphs and faction/resource icons are loaded from installed game/dependency textures.
+Eleven TGA media files are checked for power-of-two dimensions, 32-bit RGBA format, complete pixel payload and antialiased alpha edges. Installable archives are checked to include every media file exactly. Assets are original vector artwork rasterized with AppKit; no third-party media is bundled. Native glyphs and faction/resource icons are loaded from installed game/dependency textures.
 
 `tests/notification.lua` verifies fresh-snapshot selection by Next, immediate manual handoff before minimum duration and automatic spacing, skip suppression, no-alternative feedback, combat pause preservation, live-target skip cooldown, translated tooltips, and fictional preview handling.
 

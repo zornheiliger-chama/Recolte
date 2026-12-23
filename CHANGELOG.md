@@ -1,5 +1,18 @@
 # Récolte · Historique
 
+## 0.4.2 bêta · 23 décembre 2026
+
+- Application du rendu validé : indicateur de compétence intégré au bandeau, sans fond ni bordure de bouton.
+- Rond HD orange, jaune, vert ou gris, niveau centré dessous, message de gain à droite centré sur l'ensemble.
+- Message gris « Pas d'évolution » en français ; plafonds et états indisponibles gardent leurs libellés, niveau inconnu indiqué ? / ?.
+- Nouvelle texture StatusDot.tga avec source vectorielle, transparence et bords lissés, indépendante du thème.
+- Détails de compétence toujours accessibles au survol dans l'infobulle à droite ; largeur réservée au nom ajustée et messages longs adaptés.
+- 610 vérifications fonctionnelles et 611 par édition installable. Éditions FR et EN actualisées.
+
+### English
+
+The approved unboxed skill indicator is integrated into the banner: a coloured HD dot, rank/cap centered underneath and gain text to the right, centered between them. The four dot colours cover progression and neutral states; explicit capped, blocked, unlearned and unknown messages remain. A new antialiased transparent texture is included. Hover details remain on the right, long messages adapt and the resource name retains reserved space.
+
 ## 0.4.1 bêta · 23 décembre 2026
 
 - Correction de la croix des options : elle masque la fenêtre complète, depuis Général comme depuis Rapport de session.

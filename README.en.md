@@ -1,6 +1,6 @@
 # Récolte · Gathering Alerts
 
-**WoW Forever 1.60.1 · Interface 16001 · By Chamalla · Version 0.4.1 beta**
+**WoW Forever 1.60.1 · Interface 16001 · By Chamalla · Version 0.4.2 beta**
 
 [Documentation française](README.md)
 
@@ -12,38 +12,19 @@ Récolte displays an upper-screen gathering banner with the resource name, icon,
 
 | Edition | Installable addon | Guide |
 | --- | --- | --- |
-| English | [English ZIP](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.4.1-beta/Recolte_v0.4.1_EN_beta.zip) | [English guide](docs/Recolte_Documentation_v0.4.1_EN_beta.md) |
-| French | [French ZIP](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.4.1-beta/Recolte_v0.4.1_FR_beta.zip) | [Guide FR](docs/Recolte_Documentation_v0.4.1_FR_beta.md) |
+| English | [English ZIP](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.4.2-beta/Recolte_v0.4.2_EN_beta.zip) | [English guide](docs/Recolte_Documentation_v0.4.2_EN_beta.md) |
+| French | [French ZIP](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.4.2-beta/Recolte_v0.4.2_FR_beta.zip) | [Guide FR](docs/Recolte_Documentation_v0.4.2_FR_beta.md) |
 
-[Release and files](https://github.com/zornheiliger-chama/Recolte/releases/tag/v0.4.1-beta). Install one edition: both use the same **Recolte** folder and saved settings. The edition fixes the interface language; resource names supplied by GatherMate2 follow its language. The source checkout follows the game client's language automatically.
+[Release and files](https://github.com/zornheiliger-chama/Recolte/releases/tag/v0.4.2-beta). Install one edition: both use the same **Recolte** folder and saved settings. The edition fixes the interface language; resource names supplied by GatherMate2 follow its language. The source checkout follows the game client's language automatically.
 
 ## Changes
 
-- **Options close fix**: the X closes the entire window from General and Session report. Small-screen scaling applies to the whole window.
+- **Integrated skill indicator without a box**: an orange, yellow, green or gray dot on the banner surface.
+- Current rank and trained cap are centered below the dot, for example **195 / 225**. **+1 possible** or **No skill gain** appears on the right, centered between dot and rank.
+- Caps, inaccessible resources and unknown gains retain explicit messages with a gray dot. An unavailable rank shows **? / ?**.
+- Hover for skill details in the tooltip on the right. Sober / Alliance / Horde themes, progression filtering and the session report remain available.
 
-- **General** and **Session report** tabs; `/recolte session` opens the report directly.
-- Actually harvested items aggregated by resource and category: quantities, recorded unit prices, gross estimates and linked recipes.
-- Select a resource to view this character's learned recipes, direct or through learned intermediates, and crafts covered by bag contents.
-- Optional **read-only Atelier integration**: synchronize professions and scan the AH in Atelier. Recording works independently; missing prices remain unknown.
-- `/reload` retains the report; a fresh login starts a new session. Pause/resume and confirmed reset controls are available independently of alerts.
-
-- **Skill-gain tooltip to the right of its badge**, with a gap, leaving the close and pause controls unobscured.
-- **Wider Gain and Next controls**, with more text padding. Banner height is adjusted to preserve the gap between them; the resource name and distance reserve their required space automatically.
-
-- Optional **“Only show skill-up resources”**, off by default: only orange, yellow or green resources appear in alerts and Next. Gray, capped, inaccessible and unknown-gain resources are hidden. GatherMate2 markers are unchanged.
-- A target that becomes gray or reaches its trained cap disappears before the minimum duration. Turning the filter off permits no-gain resources again. Fictional previews still show all four colours.
-- **Next tooltip below its button**, a slightly taller banner, more button spacing and a raised distance line.
-
-- **Progression first: orange → yellow → green → gray**, based on the character's current Mining or Herbalism rank. Next uses the same order.
-- A coloured **“+1 possible”** badge shows estimated difficulty and current rank, for example **“Yellow · 150/225”**. Gray shows **“No skill gain”**; caps and inaccessible resources have explicit messages.
-- The resource name keeps its item-quality colour. Badge colour conveys skill progression, a separate property.
-- Progression also precedes short-range confirmation: an orange known location can replace a green live resource. At equal progression, live confirmation, material quality and distance break ties.
-- Skill gains, learning and cap changes refresh the display without reloading. Gathering bonuses affect access; progression is estimated from base rank.
-- Too-difficult resources, unlearned professions and unknown thresholds never receive an invented gain estimate. A reached profession cap ranks with no-gain resources.
-
-The HD banner, skins, arrow, Next, close, eye, larger live confirmations and gentle pulse remain. Arrival handoff at 10 m and combat, instance and flight pauses are preserved.
-
-**These are estimates from known thresholds, with no guaranteed point or percentage.** `/recolte test`, then Next, cycles through four fictional colour examples.
+**Dot colour represents estimated difficulty; the resource name keeps its item-quality colour.** Skill gains are estimates, not guaranteed points. `/recolte test`, then Next, cycles four fictional states.
 
 ## Session report
 
@@ -126,4 +107,4 @@ lua tests/run.lua
 python3 scripts/build_release.py
 ```
 
-See the [full guide](docs/Recolte_Documentation_v0.4.1_EN_beta.md) for limitations and in-game checks. Récolte is independent from Atelier. Third-party code and data are not redistributed. The addon does not gather, click, move your character or initiate interactions for you.
+See the [full guide](docs/Recolte_Documentation_v0.4.2_EN_beta.md) for limitations and in-game checks. Récolte is independent from Atelier. Third-party code and data are not redistributed. The addon does not gather, click, move your character or initiate interactions for you.
