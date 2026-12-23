@@ -262,4 +262,5 @@ assert(loadfile("tests/notification.lua"))()(R, eq, yes, near, function(v) clock
 assert(loadfile("tests/priority.lua"))()(R, eq, yes, near, function(v) clock = v end, secret, gm)
 assert(loadfile("tests/flight.lua"))()(R, eq, yes, near, function(v) clock = v end, secret)
 assert(loadfile("tests/growth.lua"))()(R, eq, yes, near, function(v) clock = v end, secret)
+assert(loadfile("tests/gain_filter.lua"))()(R, eq, yes, near, function(v) clock = v end)
 print(string.format("PASS: %d checks | locale=%s | installed GatherMate iterators=%s", checks, R.locale, tostring(usingInstalled)))
