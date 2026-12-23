@@ -104,6 +104,18 @@ return function(R, eq, yes, near, setClock, secret)
     near(A.frame.gainSwatch.vertexColor[2],.5,"orange status dot green channel")
     near(A.frame.name.textColor[1],1,"common item name remains white, independently of orange progression")
     yes(A.frame.name.point[4]+A.frame.name:GetWidth()<A.frame:GetWidth()-14,"resource name remains within the banner")
+    -- Regression: native glyph widths can exceed the old fixed 46-unit field.
+    local rankText = A.frame.gainDetail
+    local oldMeasure = rawget(rankText,"GetStringWidth")
+    rankText.GetStringWidth = function(self) return #self:GetText() * 10 end
+    for _,rank in ipairs({239,300}) do
+        skills[2].rank=rank; G.Invalidate(); A.UpdateGain()
+        eq(rankText:GetText(),rank.."/300","full three-digit rank and cap are retained")
+        yes(rankText:GetWidth()>=rankText:GetStringWidth()+4,"rank field fits the full native glyph width with padding")
+        yes(A.frame.gainSwatch.point[2]==rankText and A.frame.gainSwatch.point[3]=="RIGHT" and A.frame.gainSwatch.point[4]>=4,"status dot stays clear of the expanded rank")
+    end
+    rankText.GetStringWidth=oldMeasure
+    skills[2].rank=200; G.Invalidate(); A.UpdateGain()
     setClock(7100.4); A.Next()
     eq(A.currentNode.key,live.key,"Next can offer the lower-gain live resource after orange is skipped")
     local another={kind="Herb Gathering",nodeID=415,key="growth:another-orange",name="Another orange",distance=80,quality=1}
