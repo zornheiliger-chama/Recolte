@@ -1,21 +1,27 @@
-# Validation · Récolte 0.2.4 beta
+# Validation · Récolte 0.3.0 beta
 
-Date: **22 December 2026**. Target: WoW Forever **1.60.1**, interface **16001**.
+Date: **23 December 2026**. Target: WoW Forever **1.60.1**, interface **16001**.
 
 ## Results / Résultats
 
 - Lua 5.1.5 syntax validation for all addon modules and test files.
-- **410 checks** with a French interface and the installed GatherMate2 1.52.8 iterator code.
-- **410 checks** with an English interface and the same iterator code.
-- **410 checks** using standalone GatherMate2 contract fixtures.
-- **411 checks per packaged edition** with the opposite client language; the additional assertion verifies that the release's language override is respected.
+- **479 checks** with a French interface and the installed GatherMate2 1.52.8 iterator code.
+- **479 checks** with an English interface and the same iterator code.
+- **479 checks** using standalone GatherMate2 contract fixtures.
+- **480 checks per packaged edition** with the opposite client language; the additional assertion verifies that the release's language override is respected.
 - ZIP manifests, source equality except intentional edition metadata, dependency exclusion and SHA-256 checksums verified.
 
 These are the same functional checks in multiple configurations, not additive totals. Widgets and native game APIs are simulated. Loading installed iterator code is not an in-game session.
 
 ## New coverage / Nouveaux contrôles
 
-`tests/priority.lua` checks Black Lotus versus Dreamfoil, Silver/Gold/Truesilver and ore variants, exclusion of bonus loot, client-quality overrides, safe fallback and restricted values, load-event cache refresh, stable quality/distance order, radius and arrival preservation, promotion of a higher-quality location during a maintained route, return to its interrupted route with Next, live confirmation priority, and actual quality propagation through GatherMate2 iterators.
+`tests/growth.lua` checks required skill ranks, the orange/yellow/green/gray boundaries for starting and later nodes, base rank versus gathering bonuses, accessibility, trained caps, unlearned professions, unknown nodes, unavailable and restricted APIs, sparse profession slots, cached reads and coalesced skill events.
+
+Selection checks prove that orange outranks yellow, green and gray before item quality or distance, that Next follows the same order, and that radius and arrival rules remain effective. Native confirmation wins at equal progression. A higher-gain known location can replace a lower-gain native target, with one banner and one sound per scan. Interrupted targets remain available; an equal-gain confirmation does not requeue its already displayed known route.
+
+The suite verifies that a skill-up changes the active badge without restarting its timer or sound, that the badge tooltip follows the resource's profession, that it closes with the banner, and that the four-colour preview leaves real ranks unchanged. Earlier quality, faction artwork, compass, flight and control checks remain in the suite.
+
+`tests/priority.lua` checks Black Lotus versus Dreamfoil, Silver/Gold/Truesilver and ore variants, exclusion of bonus loot, client-quality overrides, safe fallback and restricted values, load-event cache refresh, stable quality/distance order, radius and arrival preservation, promotion of a higher-quality location during a maintained route, return to its interrupted route with Next, native confirmation at equal progression, and actual quality propagation through GatherMate2 iterators.
 
 It also checks the HD needle's rotation in the four directions and asset selection. The former banner colour assertions now verify the real faction texture paths, compass skin and emblem.
 
@@ -48,6 +54,6 @@ Extract each ZIP into its own temporary directory, then use `RECOLTE_TEST_ADDON=
 
 ## In-game validation / Validation en jeu
 
-The user has tested previous versions. This patch's native rendering and behaviour have not yet been verified in a running game. Confirm higher-quality resource selection and handoff, the texture-based banner and compass at different UI scales, native TGA loading and filtering, faction emblems, and automatic taxi departure/landing behaviour. Also confirm Next, larger gently pulsing live confirmations, floors, caves, native range, sounds, combat, instances and compatibility with other interfaces.
+The user has tested previous versions. This version's native rendering and behaviour have not yet been verified in a running game. Confirm the character's profession ranks and caps, colour transitions after skill-ups, progression-first selection across both professions, the badge and its tooltip, and handoff. The catalogued required ranks and colour bands are estimates of known original-world thresholds; server-specific changes can differ. No exact skill-up probability or guaranteed point is claimed. Also confirm the texture-based banner and compass at different UI scales, native TGA loading and filtering, faction emblems, and automatic taxi departure/landing behaviour. Also confirm Next, larger gently pulsing live confirmations, floors, caves, native range, sounds, combat, instances and compatibility with other interfaces.
 
 No real client preference, native tracking selection or GatherMate2 data was modified during automated validation. No external detection tool or yellow-dot reader is included. The 0.10-second interval is a polling request and does not guarantee spawn detection in that time.

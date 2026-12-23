@@ -1,5 +1,20 @@
 # Récolte · Historique
 
+## 0.3.0 bêta · 23 décembre 2026
+
+- Compétences du personnage lues par identifiants de métiers, avec niveau de base, plafond et bonus d'accès.
+- Priorité de progression orange, jaune, vert, gris ; confirmation réelle, qualité du matériau et distance servent ensuite à départager.
+- La progression prime également entre un emplacement connu et une ressource confirmée à courte portée.
+- Encart de gain estimé dans le bandeau : +1 possible, aucun gain, plafond atteint, trop difficile, métier non appris ou données inconnues ; infobulle détaillée.
+- Niveaux actualisés après les changements de compétence ; lectures mises en cache et événements regroupés.
+- Aperçu et Suivante permettant d'essayer quatre couleurs fictives sans modifier les niveaux réels.
+- Arbitrage des sources avant affichage : une seule nouvelle alerte sonore par contrôle ; les cibles interrompues restent disponibles.
+- 479 vérifications fonctionnelles et 480 par édition installable. Éditions FR et EN actualisées.
+
+### English
+
+Character Mining and Herbalism ranks now drive orange/yellow/green/gray priority. A coloured skill-gain badge shows estimates and explicit capped, blocked, unlearned or unknown states. Progression outranks source confidence; live confirmation, material quality and distance break equal-progression ties. Skills refresh after changes, previews cycle fictional colour examples, and candidate arbitration emits one new alert per scan. French and English editions are updated.
+
 ## 0.2.4 bêta · 22 décembre 2026
 
 - Priorité par qualité du matériau principal avant la distance, pour les plantes, minerais et Suivante.

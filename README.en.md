@@ -1,6 +1,6 @@
 # Récolte · Gathering Alerts
 
-**WoW Forever 1.60.1 · Interface 16001 · By Chamalla · Version 0.2.4 beta**
+**WoW Forever 1.60.1 · Interface 16001 · By Chamalla · Version 0.3.0 beta**
 
 [Documentation française](README.md)
 
@@ -12,28 +12,23 @@ Récolte displays an upper-screen gathering banner with the resource name, icon,
 
 | Edition | Installable addon | Guide |
 | --- | --- | --- |
-| English | [English ZIP](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.2.4-beta/Recolte_v0.2.4_EN_beta.zip) | [English guide](docs/Recolte_Documentation_v0.2.4_EN_beta.md) |
-| French | [French ZIP](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.2.4-beta/Recolte_v0.2.4_FR_beta.zip) | [Guide FR](docs/Recolte_Documentation_v0.2.4_FR_beta.md) |
+| English | [English ZIP](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.3.0-beta/Recolte_v0.3.0_EN_beta.zip) | [English guide](docs/Recolte_Documentation_v0.3.0_EN_beta.md) |
+| French | [French ZIP](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.3.0-beta/Recolte_v0.3.0_FR_beta.zip) | [Guide FR](docs/Recolte_Documentation_v0.3.0_FR_beta.md) |
 
-[Release and files](https://github.com/zornheiliger-chama/Recolte/releases/tag/v0.2.4-beta). Install one edition: both use the same **Recolte** folder and saved settings. The edition fixes the interface language; resource names supplied by GatherMate2 follow its language. The source checkout follows the game client's language automatically.
+[Release and files](https://github.com/zornheiliger-chama/Recolte/releases/tag/v0.3.0-beta). Install one edition: both use the same **Recolte** folder and saved settings. The edition fixes the interface language; resource names supplied by GatherMate2 follow its language. The source checkout follows the game client's language automatically.
 
 ## Changes
 
-- **Quality before distance**: uncommon herbs and ores before common ones, then the nearest location at the same quality. Black Lotus therefore precedes Dreamfoil. Next respects this order.
-- A higher-quality known location can replace a lower-quality maintained route. Confirmed live resources retain priority.
-- **Approved graphic style**: gold-framed faction banner, quality-coloured name, filled needle and compass using high-resolution transparent, filtered textures.
-- **Automatic flight pause**: no resource alerts or scans during taxi travel or detectable flying states; monitoring resumes on landing.
+- **Progression first: orange → yellow → green → gray**, based on the character's current Mining or Herbalism rank. Next uses the same order.
+- A coloured **“+1 possible”** badge shows estimated difficulty and current rank, for example **“Yellow · 150/225”**. Gray shows **“No skill gain”**; caps and inaccessible resources have explicit messages.
+- The resource name keeps its item-quality colour. Badge colour conveys skill progression, a separate property.
+- Progression also precedes short-range confirmation: an orange known location can replace a green live resource. At equal progression, live confirmation, material quality and distance break ties.
+- Skill gains, learning and cap changes refresh the display without reloading. Gathering bonuses affect access; progression is estimated from base rank.
+- Too-difficult resources, unlearned professions and unknown thresholds never receive an invented gain estimate. A reached profession cap ranks with no-gain resources.
 
-- **Next** on the banner immediately skips a point whose marker you cannot see on your minimap. Skipped targets stay handled for this approach; with no alternative, the banner closes and chat gives feedback.
-- A **compass medallion centred below the banner**, with a clean rim and a filled needle, follows its scale and visibility.
-- **Alliance / Horde / Sober** skins apply to the banner, buttons and compass, including faction background and emblem.
-- **Larger short-range confirmations** gently pulse on a 1.8-second cycle without replaying the sound. Predictions stay steady.
+The HD banner, skins, arrow, Next, close, eye, larger live confirmations and gentle pulse remain. Arrival handoff at 10 m and combat, instance and flight pauses are preserved.
 
-- At approximately **10 metres**, the current location is considered reached. Its banner closes and another nearby target can take over on the next scan, even before the minimum display time.
-- Each handoff selects from the current snapshot. Out-of-range or filtered locations cannot remain in a stale queue.
-- Reached locations stay suppressed until you move beyond **18 metres** and the repeat cooldown has elapsed.
-- Other known-location replacements of equal or lower quality respect the minimum display time. A newly detected real resource remains higher priority.
-- Open the control panel with **right click on the minimap button** or `/recolte`.
+**These are estimates from known thresholds, with no guaranteed point or percentage.** `/recolte test`, then Next, cycles through four fictional colour examples.
 
 ## Control panel
 
@@ -41,13 +36,13 @@ Récolte displays an upper-screen gathering banner with the resource name, icon,
 | --- | --- |
 | Banner skin | Sober, Alliance, Horde |
 | Known location radius | Slider, 20–200 m, default 80 m |
-| Minimum banner duration | Slider, 2–60 s, default 6 s, except arrival or higher-priority live detection |
+| Minimum banner duration | Slider, 2–60 s, default 6 s, except arrival or a higher-priority target |
 | Maintain nearby target | On / off, initially on, until arrival or loss of proximity |
 | Banner size | Slider, 60–160%, default 100% |
 | Herbs and ore | Independent toggles |
 | Alerts in combat, instances and flight | Independent toggles, initially paused |
 
-Sound, icon, direction arrow, GatherMate2 filters, tracking linkage, cooldown and banner position are also configurable. Quality refers to the primary material, not auction value or possible rare bonus loot; unrecognised locations retain neutral priority.
+Sound, icon, direction arrow, GatherMate2 filters, tracking linkage, cooldown and banner position are also configurable. Primary material quality is secondary to skill progression and source confidence. It does not use auction value or possible rare bonus loot.
 
 ## Installation
 
@@ -86,11 +81,11 @@ Scanning is requested every **0.10 s**, with at least **0.35 s** between known-l
 
 ## Development and validation
 
-**410 functional checks** pass in French and English using simulated widgets and game APIs, including a pass with GatherMate2 1.52.8's actual iterator code. Packaged editions are also checked with the opposite client language. See [VALIDATION.md](VALIDATION.md).
+**479 functional checks** pass in French and English using simulated widgets and game APIs, including a pass with GatherMate2 1.52.8's actual iterator code. Packaged editions are also checked with the opposite client language. See [VALIDATION.md](VALIDATION.md).
 
 ```sh
 lua tests/run.lua
 python3 scripts/build_release.py
 ```
 
-See the [full guide](docs/Recolte_Documentation_v0.2.4_EN_beta.md) for limitations and in-game checks. Récolte is independent from Atelier. Third-party code and data are not redistributed. The addon does not gather, click, move your character or initiate interactions for you.
+See the [full guide](docs/Recolte_Documentation_v0.3.0_EN_beta.md) for limitations and in-game checks. Récolte is independent from Atelier. Third-party code and data are not redistributed. The addon does not gather, click, move your character or initiate interactions for you.
