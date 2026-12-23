@@ -76,6 +76,8 @@ function O.Create()
     if O.frame then return end
     local L = R.L
     local f = CreateFrame("Frame", "RecolteOptionsFrame", UIParent, "BackdropTemplate")
+    -- Keep a stable window reference: f is later reused for the General panel.
+    local outer = f
     O.frame = f
     f:SetSize(780, 824); f:SetPoint("CENTER"); f:SetFrameStrata("DIALOG"); f:SetClampedToScreen(true)
     R.Theme.Frame(f, "bg", "window", "gold")
@@ -85,13 +87,12 @@ function O.Create()
     f:SetScript("OnHide", function() if R.Alert.unlocked then R.Alert.ToggleMove() end end)
     f:SetScript("OnShow", function()
         local maxScale = math.min(1, (UIParent:GetWidth() - 24) / 780, (UIParent:GetHeight() - 24) / 824)
-        f:SetScale(math.max(.3, maxScale)); O.Refresh()
+        outer:SetScale(math.max(.3, maxScale)); O.Refresh()
     end)
     if UISpecialFrames then table.insert(UISpecialFrames, "RecolteOptionsFrame") end
     label(f, L.NAME, 28, -23, 420, 30, "gold")
     label(f, L.SUBTITLE .. " · " .. R.version .. " · Chamalla", 30, -62, 650, 11, "muted")
-    button(f, "X", 714, -25, 36, function() f:Hide() end)
-    local outer = f
+    O.closeButton = button(outer, "X", 714, -25, 36, function() outer:Hide() end)
     O.tabs = {
         general = button(outer, L.TAB_GENERAL, 30, -94, 140, function() O.SetTab("general") end),
         session = button(outer, L.TAB_SESSION, 182, -94, 235, function() O.SetTab("session") end),
