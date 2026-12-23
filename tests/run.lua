@@ -94,7 +94,7 @@ function IsInInstance() return inInstance end
 function UnitIsDeadOrGhost() return dead end
 
 local R = {}
-for _, name in ipairs({ "Edition", "Locale", "Core", "Themes", "Tracking", "Growth", "Priority", "Source", "Live", "Engine", "Direction", "Alert", "Options", "Minimap", "Bootstrap" }) do
+for _, name in ipairs({ "Edition", "Locale", "Core", "Themes", "Tracking", "Growth", "Priority", "Source", "Live", "Engine", "Direction", "Alert", "Session", "Economy", "Options", "SessionUI", "Minimap", "Bootstrap" }) do
     assert(loadfile((os.getenv("RECOLTE_TEST_ADDON") or "Recolte") .. "/" .. name .. ".lua"))("Recolte", R)
 end
 R.Initialize()
@@ -263,4 +263,5 @@ assert(loadfile("tests/priority.lua"))()(R, eq, yes, near, function(v) clock = v
 assert(loadfile("tests/flight.lua"))()(R, eq, yes, near, function(v) clock = v end, secret)
 assert(loadfile("tests/growth.lua"))()(R, eq, yes, near, function(v) clock = v end, secret)
 assert(loadfile("tests/gain_filter.lua"))()(R, eq, yes, near, function(v) clock = v end)
+assert(loadfile("tests/session.lua"))()(R, eq, yes, near, function(v) clock = v end, secret)
 print(string.format("PASS: %d checks | locale=%s | installed GatherMate iterators=%s", checks, R.locale, tostring(usingInstalled)))
