@@ -1,6 +1,6 @@
 # Récolte · Alertes
 
-**WoW Forever 1.60.1 · Interface 16001 · Par Chamalla · Version 0.4.0 bêta**
+**WoW Forever 1.60.1 · Interface 16001 · Par Chamalla · Version 0.4.1 bêta**
 
 [English documentation](README.en.md)
 
@@ -12,12 +12,14 @@ Récolte affiche un bandeau haut avec nom, icône, son et flèche de direction p
 
 | Édition | Add-on installable | Guide |
 | --- | --- | --- |
-| Française | [ZIP FR](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.4.0-beta/Recolte_v0.4.0_FR_beta.zip) | [Guide FR](docs/Recolte_Documentation_v0.4.0_FR_beta.md) |
-| Anglaise | [ZIP EN](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.4.0-beta/Recolte_v0.4.0_EN_beta.zip) | [English guide](docs/Recolte_Documentation_v0.4.0_EN_beta.md) |
+| Française | [ZIP FR](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.4.1-beta/Recolte_v0.4.1_FR_beta.zip) | [Guide FR](docs/Recolte_Documentation_v0.4.1_FR_beta.md) |
+| Anglaise | [ZIP EN](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.4.1-beta/Recolte_v0.4.1_EN_beta.zip) | [English guide](docs/Recolte_Documentation_v0.4.1_EN_beta.md) |
 
-[Version et fichiers](https://github.com/zornheiliger-chama/Recolte/releases/tag/v0.4.0-beta). Choisis une seule édition : elles utilisent le même dossier **Recolte** et les mêmes préférences. L'édition fixe la langue de l'interface ; les noms de ressources fournis par GatherMate2 suivent sa langue.
+[Version et fichiers](https://github.com/zornheiliger-chama/Recolte/releases/tag/v0.4.1-beta). Choisis une seule édition : elles utilisent le même dossier **Recolte** et les mêmes préférences. L'édition fixe la langue de l'interface ; les noms de ressources fournis par GatherMate2 suivent sa langue.
 
 ## Nouveautés
+
+- **Correctif de fermeture des options** : la croix ferme la fenêtre complète depuis Général et Rapport de session. La mise à l’échelle porte sur toute la fenêtre.
 
 - Deux onglets : **Général** et **Rapport de session**, accessible aussi par `/recolte session`.
 - Ressources réellement récoltées, regroupées par objet et catégorie : quantités, prix unitaire enregistré, valeur brute estimée et recettes liées.
@@ -116,11 +118,11 @@ Le contrôle est demandé toutes les **0,10 s**, avec un intervalle de **0,35 s*
 
 ## Développement et validation
 
-**597 vérifications fonctionnelles** passent en FR et EN avec les API et widgets simulés, dont une passe avec les itérateurs réels de GatherMate2 1.52.8. Les éditions distribuées sont aussi vérifiées sur un client de langue opposée. Voir [VALIDATION.md](VALIDATION.md).
+**610 vérifications fonctionnelles** passent en FR et EN avec les API et widgets simulés, dont une passe avec les itérateurs réels de GatherMate2 1.52.8. Les éditions distribuées sont aussi vérifiées sur un client de langue opposée. Voir [VALIDATION.md](VALIDATION.md).
 
 ```sh
 lua tests/run.lua
 python3 scripts/build_release.py
 ```
 
-Le [guide complet](docs/Recolte_Documentation_v0.4.0_FR_beta.md) décrit les limites et les tests en jeu. Récolte est indépendant d'Atelier. Aucun code ni base de données tiers n'est redistribué. Récolte ne récolte, ne clique, ne déplace le personnage et ne déclenche aucune interaction à ta place.
+Le [guide complet](docs/Recolte_Documentation_v0.4.1_FR_beta.md) décrit les limites et les tests en jeu. Récolte est indépendant d'Atelier. Aucun code ni base de données tiers n'est redistribué. Récolte ne récolte, ne clique, ne déplace le personnage et ne déclenche aucune interaction à ta place.

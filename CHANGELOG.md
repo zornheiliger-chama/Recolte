@@ -1,5 +1,17 @@
 # Récolte · Historique
 
+## 0.4.1 bêta · 23 décembre 2026
+
+- Correction de la croix des options : elle masque la fenêtre complète, depuis Général comme depuis Rapport de session.
+- Référence stable de la fenêtre pour les callbacks, indépendamment du panneau Général utilisé lors de la construction des réglages.
+- Correction associée de la mise à l'échelle sur petits écrans : toute la fenêtre est réduite ensemble.
+- Test reproduisant l'échec de fermeture avant correction ; vérification des deux onglets, de la réouverture, de l'échelle et du verrouillage de l'aperçu lors de la fermeture.
+- 610 vérifications fonctionnelles et 611 par édition installable. Éditions FR et EN actualisées.
+
+### English
+
+The options close button now hides the entire window from both tabs. Window callbacks retain a stable root reference rather than the reassigned General-panel variable. Small-screen scaling applies to the whole window. Regression coverage reproduces the original failure and checks both tabs, reopening, scaling and movable-preview cleanup.
+
 ## 0.4.0 bêta · 23 décembre 2026
 
 - Onglets Général et Rapport de session dans le panneau, avec conservation des réglages existants et raccourci `/recolte session`.

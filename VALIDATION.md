@@ -1,19 +1,21 @@
-# Validation · Récolte 0.4.0 beta
+# Validation · Récolte 0.4.1 beta
 
 Date: **23 December 2026**. Target: WoW Forever **1.60.1**, interface **16001**.
 
 ## Results / Résultats
 
 - Lua 5.1.5 syntax validation for all addon modules and test files.
-- **597 checks** with a French interface and the installed GatherMate2 1.52.8 iterator code.
-- **597 checks** with an English interface and the same iterator code.
-- **597 checks** using standalone GatherMate2 contract fixtures.
-- **598 checks per packaged edition** with the opposite client language; the additional assertion verifies that the release's language override is respected.
+- **610 checks** with a French interface and the installed GatherMate2 1.52.8 iterator code.
+- **610 checks** with an English interface and the same iterator code.
+- **610 checks** using standalone GatherMate2 contract fixtures.
+- **611 checks per packaged edition** with the opposite client language; the additional assertion verifies that the release's language override is respected.
 - ZIP manifests, source equality except intentional edition metadata, dependency exclusion and SHA-256 checksums verified.
 
 These are the same functional checks in multiple configurations, not additive totals. Widgets and native game APIs are simulated. Loading installed iterator code is not an in-game session.
 
 ## New coverage / Nouveaux contrôles
+
+`tests/options_window.lua` first reproduced the reported failure against the pre-fix callback: clicking X left the root window shown. After the fix, the same test verifies closing from General and Session report, unchanged alert preference, reopening with the same selected tab, whole-window scaling at a short screen height, restored scaling and movable-preview cleanup. The callbacks retain a stable root frame reference even though the settings builder later reuses its local panel variable. The earlier 597 checks remain in the suite.
 
 `tests/session.lua` exercises actual module event paths: source-correlated harvesting, actual self-loot receipts, partial stacks, duplicates, zero line IDs, non-player and crafted loot rejection, bonus drops, creature/mixed sources, stale spell context, delayed auto-loot links, positional French formats and restricted text. It checks pause duration and recording, reload persistence, fresh-login reset, per-character separation, alert-switch independence, pagination, row selection and confirmed report reset.
 
