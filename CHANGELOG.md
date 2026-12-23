@@ -1,5 +1,16 @@
 # Récolte · Historique
 
+## 0.4.5 bêta · 23 décembre 2026
+
+- Correction du niveau tronqué : largeur calculée sur le texte complet et la police du jeu, avec une marge et un minimum élargi.
+- Niveau et plafond lisibles en entier, par exemple 239/300 et 300/300 ; rond et message ancrés après les chiffres.
+- Disposition sur trois lignes conservée. Éditions FR et EN actualisées.
+- Régression reproduite avec une police simulée plus large, puis corrigée : 616 vérifications fonctionnelles et 617 par édition installable. Rendu natif à confirmer en jeu.
+
+### English
+
+Fix truncated profession ranks by measuring the complete rendered rank/cap string with padding and a wider minimum. The dot and message follow the full number, including 239/300 and 300/300. The three-row layout is retained in both editions. A wider-font regression reproduced the issue before the fix; 616 functional checks and 617 per packaged edition pass.
+
 ## 0.4.4 bêta · 23 décembre 2026
 
 - Application du rendu validé sur trois lignes alignées à gauche : nom, distance et présence, puis progression.

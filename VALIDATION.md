@@ -1,21 +1,23 @@
-# Validation · Récolte 0.4.4 beta
+# Validation · Récolte 0.4.5 beta
 
 Date: **23 December 2026**. Target: WoW Forever **1.60.1**, interface **16001**.
 
 ## Results / Résultats
 
 - Lua 5.1.5 syntax validation for all addon modules and test files.
-- **610 checks** with a French interface and the installed GatherMate2 1.52.8 iterator code.
-- **610 checks** with an English interface and the same iterator code.
-- **610 checks** using standalone GatherMate2 contract fixtures.
-- **611 checks per packaged edition** with the opposite client language; the additional assertion verifies that the release's language override is respected.
+- **616 checks** with a French interface and the installed GatherMate2 1.52.8 iterator code.
+- **616 checks** with an English interface and the same iterator code.
+- **616 checks** using standalone GatherMate2 contract fixtures.
+- **617 checks per packaged edition** with the opposite client language; the additional assertion verifies that the release's language override is respected.
 - ZIP manifests, source equality except intentional edition metadata, dependency exclusion and SHA-256 checksums verified.
 
 These are the same functional checks in multiple configurations, not additive totals. Widgets and native game APIs are simulated. Loading installed iterator code is not an in-game session.
 
 ## New coverage / Nouveaux contrôles
 
-This version applies the approved three-row layout: name, distance/presence, then progression with a wider unboxed hover group clear of Next. The extra heading is removed; existing source-state assertions now inspect its tooltip label, while visible preview and native-confirmation details remain checked. Existing name-width expectations follow the wider row. All 610 functional checks remain; no new tests mirror purely cosmetic coordinates. Native alignment, long messages, icon on/off and all three themes remain to be confirmed in game at different UI scales.
+The reported clipping was reproduced by the growth regression with wider simulated digit metrics: the old fixed 46-unit rank field failed to contain the full text. The fixed version measures the entire rank/cap string, adds eight units of padding and reserves at least 64 units. Dot, separators and gain message follow the field's right edge. Six new assertions cover complete 239/300 and 300/300 text, adequate width and dot clearance; all earlier 610 checks remain. These simulated metrics exercise the failure but do not replace native font rendering checks.
+
+This version applies the approved three-row layout: name, distance/presence, then progression with a wider unboxed hover group clear of Next. The extra heading is removed; existing source-state assertions now inspect its tooltip label, while visible preview and native-confirmation details remain checked. Existing name-width expectations follow the wider row. All 610 functional checks remain; no new tests mirror purely cosmetic coordinates. Native digit rendering, alignment, long messages, icon on/off and all three themes remain to be confirmed in game at different UI scales.
 
 StatusDot.tga remains unchanged: its 128 × 128 dimensions, white RGB mask, complete 32-bit alpha payload, antialiased circular edge and archive inclusion are checked.
 

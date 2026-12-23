@@ -1,6 +1,6 @@
 # Récolte · Gathering Alerts
 
-**WoW Forever 1.60.1 · Interface 16001 · By Chamalla · Version 0.4.4 beta**
+**WoW Forever 1.60.1 · Interface 16001 · By Chamalla · Version 0.4.5 beta**
 
 [Documentation française](README.md)
 
@@ -12,12 +12,14 @@ Récolte displays an upper-screen gathering banner with the resource name, icon,
 
 | Edition | Installable addon | Guide |
 | --- | --- | --- |
-| English | [English ZIP](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.4.4-beta/Recolte_v0.4.4_EN_beta.zip) | [English guide](docs/Recolte_Documentation_v0.4.4_EN_beta.md) |
-| French | [French ZIP](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.4.4-beta/Recolte_v0.4.4_FR_beta.zip) | [Guide FR](docs/Recolte_Documentation_v0.4.4_FR_beta.md) |
+| English | [English ZIP](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.4.5-beta/Recolte_v0.4.5_EN_beta.zip) | [English guide](docs/Recolte_Documentation_v0.4.5_EN_beta.md) |
+| French | [French ZIP](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.4.5-beta/Recolte_v0.4.5_FR_beta.zip) | [Guide FR](docs/Recolte_Documentation_v0.4.5_FR_beta.md) |
 
-[Release and files](https://github.com/zornheiliger-chama/Recolte/releases/tag/v0.4.4-beta). Install one edition: both use the same **Recolte** folder and saved settings. The edition fixes the interface language; resource names supplied by GatherMate2 follow its language. The source checkout follows the game client's language automatically.
+[Release and files](https://github.com/zornheiliger-chama/Recolte/releases/tag/v0.4.5-beta). Install one edition: both use the same **Recolte** folder and saved settings. The edition fixes the interface language; resource names supplied by GatherMate2 follow its language. The source checkout follows the game client's language automatically.
 
 ## Changes
+
+**Complete numbers:** rank/cap width is now measured using the actual rendered font, with padding. **239/300** and **300/300** remain complete; the dot and message move automatically after them.
 
 The banner content now uses **three left-aligned rows**:
 
@@ -101,11 +103,11 @@ Scanning is requested every **0.10 s**, with at least **0.35 s** between known-l
 
 ## Development and validation
 
-**610 functional checks** pass in French and English using simulated widgets and game APIs, including a pass with GatherMate2 1.52.8's actual iterator code. Packaged editions are also checked with the opposite client language. See [VALIDATION.md](VALIDATION.md).
+**616 functional checks** pass in French and English using simulated widgets and game APIs, including a pass with GatherMate2 1.52.8's actual iterator code. Packaged editions are also checked with the opposite client language. See [VALIDATION.md](VALIDATION.md).
 
 ```sh
 lua tests/run.lua
 python3 scripts/build_release.py
 ```
 
-See the [full guide](docs/Recolte_Documentation_v0.4.4_EN_beta.md) for limitations and in-game checks. Récolte is independent from Atelier. Third-party code and data are not redistributed. The addon does not gather, click, move your character or initiate interactions for you.
+See the [full guide](docs/Recolte_Documentation_v0.4.5_EN_beta.md) for limitations and in-game checks. Récolte is independent from Atelier. Third-party code and data are not redistributed. The addon does not gather, click, move your character or initiate interactions for you.
