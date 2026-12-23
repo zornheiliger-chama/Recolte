@@ -1,6 +1,6 @@
 # Récolte · Gathering Alerts
 
-**WoW Forever 1.60.1 · Interface 16001 · By Chamalla · Version 0.3.0 beta**
+**WoW Forever 1.60.1 · Interface 16001 · By Chamalla · Version 0.3.1 beta**
 
 [Documentation française](README.md)
 
@@ -12,12 +12,16 @@ Récolte displays an upper-screen gathering banner with the resource name, icon,
 
 | Edition | Installable addon | Guide |
 | --- | --- | --- |
-| English | [English ZIP](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.3.0-beta/Recolte_v0.3.0_EN_beta.zip) | [English guide](docs/Recolte_Documentation_v0.3.0_EN_beta.md) |
-| French | [French ZIP](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.3.0-beta/Recolte_v0.3.0_FR_beta.zip) | [Guide FR](docs/Recolte_Documentation_v0.3.0_FR_beta.md) |
+| English | [English ZIP](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.3.1-beta/Recolte_v0.3.1_EN_beta.zip) | [English guide](docs/Recolte_Documentation_v0.3.1_EN_beta.md) |
+| French | [French ZIP](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.3.1-beta/Recolte_v0.3.1_FR_beta.zip) | [Guide FR](docs/Recolte_Documentation_v0.3.1_FR_beta.md) |
 
-[Release and files](https://github.com/zornheiliger-chama/Recolte/releases/tag/v0.3.0-beta). Install one edition: both use the same **Recolte** folder and saved settings. The edition fixes the interface language; resource names supplied by GatherMate2 follow its language. The source checkout follows the game client's language automatically.
+[Release and files](https://github.com/zornheiliger-chama/Recolte/releases/tag/v0.3.1-beta). Install one edition: both use the same **Recolte** folder and saved settings. The edition fixes the interface language; resource names supplied by GatherMate2 follow its language. The source checkout follows the game client's language automatically.
 
 ## Changes
+
+- Optional **“Only show skill-up resources”**, off by default: only orange, yellow or green resources appear in alerts and Next. Gray, capped, inaccessible and unknown-gain resources are hidden. GatherMate2 markers are unchanged.
+- A target that becomes gray or reaches its trained cap disappears before the minimum duration. Turning the filter off permits no-gain resources again. Fictional previews still show all four colours.
+- **Next tooltip below its button**, a slightly taller banner, more button spacing and a raised distance line.
 
 - **Progression first: orange → yellow → green → gray**, based on the character's current Mining or Herbalism rank. Next uses the same order.
 - A coloured **“+1 possible”** badge shows estimated difficulty and current rank, for example **“Yellow · 150/225”**. Gray shows **“No skill gain”**; caps and inaccessible resources have explicit messages.
@@ -40,6 +44,7 @@ The HD banner, skins, arrow, Next, close, eye, larger live confirmations and gen
 | Maintain nearby target | On / off, initially on, until arrival or loss of proximity |
 | Banner size | Slider, 60–160%, default 100% |
 | Herbs and ore | Independent toggles |
+| Only show skill-up resources | Off by default; when enabled, orange, yellow and green only |
 | Alerts in combat, instances and flight | Independent toggles, initially paused |
 
 Sound, icon, direction arrow, GatherMate2 filters, tracking linkage, cooldown and banner position are also configurable. Primary material quality is secondary to skill progression and source confidence. It does not use auction value or possible rare bonus loot.
@@ -81,11 +86,11 @@ Scanning is requested every **0.10 s**, with at least **0.35 s** between known-l
 
 ## Development and validation
 
-**479 functional checks** pass in French and English using simulated widgets and game APIs, including a pass with GatherMate2 1.52.8's actual iterator code. Packaged editions are also checked with the opposite client language. See [VALIDATION.md](VALIDATION.md).
+**522 functional checks** pass in French and English using simulated widgets and game APIs, including a pass with GatherMate2 1.52.8's actual iterator code. Packaged editions are also checked with the opposite client language. See [VALIDATION.md](VALIDATION.md).
 
 ```sh
 lua tests/run.lua
 python3 scripts/build_release.py
 ```
 
-See the [full guide](docs/Recolte_Documentation_v0.3.0_EN_beta.md) for limitations and in-game checks. Récolte is independent from Atelier. Third-party code and data are not redistributed. The addon does not gather, click, move your character or initiate interactions for you.
+See the [full guide](docs/Recolte_Documentation_v0.3.1_EN_beta.md) for limitations and in-game checks. Récolte is independent from Atelier. Third-party code and data are not redistributed. The addon does not gather, click, move your character or initiate interactions for you.

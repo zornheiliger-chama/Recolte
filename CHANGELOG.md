@@ -1,5 +1,17 @@
 # Récolte · Historique
 
+## 0.3.1 bêta · 23 décembre 2026
+
+- Option « Ressources permettant de progresser », désactivée initialement : alertes et Suivante limités aux ressources orange, jaunes ou vertes ; gris, plafonds, inaccessibles, métiers absents et gains inconnus exclus.
+- Filtre commun aux emplacements connus et aux confirmations natives, sans son ni consommation des ressources masquées. Les repères de GatherMate2 restent inchangés.
+- Fermeture immédiate d'une cible devenue grise ou plafonnée, y compris pendant son maintien ; retour possible après apprentissage ou désactivation du filtre. Aperçu fictif toujours disponible.
+- Infobulle de Suivante explicitement sous le bouton ; hauteur du bandeau de 112 à 128, marge accrue autour de Suivante et ligne de distance remontée.
+- 522 vérifications fonctionnelles et 523 par édition installable. Éditions FR et EN actualisées.
+
+### English
+
+An optional progression-only filter limits alerts and Next to orange/yellow/green resources, including native confirmations. It is off by default; gray, capped, inaccessible, unlearned and unknown-gain resources are excluded. Targets that become ineligible close immediately without being manually dismissed. Training or disabling the filter permits them again. Fictional previews remain available. Next's tooltip is below its button, the banner is slightly taller with more button spacing, and its distance line is raised. French and English editions are updated.
+
 ## 0.3.0 bêta · 23 décembre 2026
 
 - Compétences du personnage lues par identifiants de métiers, avec niveau de base, plafond et bonus d'accès.

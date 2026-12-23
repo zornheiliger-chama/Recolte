@@ -1,6 +1,6 @@
 # Récolte · Alertes
 
-**WoW Forever 1.60.1 · Interface 16001 · Par Chamalla · Version 0.3.0 bêta**
+**WoW Forever 1.60.1 · Interface 16001 · Par Chamalla · Version 0.3.1 bêta**
 
 [English documentation](README.en.md)
 
@@ -12,13 +12,16 @@ Récolte affiche un bandeau haut avec nom, icône, son et flèche de direction p
 
 | Édition | Add-on installable | Guide |
 | --- | --- | --- |
-| Française | [ZIP FR](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.3.0-beta/Recolte_v0.3.0_FR_beta.zip) | [Guide FR](docs/Recolte_Documentation_v0.3.0_FR_beta.md) |
-| Anglaise | [ZIP EN](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.3.0-beta/Recolte_v0.3.0_EN_beta.zip) | [English guide](docs/Recolte_Documentation_v0.3.0_EN_beta.md) |
+| Française | [ZIP FR](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.3.1-beta/Recolte_v0.3.1_FR_beta.zip) | [Guide FR](docs/Recolte_Documentation_v0.3.1_FR_beta.md) |
+| Anglaise | [ZIP EN](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.3.1-beta/Recolte_v0.3.1_EN_beta.zip) | [English guide](docs/Recolte_Documentation_v0.3.1_EN_beta.md) |
 
-[Version et fichiers](https://github.com/zornheiliger-chama/Recolte/releases/tag/v0.3.0-beta). Choisis une seule édition : elles utilisent le même dossier **Recolte** et les mêmes préférences. L'édition fixe la langue de l'interface ; les noms de ressources fournis par GatherMate2 suivent sa langue.
+[Version et fichiers](https://github.com/zornheiliger-chama/Recolte/releases/tag/v0.3.1-beta). Choisis une seule édition : elles utilisent le même dossier **Recolte** et les mêmes préférences. L'édition fixe la langue de l'interface ; les noms de ressources fournis par GatherMate2 suivent sa langue.
 
 ## Nouveautés
 
+- Option **« Ressources permettant de progresser »**, désactivée initialement : ne conserve que les ressources orange, jaunes ou vertes dans les alertes et Suivante. Les ressources grises, au plafond, inaccessibles ou au gain inconnu sont masquées. Les repères de GatherMate2 ne sont pas modifiés.
+- Une cible qui devient grise ou atteint son plafond disparaît sans attendre la durée minimale. Désactiver le filtre permet à nouveau les ressources sans gain. L'aperçu fictif conserve ses quatre couleurs.
+- Infobulle de **Suivante sous le bouton**, bandeau légèrement plus haut, bouton mieux espacé et ligne de distance remontée.
 - **Progression d'abord : orange → jaune → vert → gris**, en fonction de la compétence actuelle du personnage en minage ou en herboristerie. Suivante applique le même classement.
 - Un encart coloré **« +1 possible »** affiche la difficulté estimée et le niveau actuel, par exemple **« Jaune · 150/225 »**. Gris affiche **« Aucun gain »**, un plafond **« Plafond atteint »**, et une ressource inaccessible **« Trop difficile »**.
 - Le nom garde sa couleur de qualité d'objet. La couleur de l'encart indique le potentiel de progression, qui est une information différente.
@@ -40,6 +43,7 @@ Le bandeau HD, les thèmes, la flèche, Suivante, la croix, l'œil, les confirma
 | Maintien de la cible proche | Oui / non, activé initialement, jusqu'à l'arrivée ou la perte de proximité |
 | Taille du bandeau | Curseur de 60 à 160 %, initialement 100 % |
 | Plantes et minerais | Activables séparément |
+| Ressources permettant de progresser | Désactivé initialement ; orange, jaune et vert uniquement si activé |
 | Alertes en combat, en instance et en vol | Activables séparément, suspendues initialement |
 
 Sons, flèche, icône, filtres GatherMate2, liaison au pistage, délai de répétition et position restent réglables. La qualité du matériau principal est un critère secondaire, après la progression et la confirmation. Elle ne dépend ni des prix AH ni d'un éventuel butin secondaire rare.
@@ -81,11 +85,11 @@ Le contrôle est demandé toutes les **0,10 s**, avec un intervalle de **0,35 s*
 
 ## Développement et validation
 
-**479 vérifications fonctionnelles** passent en FR et EN avec les API et widgets simulés, dont une passe avec les itérateurs réels de GatherMate2 1.52.8. Les éditions distribuées sont aussi vérifiées sur un client de langue opposée. Voir [VALIDATION.md](VALIDATION.md).
+**522 vérifications fonctionnelles** passent en FR et EN avec les API et widgets simulés, dont une passe avec les itérateurs réels de GatherMate2 1.52.8. Les éditions distribuées sont aussi vérifiées sur un client de langue opposée. Voir [VALIDATION.md](VALIDATION.md).
 
 ```sh
 lua tests/run.lua
 python3 scripts/build_release.py
 ```
 
-Le [guide complet](docs/Recolte_Documentation_v0.3.0_FR_beta.md) décrit les limites et les tests en jeu. Récolte est indépendant d'Atelier. Aucun code ni base de données tiers n'est redistribué. Récolte ne récolte, ne clique, ne déplace le personnage et ne déclenche aucune interaction à ta place.
+Le [guide complet](docs/Recolte_Documentation_v0.3.1_FR_beta.md) décrit les limites et les tests en jeu. Récolte est indépendant d'Atelier. Aucun code ni base de données tiers n'est redistribué. Récolte ne récolte, ne clique, ne déplace le personnage et ne déclenche aucune interaction à ta place.
