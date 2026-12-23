@@ -1,4 +1,4 @@
-# Validation · Récolte 0.3.1 beta
+# Validation · Récolte 0.3.2 beta
 
 Date: **23 December 2026**. Target: WoW Forever **1.60.1**, interface **16001**.
 
@@ -14,6 +14,8 @@ Date: **23 December 2026**. Target: WoW Forever **1.60.1**, interface **16001**.
 These are the same functional checks in multiple configurations, not additive totals. Widgets and native game APIs are simulated. Loading installed iterator code is not an in-game session.
 
 ## New coverage / Nouveaux contrôles
+
+This version changes layout only. The gain tooltip uses an explicit top-left to top-right anchor beside its badge, with a 12-unit gap. Gain and Next have larger frames and padded labels; banner height preserves their gap, and name/distance widths reserve the control widths. The earlier free-icon-space assertion has been adjusted for the wider gain badge. No additional tests mirror these cosmetic values. The existing 522 functional checks still pass in French and English, including tooltip lifetime and ownership, gain updates, all control actions, progression filtering and native confirmations. Native placement and padding require in-game confirmation at different scales and with long messages.
 
 `tests/gain_filter.lua` checks the default and saved option, all three positive tiers, gray/capped/inaccessible/unlearned/unknown cases, unavailable skill APIs, selection and Next, filtered nearby counts, silence and lack of consumption for excluded targets, and direct-alert guard behaviour. It exercises the real settings checkbox, immediate removal of a held target after a skill-up to gray, restoration after disabling the filter, native confirmation filtering, trained-cap transitions and renewed eligibility after training. Fictional gray previews remain available. All earlier progression, ordering, flight, arrival and control checks still pass.
 
@@ -58,6 +60,6 @@ Extract each ZIP into its own temporary directory, then use `RECOLTE_TEST_ADDON=
 
 ## In-game validation / Validation en jeu
 
-The user has tested previous versions. This version's native rendering and behaviour have not yet been verified in a running game. Confirm the character's profession ranks and caps, colour transitions after skill-ups, progression-first selection across both professions, the badge and its tooltip, and handoff. The catalogued required ranks and colour bands are estimates of known original-world thresholds; server-specific changes can differ. No exact skill-up probability or guaranteed point is claimed. Also confirm progression-only filtering, the tooltip below Next, the taller banner and raised distance line, the texture-based banner and compass at different UI scales, native TGA loading and filtering, faction emblems, and automatic taxi departure/landing behaviour. Also confirm Next, larger gently pulsing live confirmations, floors, caves, native range, sounds, combat, instances and compatibility with other interfaces.
+The user has tested previous versions. This version's native rendering and behaviour have not yet been verified in a running game. Confirm the character's profession ranks and caps, colour transitions after skill-ups, progression-first selection across both professions, the badge and its tooltip, and handoff. The catalogued required ranks and colour bands are estimates of known original-world thresholds; server-specific changes can differ. No exact skill-up probability or guaranteed point is claimed. Also confirm the gain tooltip to the right, text padding in Gain and Next, long names and capped messages, progression-only filtering, the tooltip below Next, the taller banner and raised distance line, the texture-based banner and compass at different UI scales, native TGA loading and filtering, faction emblems, and automatic taxi departure/landing behaviour. Also confirm Next, larger gently pulsing live confirmations, floors, caves, native range, sounds, combat, instances and compatibility with other interfaces.
 
 No real client preference, native tracking selection or GatherMate2 data was modified during automated validation. No external detection tool or yellow-dot reader is included. The 0.10-second interval is a polling request and does not guarantee spawn detection in that time.

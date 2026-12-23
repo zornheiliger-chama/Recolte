@@ -1,6 +1,6 @@
 # Récolte · Gathering Alerts
 
-**WoW Forever 1.60.1 · Interface 16001 · By Chamalla · Version 0.3.1 beta**
+**WoW Forever 1.60.1 · Interface 16001 · By Chamalla · Version 0.3.2 beta**
 
 [Documentation française](README.md)
 
@@ -12,12 +12,15 @@ Récolte displays an upper-screen gathering banner with the resource name, icon,
 
 | Edition | Installable addon | Guide |
 | --- | --- | --- |
-| English | [English ZIP](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.3.1-beta/Recolte_v0.3.1_EN_beta.zip) | [English guide](docs/Recolte_Documentation_v0.3.1_EN_beta.md) |
-| French | [French ZIP](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.3.1-beta/Recolte_v0.3.1_FR_beta.zip) | [Guide FR](docs/Recolte_Documentation_v0.3.1_FR_beta.md) |
+| English | [English ZIP](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.3.2-beta/Recolte_v0.3.2_EN_beta.zip) | [English guide](docs/Recolte_Documentation_v0.3.2_EN_beta.md) |
+| French | [French ZIP](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.3.2-beta/Recolte_v0.3.2_FR_beta.zip) | [Guide FR](docs/Recolte_Documentation_v0.3.2_FR_beta.md) |
 
-[Release and files](https://github.com/zornheiliger-chama/Recolte/releases/tag/v0.3.1-beta). Install one edition: both use the same **Recolte** folder and saved settings. The edition fixes the interface language; resource names supplied by GatherMate2 follow its language. The source checkout follows the game client's language automatically.
+[Release and files](https://github.com/zornheiliger-chama/Recolte/releases/tag/v0.3.2-beta). Install one edition: both use the same **Recolte** folder and saved settings. The edition fixes the interface language; resource names supplied by GatherMate2 follow its language. The source checkout follows the game client's language automatically.
 
 ## Changes
+
+- **Skill-gain tooltip to the right of its badge**, with a gap, leaving the close and pause controls unobscured.
+- **Wider Gain and Next controls**, with more text padding. Banner height is adjusted to preserve the gap between them; the resource name and distance reserve their required space automatically.
 
 - Optional **“Only show skill-up resources”**, off by default: only orange, yellow or green resources appear in alerts and Next. Gray, capped, inaccessible and unknown-gain resources are hidden. GatherMate2 markers are unchanged.
 - A target that becomes gray or reaches its trained cap disappears before the minimum duration. Turning the filter off permits no-gain resources again. Fictional previews still show all four colours.
@@ -93,4 +96,4 @@ lua tests/run.lua
 python3 scripts/build_release.py
 ```
 
-See the [full guide](docs/Recolte_Documentation_v0.3.1_EN_beta.md) for limitations and in-game checks. Récolte is independent from Atelier. Third-party code and data are not redistributed. The addon does not gather, click, move your character or initiate interactions for you.
+See the [full guide](docs/Recolte_Documentation_v0.3.2_EN_beta.md) for limitations and in-game checks. Récolte is independent from Atelier. Third-party code and data are not redistributed. The addon does not gather, click, move your character or initiate interactions for you.

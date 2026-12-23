@@ -1,6 +1,6 @@
 # Récolte · Alertes
 
-**WoW Forever 1.60.1 · Interface 16001 · Par Chamalla · Version 0.3.1 bêta**
+**WoW Forever 1.60.1 · Interface 16001 · Par Chamalla · Version 0.3.2 bêta**
 
 [English documentation](README.en.md)
 
@@ -12,12 +12,15 @@ Récolte affiche un bandeau haut avec nom, icône, son et flèche de direction p
 
 | Édition | Add-on installable | Guide |
 | --- | --- | --- |
-| Française | [ZIP FR](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.3.1-beta/Recolte_v0.3.1_FR_beta.zip) | [Guide FR](docs/Recolte_Documentation_v0.3.1_FR_beta.md) |
-| Anglaise | [ZIP EN](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.3.1-beta/Recolte_v0.3.1_EN_beta.zip) | [English guide](docs/Recolte_Documentation_v0.3.1_EN_beta.md) |
+| Française | [ZIP FR](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.3.2-beta/Recolte_v0.3.2_FR_beta.zip) | [Guide FR](docs/Recolte_Documentation_v0.3.2_FR_beta.md) |
+| Anglaise | [ZIP EN](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.3.2-beta/Recolte_v0.3.2_EN_beta.zip) | [English guide](docs/Recolte_Documentation_v0.3.2_EN_beta.md) |
 
-[Version et fichiers](https://github.com/zornheiliger-chama/Recolte/releases/tag/v0.3.1-beta). Choisis une seule édition : elles utilisent le même dossier **Recolte** et les mêmes préférences. L'édition fixe la langue de l'interface ; les noms de ressources fournis par GatherMate2 suivent sa langue.
+[Version et fichiers](https://github.com/zornheiliger-chama/Recolte/releases/tag/v0.3.2-beta). Choisis une seule édition : elles utilisent le même dossier **Recolte** et les mêmes préférences. L'édition fixe la langue de l'interface ; les noms de ressources fournis par GatherMate2 suivent sa langue.
 
 ## Nouveautés
+
+- Infobulle du **gain de compétence à droite de l'encart**, avec une marge, pour dégager les commandes de fermeture et de suspension.
+- Encarts **Gain et Suivante plus larges**, avec davantage de marge intérieure autour du texte. La hauteur du bandeau est ajustée pour conserver leur espacement ; le nom et la distance réservent automatiquement la place nécessaire.
 
 - Option **« Ressources permettant de progresser »**, désactivée initialement : ne conserve que les ressources orange, jaunes ou vertes dans les alertes et Suivante. Les ressources grises, au plafond, inaccessibles ou au gain inconnu sont masquées. Les repères de GatherMate2 ne sont pas modifiés.
 - Une cible qui devient grise ou atteint son plafond disparaît sans attendre la durée minimale. Désactiver le filtre permet à nouveau les ressources sans gain. L'aperçu fictif conserve ses quatre couleurs.
@@ -92,4 +95,4 @@ lua tests/run.lua
 python3 scripts/build_release.py
 ```
 
-Le [guide complet](docs/Recolte_Documentation_v0.3.1_FR_beta.md) décrit les limites et les tests en jeu. Récolte est indépendant d'Atelier. Aucun code ni base de données tiers n'est redistribué. Récolte ne récolte, ne clique, ne déplace le personnage et ne déclenche aucune interaction à ta place.
+Le [guide complet](docs/Recolte_Documentation_v0.3.2_FR_beta.md) décrit les limites et les tests en jeu. Récolte est indépendant d'Atelier. Aucun code ni base de données tiers n'est redistribué. Récolte ne récolte, ne clique, ne déplace le personnage et ne déclenche aucune interaction à ta place.

@@ -1,5 +1,17 @@
 # Récolte · Historique
 
+## 0.3.2 bêta · 23 décembre 2026
+
+- Infobulle du gain explicitement à droite de son encart, avec une marge de 12 unités ; les commandes fermer et masquer restent dégagées.
+- Encart de gain élargi de 126 à 152 unités et porté à 40 de haut ; lignes de texte de 120 unités avec des marges intérieures accrues.
+- Suivante élargi de 104 à 128 unités et porté à 32 de haut ; infobulle toujours sous le bouton.
+- Hauteur du bandeau ajustée à 136 pour conserver l'espacement ; largeurs du nom et de la distance calculées depuis celles des contrôles.
+- 522 vérifications fonctionnelles et 523 par édition installable. Éditions FR et EN actualisées.
+
+### English
+
+The skill-gain tooltip opens to the right of its badge with a 12-unit gap, leaving close and pause unobscured. Gain and Next controls are wider and have more internal text padding. Banner height is adjusted to retain their spacing; resource name and distance widths follow the control sizes. Next's tooltip remains below its button. French and English editions are updated.
+
 ## 0.3.1 bêta · 23 décembre 2026
 
 - Option « Ressources permettant de progresser », désactivée initialement : alertes et Suivante limités aux ressources orange, jaunes ou vertes ; gris, plafonds, inaccessibles, métiers absents et gains inconnus exclus.
