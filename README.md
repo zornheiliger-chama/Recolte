@@ -1,6 +1,6 @@
 # Récolte · Alertes
 
-**WoW Forever 1.60.1 · Interface 16001 · Par Chamalla · Version 0.3.2 bêta**
+**WoW Forever 1.60.1 · Interface 16001 · Par Chamalla · Version 0.4.0 bêta**
 
 [English documentation](README.en.md)
 
@@ -12,12 +12,18 @@ Récolte affiche un bandeau haut avec nom, icône, son et flèche de direction p
 
 | Édition | Add-on installable | Guide |
 | --- | --- | --- |
-| Française | [ZIP FR](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.3.2-beta/Recolte_v0.3.2_FR_beta.zip) | [Guide FR](docs/Recolte_Documentation_v0.3.2_FR_beta.md) |
-| Anglaise | [ZIP EN](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.3.2-beta/Recolte_v0.3.2_EN_beta.zip) | [English guide](docs/Recolte_Documentation_v0.3.2_EN_beta.md) |
+| Française | [ZIP FR](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.4.0-beta/Recolte_v0.4.0_FR_beta.zip) | [Guide FR](docs/Recolte_Documentation_v0.4.0_FR_beta.md) |
+| Anglaise | [ZIP EN](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.4.0-beta/Recolte_v0.4.0_EN_beta.zip) | [English guide](docs/Recolte_Documentation_v0.4.0_EN_beta.md) |
 
-[Version et fichiers](https://github.com/zornheiliger-chama/Recolte/releases/tag/v0.3.2-beta). Choisis une seule édition : elles utilisent le même dossier **Recolte** et les mêmes préférences. L'édition fixe la langue de l'interface ; les noms de ressources fournis par GatherMate2 suivent sa langue.
+[Version et fichiers](https://github.com/zornheiliger-chama/Recolte/releases/tag/v0.4.0-beta). Choisis une seule édition : elles utilisent le même dossier **Recolte** et les mêmes préférences. L'édition fixe la langue de l'interface ; les noms de ressources fournis par GatherMate2 suivent sa langue.
 
 ## Nouveautés
+
+- Deux onglets : **Général** et **Rapport de session**, accessible aussi par `/recolte session`.
+- Ressources réellement récoltées, regroupées par objet et catégorie : quantités, prix unitaire enregistré, valeur brute estimée et recettes liées.
+- Sélection d'une ressource pour voir les recettes apprises du personnage, directement ou via une transformation apprise, et les quantités couvertes par les sacs.
+- Intégration **Atelier facultative**, en lecture seule : synchroniser les métiers et scanner l'HDV dans Atelier. Sans données, le comptage fonctionne et les prix restent inconnus.
+- Rapport conservé après `/reload`, nouvelle session à la connexion ; commandes de pause/reprise et remise à zéro confirmée. Le suivi des récoltes reste indépendant des alertes.
 
 - Infobulle du **gain de compétence à droite de l'encart**, avec une marge, pour dégager les commandes de fermeture et de suspension.
 - Encarts **Gain et Suivante plus larges**, avec davantage de marge intérieure autour du texte. La hauteur du bandeau est ajustée pour conserver leur espacement ; le nom et la distance réservent automatiquement la place nécessaire.
@@ -35,6 +41,28 @@ Récolte affiche un bandeau haut avec nom, icône, son et flèche de direction p
 Le bandeau HD, les thèmes, la flèche, Suivante, la croix, l'œil, les confirmations agrandies et leur pulsation sont conservés. Le passage de cible à 10 m et les pauses en combat, en instance et en vol restent actifs.
 
 **Il s'agit d'une estimation fondée sur les seuils connus : aucun point ni pourcentage de chance n'est garanti.** L'aperçu `/recolte test`, puis Suivante, permet d'essayer les quatre couleurs avec des données fictives.
+
+## Rapport de session
+
+Le menu comporte deux onglets : **Général**, qui conserve tous les réglages, et **Rapport de session**. Accès direct : `/recolte session` ou `/recolte rapport`.
+
+Le tableau regroupe chaque objet réellement ramassé en une seule ligne, avec son icône, sa catégorie **Minage / Herboristerie**, sa quantité cumulée, son prix unitaire HDV enregistré, sa valeur brute estimée et le nombre de recettes liées. Les bonus de récolte, par exemple pierres ou gemmes, sont inclus dans la catégorie de la récolte. La liste est paginée ; clique une ressource pour afficher ses recettes dans la partie basse.
+
+La collecte corrèle une réussite de minage / herboristerie, les sources du butin et les messages de réception du personnage. Un simple emplacement détecté ou une fenêtre de butin ouverte ne suffit pas. Les objets des sacs avant la session, achats, échanges, créations et butins de monstres ne sont pas ajoutés. Une source ou un message inaccessible au client ne sont pas devinés. Cette corrélation doit être confirmée en jeu sur Forever, notamment en ramassage automatique et avec les sacs pleins.
+
+La session commence automatiquement à la connexion. `/reload` conserve les quantités ; une nouvelle connexion démarre un nouveau rapport pour le personnage. Le suivi fonctionne indépendamment du bouton d'alertes et du filtre de progression : une ressource grise réellement récoltée est donc comptée. **Suspendre le suivi** arrête le comptage et son chronomètre ; **Reprendre** continue la session. **Nouvelle session**, puis confirmation dans les cinq secondes, remet seulement le rapport à zéro. Aucun inventaire n'est modifié. Les personnages disposent de rapports distincts ; aucun historique multi-session n'est créé.
+
+### Prix et recettes avec Atelier
+
+**Atelier est facultatif pour le comptage**, et nécessaire pour enrichir ce rapport de prix et recettes. Active-le, ouvre chaque métier pour synchroniser les recettes apprises, puis utilise son scan HDV. Récolte lit `AtelierDB` de schéma 1, sans le modifier et sans lancer de recherche HDV ou de fabrication. La démo privée d'Atelier n'est pas utilisée.
+
+Les prix proviennent du marché de la région, du royaume et de la faction courants : saisie manuelle de vente d'Atelier si présente, sinon plus bas prix unitaire exploitable de son relevé. Survole une ligne pour voir la source, l'ancienneté et l'indication de relevé partiel. Un prix manquant reste **Inconnu**, et est exclu du total valorisé. Le résumé précise la couverture, par exemple 4/6 types valorisés. La valeur est brute, indicative, hors commission, dépôt, évolution du marché et ventes réelles ; aucun bénéfice n'est promis.
+
+Seules les recettes synchronisées du personnage courant, correspondant à ses métiers actuellement appris et non marquées incompatibles par Atelier, sont utilisées. Les composants peuvent être liés directement ou via une transformation apprise, par exemple minerai → barre → objet d'ingénierie. Les chaînes sont limitées en profondeur et en travail pour garder l'interface réactive ; une liste vide n'est pas une preuve d'absence de recette non synchronisée.
+
+Pour chaque recette : nom, métier et nombre de fabrications couvertes par les composants déjà présents dans les sacs. Ce nombre utilise les composants directs, sans banque, et n'est pas cumulable entre les différentes recettes. **Via intermédiaire** signale une transformation à réaliser ; **Composants à compléter** signale des manquants directs. Le survol détaille les composants, la production minimale et le prix unitaire du produit si connu. Outils, ateliers, délais et conditions spéciales restent à vérifier. Les coûts et bénéfices de transformation ne sont pas calculés ici.
+
+Les données visibles se rafraîchissent chaque seconde ; les liens de recettes sont relus au plus toutes les cinq secondes. Les noms d'objets se résolvent quand le client les charge.
 
 ## Panneau de commande
 
@@ -88,11 +116,11 @@ Le contrôle est demandé toutes les **0,10 s**, avec un intervalle de **0,35 s*
 
 ## Développement et validation
 
-**522 vérifications fonctionnelles** passent en FR et EN avec les API et widgets simulés, dont une passe avec les itérateurs réels de GatherMate2 1.52.8. Les éditions distribuées sont aussi vérifiées sur un client de langue opposée. Voir [VALIDATION.md](VALIDATION.md).
+**597 vérifications fonctionnelles** passent en FR et EN avec les API et widgets simulés, dont une passe avec les itérateurs réels de GatherMate2 1.52.8. Les éditions distribuées sont aussi vérifiées sur un client de langue opposée. Voir [VALIDATION.md](VALIDATION.md).
 
 ```sh
 lua tests/run.lua
 python3 scripts/build_release.py
 ```
 
-Le [guide complet](docs/Recolte_Documentation_v0.3.2_FR_beta.md) décrit les limites et les tests en jeu. Récolte est indépendant d'Atelier. Aucun code ni base de données tiers n'est redistribué. Récolte ne récolte, ne clique, ne déplace le personnage et ne déclenche aucune interaction à ta place.
+Le [guide complet](docs/Recolte_Documentation_v0.4.0_FR_beta.md) décrit les limites et les tests en jeu. Récolte est indépendant d'Atelier. Aucun code ni base de données tiers n'est redistribué. Récolte ne récolte, ne clique, ne déplace le personnage et ne déclenche aucune interaction à ta place.

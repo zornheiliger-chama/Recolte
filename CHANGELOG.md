@@ -1,5 +1,19 @@
 # Récolte · Historique
 
+## 0.4.0 bêta · 23 décembre 2026
+
+- Onglets Général et Rapport de session dans le panneau, avec conservation des réglages existants et raccourci `/recolte session`.
+- Comptage des objets réellement reçus après minage / herboristerie, corrélé aux sources du butin. Agrégation par objet et catégorie, bonus inclus ; protection contre les doublons, butins non ramassés et sources étrangères.
+- Rapport par personnage, conservé au rechargement et renouvelé à la connexion ; pause/reprise indépendante des alertes et nouvelle session avec confirmation.
+- Prix unitaires enregistrés, estimations brutes et couverture explicite des prix inconnus via le marché Atelier de la région / royaume / faction courants, en lecture seule.
+- Recettes apprises synchronisées du personnage et des métiers encore actifs, avec liens directs et intermédiaires appris ; quantités couvertes par les composants directs en sacs, détails et limites visibles.
+- Tableaux paginés, icônes, source et âge des prix en survol, gestion des objets non encore chargés et traductions FR / EN.
+- 597 vérifications fonctionnelles et 598 par édition installable. Le comportement natif des récoltes reste à valider en jeu.
+
+### English
+
+General and Session report tabs retain the existing settings. Actual harvested loot is aggregated per item/category with bonus drops, per-character sessions, reload persistence, login reset and independent pause/resume. Optional read-only Atelier integration supplies the current market's recorded prices and this character's learned recipes, including known intermediates. Tables show quantities, gross estimates, price coverage and bag-component craft counts with explicit limitations. French and English editions are updated.
+
 ## 0.3.2 bêta · 23 décembre 2026
 
 - Infobulle du gain explicitement à droite de son encart, avec une marge de 12 unités ; les commandes fermer et masquer restent dégagées.

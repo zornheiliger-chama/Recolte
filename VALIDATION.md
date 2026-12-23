@@ -1,21 +1,25 @@
-# Validation · Récolte 0.3.2 beta
+# Validation · Récolte 0.4.0 beta
 
 Date: **23 December 2026**. Target: WoW Forever **1.60.1**, interface **16001**.
 
 ## Results / Résultats
 
 - Lua 5.1.5 syntax validation for all addon modules and test files.
-- **522 checks** with a French interface and the installed GatherMate2 1.52.8 iterator code.
-- **522 checks** with an English interface and the same iterator code.
-- **522 checks** using standalone GatherMate2 contract fixtures.
-- **523 checks per packaged edition** with the opposite client language; the additional assertion verifies that the release's language override is respected.
+- **597 checks** with a French interface and the installed GatherMate2 1.52.8 iterator code.
+- **597 checks** with an English interface and the same iterator code.
+- **597 checks** using standalone GatherMate2 contract fixtures.
+- **598 checks per packaged edition** with the opposite client language; the additional assertion verifies that the release's language override is respected.
 - ZIP manifests, source equality except intentional edition metadata, dependency exclusion and SHA-256 checksums verified.
 
 These are the same functional checks in multiple configurations, not additive totals. Widgets and native game APIs are simulated. Loading installed iterator code is not an in-game session.
 
 ## New coverage / Nouveaux contrôles
 
-This version changes layout only. The gain tooltip uses an explicit top-left to top-right anchor beside its badge, with a 12-unit gap. Gain and Next have larger frames and padded labels; banner height preserves their gap, and name/distance widths reserve the control widths. The earlier free-icon-space assertion has been adjusted for the wider gain badge. No additional tests mirror these cosmetic values. The existing 522 functional checks still pass in French and English, including tooltip lifetime and ownership, gain updates, all control actions, progression filtering and native confirmations. Native placement and padding require in-game confirmation at different scales and with long messages.
+`tests/session.lua` exercises actual module event paths: source-correlated harvesting, actual self-loot receipts, partial stacks, duplicates, zero line IDs, non-player and crafted loot rejection, bonus drops, creature/mixed sources, stale spell context, delayed auto-loot links, positional French formats and restricted text. It checks pause duration and recording, reload persistence, fresh-login reset, per-character separation, alert-switch independence, pagination, row selection and confirmed report reset.
+
+The read-only economy bridge is checked for current-region/realm/faction isolation, lowest recorded unit quotes, manual sell overrides, missing prices and explicit valuation coverage. Recipe checks cover active professions, character isolation, direct and learned-intermediate links, unsupported recipes, cyclic graphs, bag counts and restricted inventory data. Without Atelier, the report retains quantities and explains unavailable enrichment. General controls remain the same objects after tab changes. Earlier 522 checks remain in the suite.
+
+The new report's native rendering and loot-event ordering still require a live Forever session, including auto-loot, partial looting, full bags, bonus gems, reload/login boundaries and Atelier synchronization while the report is open. Harvesting APIs are simulated; only GatherMate2 iterator code is loaded from the installed dependency in the indicated configurations. Craft links are bounded suggestions, not a complete crafting planner. Prices are recorded gross estimates, not actual sale income.
 
 `tests/gain_filter.lua` checks the default and saved option, all three positive tiers, gray/capped/inaccessible/unlearned/unknown cases, unavailable skill APIs, selection and Next, filtered nearby counts, silence and lack of consumption for excluded targets, and direct-alert guard behaviour. It exercises the real settings checkbox, immediate removal of a held target after a skill-up to gray, restoration after disabling the filter, native confirmation filtering, trained-cap transitions and renewed eligibility after training. Fictional gray previews remain available. All earlier progression, ordering, flight, arrival and control checks still pass.
 

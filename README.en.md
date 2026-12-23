@@ -1,6 +1,6 @@
 # Récolte · Gathering Alerts
 
-**WoW Forever 1.60.1 · Interface 16001 · By Chamalla · Version 0.3.2 beta**
+**WoW Forever 1.60.1 · Interface 16001 · By Chamalla · Version 0.4.0 beta**
 
 [Documentation française](README.md)
 
@@ -12,12 +12,18 @@ Récolte displays an upper-screen gathering banner with the resource name, icon,
 
 | Edition | Installable addon | Guide |
 | --- | --- | --- |
-| English | [English ZIP](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.3.2-beta/Recolte_v0.3.2_EN_beta.zip) | [English guide](docs/Recolte_Documentation_v0.3.2_EN_beta.md) |
-| French | [French ZIP](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.3.2-beta/Recolte_v0.3.2_FR_beta.zip) | [Guide FR](docs/Recolte_Documentation_v0.3.2_FR_beta.md) |
+| English | [English ZIP](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.4.0-beta/Recolte_v0.4.0_EN_beta.zip) | [English guide](docs/Recolte_Documentation_v0.4.0_EN_beta.md) |
+| French | [French ZIP](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.4.0-beta/Recolte_v0.4.0_FR_beta.zip) | [Guide FR](docs/Recolte_Documentation_v0.4.0_FR_beta.md) |
 
-[Release and files](https://github.com/zornheiliger-chama/Recolte/releases/tag/v0.3.2-beta). Install one edition: both use the same **Recolte** folder and saved settings. The edition fixes the interface language; resource names supplied by GatherMate2 follow its language. The source checkout follows the game client's language automatically.
+[Release and files](https://github.com/zornheiliger-chama/Recolte/releases/tag/v0.4.0-beta). Install one edition: both use the same **Recolte** folder and saved settings. The edition fixes the interface language; resource names supplied by GatherMate2 follow its language. The source checkout follows the game client's language automatically.
 
 ## Changes
+
+- **General** and **Session report** tabs; `/recolte session` opens the report directly.
+- Actually harvested items aggregated by resource and category: quantities, recorded unit prices, gross estimates and linked recipes.
+- Select a resource to view this character's learned recipes, direct or through learned intermediates, and crafts covered by bag contents.
+- Optional **read-only Atelier integration**: synchronize professions and scan the AH in Atelier. Recording works independently; missing prices remain unknown.
+- `/reload` retains the report; a fresh login starts a new session. Pause/resume and confirmed reset controls are available independently of alerts.
 
 - **Skill-gain tooltip to the right of its badge**, with a gap, leaving the close and pause controls unobscured.
 - **Wider Gain and Next controls**, with more text padding. Banner height is adjusted to preserve the gap between them; the resource name and distance reserve their required space automatically.
@@ -36,6 +42,28 @@ Récolte displays an upper-screen gathering banner with the resource name, icon,
 The HD banner, skins, arrow, Next, close, eye, larger live confirmations and gentle pulse remain. Arrival handoff at 10 m and combat, instance and flight pauses are preserved.
 
 **These are estimates from known thresholds, with no guaranteed point or percentage.** `/recolte test`, then Next, cycles through four fictional colour examples.
+
+## Session report
+
+The menu now has **General**, retaining all existing settings, and **Session report**. Open the report directly with `/recolte session` or `/recolte rapport`.
+
+Each actually looted item has one aggregated row: icon, **Mining / Herbalism** category, cumulative quantity, recorded AH unit price, estimated gross value and linked recipe count. Bonus stones and gems are included under their harvest category. Resources are paginated; click a row to inspect recipes below.
+
+Recording correlates a successful gathering spell, loot source objects and the player's actual receipt messages. Detection or opening loot alone does not count. Existing bags, purchases, trades, crafted outputs and creature loot are excluded. Unavailable source or receipt data is not guessed. This correlation needs live Forever validation, especially auto-loot and full bags.
+
+A session starts automatically on login. `/reload` preserves quantities; a fresh login starts a new report for the character. Recording is independent of alerts and the skill-up filter, so an actually harvested gray resource still counts. **Pause recording** suspends counting and the timer; **Resume** continues it. **New session**, confirmed within five seconds, clears only this report. Inventory is never modified. Characters have separate reports; there is no multi-session history.
+
+### Atelier prices and learned recipes
+
+**Atelier is optional for recording** and required for this report's price/recipe enrichment. Enable it, open each profession to synchronize learned recipes, and scan the AH in Atelier. Récolte reads schema-1 `AtelierDB` without writing it, starting AH requests or crafting. Atelier's private demo data is not used.
+
+Prices use the current region/realm/faction market: an Atelier manual sell override when present, otherwise the lowest usable recorded unit listing. Hover a row for source, age and partial-snapshot status. A missing quote stays **Unknown** and is excluded from the valued subtotal. Coverage is explicit, for example 4/6 types priced. Values are gross estimates, excluding fees, deposits, market changes and actual sales; they are not profit promises.
+
+Only this character's synchronized recipes for currently learned professions are considered, excluding recipes Atelier marks unsupported. Links can be direct or follow learned intermediates, such as ore → bar → engineering item. Graph depth and work are bounded to preserve responsiveness; an empty list does not prove that no unsynchronized recipe exists.
+
+Each recipe shows name, profession and how many crafts its direct components in the character's bags cover. Bank contents are excluded and counts are independent, not cumulative alternatives. **Via intermediate** identifies a transformation still required; **Components missing** identifies missing direct inputs. Hover for ingredients, minimum output and recorded output unit price when known. Tools, stations, cooldowns and special requirements still need checking. This report does not calculate craft costs or profits.
+
+Visible figures refresh every second; recipe links are reread at most every five seconds. Item names resolve when the client loads them.
 
 ## Control panel
 
@@ -89,11 +117,11 @@ Scanning is requested every **0.10 s**, with at least **0.35 s** between known-l
 
 ## Development and validation
 
-**522 functional checks** pass in French and English using simulated widgets and game APIs, including a pass with GatherMate2 1.52.8's actual iterator code. Packaged editions are also checked with the opposite client language. See [VALIDATION.md](VALIDATION.md).
+**597 functional checks** pass in French and English using simulated widgets and game APIs, including a pass with GatherMate2 1.52.8's actual iterator code. Packaged editions are also checked with the opposite client language. See [VALIDATION.md](VALIDATION.md).
 
 ```sh
 lua tests/run.lua
 python3 scripts/build_release.py
 ```
 
-See the [full guide](docs/Recolte_Documentation_v0.3.2_EN_beta.md) for limitations and in-game checks. Récolte is independent from Atelier. Third-party code and data are not redistributed. The addon does not gather, click, move your character or initiate interactions for you.
+See the [full guide](docs/Recolte_Documentation_v0.4.0_EN_beta.md) for limitations and in-game checks. Récolte is independent from Atelier. Third-party code and data are not redistributed. The addon does not gather, click, move your character or initiate interactions for you.
