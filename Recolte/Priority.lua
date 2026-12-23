@@ -63,10 +63,22 @@ end
 
 function P.Before(node, other)
     if not other then return true end
+    local ga, gb = R.Growth.Rank(node), R.Growth.Rank(other)
+    if ga ~= gb then return ga > gb end
+    if not not node.live ~= not not other.live then return not not node.live end
     local a, b = P.Rank(node), P.Rank(other)
     if a ~= b then return a > b end
     if node.distance ~= other.distance then return node.distance < other.distance end
     return node.key < other.key
+end
+
+function P.Promotes(node, current)
+    if not current or node.key == current.key then return false end
+    local a, b = R.Growth.Rank(node), R.Growth.Rank(current)
+    if a ~= b then return a > b end
+    if not not node.live ~= not not current.live then return not not node.live end
+    if node.live and current.live then return true end
+    return not current.live and P.Rank(node) > P.Rank(current)
 end
 
 function P.Color(node)

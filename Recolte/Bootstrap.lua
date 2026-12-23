@@ -2,6 +2,17 @@ local addonName, R = ...
 local frame = CreateFrame("Frame")
 R.eventFrame = frame
 
+local function present(node, current)
+    if current and current.key ~= node.key then
+        local betterGain = R.Growth.Rank(node) > R.Growth.Rank(current)
+        if current.live then
+            if betterGain then R.Live.Defer(current) end
+        elseif not node.live or betterGain then R.Engine.Defer(current.key) end
+    end
+    R.Alert.ShowNode(node)
+    if node.live then R.Live.Mark(node) end
+end
+
 function R.Scan(manual)
     if not R.settings then return end
     R.Alert.sourcePresent = false
@@ -14,27 +25,36 @@ function R.Scan(manual)
     end
     if R.Call(UnitIsDeadOrGhost, "player") then R.Alert.Hide(); R.SetStatus("PAUSED_DEAD"); return end
     if R.Alert.unlocked then return end
+    R.Growth.Refresh()
     local liveOK, live = pcall(R.Live.Pending)
     if not liveOK then R.lastLiveError = type(live) == "string" and R.Plain(live) and live or "Unavailable live data"
     else
         R.lastLiveError = nil
-        if live and not (R.Alert.frame and R.Alert.frame:IsShown() and R.Alert.isTest) then
-            R.Alert.ShowNode(live); R.Live.Mark(live)
-        end
     end
     local ok, nodes, status, count = pcall(R.Source.Snapshot)
     R.Alert.RefreshPresence(ok and nodes or nil, liveOK and R.Live.lastRead or nil)
+    local ready, current = R.Alert.CanShowKnown(), R.Alert.PriorityTarget()
+    local candidateLive = liveOK and live and (ready or current and R.Priority.Promotes(live, current)) and live or nil
     if not ok then
         R.lastError = R.Plain(nodes) and type(nodes) == "string" and nodes or "Restricted or unknown source error"
-        R.SetStatus("ERROR"); return
+        R.SetStatus("ERROR")
+        if candidateLive then present(candidateLive, current) end
+        return
     end
     R.lastError = nil
-    if not nodes then R.SetStatus(status); return end
+    if not nodes then
+        R.SetStatus(status)
+        if candidateLive then present(candidateLive, current) end
+        return
+    end
     local nearby = 0
     for _, node in ipairs(nodes) do if node.distance <= s.radius then nearby = nearby + 1 end end
     R.SetStatus(status, count, nearby)
-    local chosen = R.Engine.Evaluate(nodes, R.Now(), R.Alert.CanShowKnown(), manual == true, R.Alert.PriorityTarget())
-    if chosen then R.Alert.ShowNode(chosen) end
+    -- Decide before displaying either candidate: a scan produces one sound.
+    -- Progression outranks source confidence; live wins at equal progression.
+    local chosen = R.Engine.Evaluate(nodes, R.Now(), ready and not candidateLive, manual == true, candidateLive or current)
+    if chosen then present(chosen, current)
+    elseif candidateLive then present(candidateLive, current) end
 end
 
 function R.Diagnostic()
@@ -73,12 +93,15 @@ frame:RegisterEvent("GET_ITEM_INFO_RECEIVED")
 frame:RegisterEvent("ITEM_DATA_LOAD_RESULT")
 frame:RegisterEvent("PLAYER_CONTROL_LOST")
 frame:RegisterEvent("PLAYER_CONTROL_GAINED")
+frame:RegisterEvent("SKILL_LINES_CHANGED")
 frame:SetScript("OnEvent", function(_, event, name, success)
     if event == "ADDON_LOADED" then
         if name == addonName then R.Initialize() end
     elseif event == "PLAYER_LOGIN" then R.Initialize(); R.Minimap.Create()
     elseif R.initialized then
-        if event == "GET_ITEM_INFO_RECEIVED" or event == "ITEM_DATA_LOAD_RESULT" then
+        if event == "SKILL_LINES_CHANGED" then
+            R.Growth.Invalidate(); R.scanElapsed = 1
+        elseif event == "GET_ITEM_INFO_RECEIVED" or event == "ITEM_DATA_LOAD_RESULT" then
             if R.Priority.Loaded(name, success) then R.scanElapsed = 1 end
         elseif event == "PLAYER_SOFT_INTERACT_CHANGED" or event == "PLAYER_CONTROL_LOST" or event == "PLAYER_CONTROL_GAINED" then R.Scan()
         elseif event == "MINIMAP_UPDATE_TRACKING" then

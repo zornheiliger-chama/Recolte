@@ -3,7 +3,7 @@
 ## Notes: Alertes visuelles et sonores à l'approche des emplacements GatherMate2.
 ## Notes-enUS: Visual and audio alerts near recorded GatherMate2 gathering locations.
 ## Author: Chamalla
-## Version: 0.2.4-beta
+## Version: 0.3.0-beta
 ## SavedVariables: RecolteDB
 ## OptionalDeps: GatherMate2
 ## IconTexture: Interface\Icons\Trade_Herbalism
@@ -15,6 +15,7 @@ Locale.lua
 Core.lua
 Themes.lua
 Tracking.lua
+Growth.lua
 Priority.lua
 Source.lua
 Live.lua

@@ -188,6 +188,35 @@ function A.CreateControls()
     controls:Hide()
 end
 
+function A.GainTooltip()
+    if not GameTooltip or not A.currentNode then return end
+    local result = R.Growth.Assess(A.currentNode, A.isTest)
+    local profession = R.Growth.Profession(result.kind)
+    GameTooltip:SetOwner(A.frame.gainFrame, "ANCHOR_TOP")
+    GameTooltip:SetText(string.format(R.L.GAIN_TOOLTIP, profession))
+    GameTooltip:AddLine(A.currentNode.name or R.L.RESOURCE, R.Priority.Color(A.currentNode))
+    if result.rank then GameTooltip:AddLine(string.format(R.L.GAIN_RANK, profession, result.rank, result.cap), 1, 1, 1) end
+    if result.bonus and result.bonus ~= 0 then GameTooltip:AddLine(string.format(R.L.GAIN_BONUS, result.bonus), .8, .85, .85) end
+    if result.required then GameTooltip:AddLine(string.format(R.L.GAIN_REQUIRED, result.required), .8, .85, .85) end
+    GameTooltip:AddLine(R.Growth.Title(result) .. " · " .. R.Growth.Summary(result), unpack(R.Growth.colors[result.status]))
+    GameTooltip:AddLine(R.L.GAIN_RULE, .7, .75, .8, true)
+    GameTooltip:Show()
+end
+
+function A.UpdateGain()
+    if not A.frame or not A.currentNode then return end
+    local result = R.Growth.Assess(A.currentNode, A.isTest)
+    local f = A.frame
+    f.gainTitle:SetText(R.Growth.Title(result)); f.gainDetail:SetText(R.Growth.Summary(result))
+    R.Theme.Font(f.gainDetail, 10)
+    if f.gainDetail:GetStringWidth() > 112 then R.Theme.Font(f.gainDetail, 9) end
+    f.gainTitle:SetTextColor(unpack(R.Growth.colors[result.status]))
+    f.gainSwatch:SetColorTexture(unpack(R.Growth.colors[result.status]))
+    local token = result.status .. ":" .. tostring(result.rank) .. ":" .. tostring(result.cap) .. ":" .. tostring(result.required)
+    if A.gainHover and A.gainToken ~= token then A.GainTooltip() end
+    A.gainToken = token
+end
+
 function A.UpdateControls()
     if not A.controls or not A.frame or not R.settings then return end
     local f, controls = A.frame, A.controls
@@ -230,6 +259,17 @@ function A.Create()
     f.heading = label(10, "gold"); f.heading:SetPoint("TOPLEFT", 166, -19); f.heading:SetWidth(310)
     f.name = label(26, "text"); f.name:SetPoint("TOPLEFT", 166, -39); f.name:SetSize(374, 32)
     f.detail = label(12, "muted"); f.detail:SetPoint("TOPLEFT", 166, -82); f.detail:SetWidth(254)
+    f.gainFrame = CreateFrame("Frame", nil, f)
+    f.gainFrame:SetPoint("TOPRIGHT", -14, -40); f.gainFrame:SetSize(126, 34); f.gainFrame:EnableMouse(true)
+    local art = f.gainFrame:CreateTexture(nil, "BACKGROUND"); art:SetAllPoints(f.gainFrame); T.Asset(art, "Button")
+    f.gainSwatch = f.gainFrame:CreateTexture(nil, "OVERLAY")
+    f.gainSwatch:SetPoint("TOPLEFT", 6, -7); f.gainSwatch:SetSize(3, 20)
+    f.gainTitle = f.gainFrame:CreateFontString(nil, "OVERLAY"); T.Font(f.gainTitle, 13)
+    f.gainTitle:SetPoint("TOP", 3, -5); f.gainTitle:SetWidth(112)
+    f.gainDetail = f.gainFrame:CreateFontString(nil, "OVERLAY"); T.Font(f.gainDetail, 9); T.Text(f.gainDetail, "text")
+    f.gainDetail:SetPoint("TOP", 3, -20); f.gainDetail:SetWidth(112)
+    f.gainFrame:SetScript("OnEnter", function() A.gainHover = true; A.GainTooltip() end)
+    f.gainFrame:SetScript("OnLeave", function() A.gainHover = false; if GameTooltip then GameTooltip:Hide() end end)
     f.direction = R.Direction.Create(f)
     A.CreateControls()
     A.CreateNext(f)
@@ -239,7 +279,8 @@ function A.Create()
     f:SetScript("OnDragStop", function(self) self:StopMovingOrSizing(); A.SavePosition() end)
     f:SetScript("OnShow", A.UpdateControls)
     f:SetScript("OnHide", function()
-        if GameTooltip and GameTooltip:GetOwner() == A.nextButton then GameTooltip:Hide() end
+        if GameTooltip and (GameTooltip:GetOwner() == A.nextButton or GameTooltip:GetOwner() == f.gainFrame) then GameTooltip:Hide() end
+        A.gainHover = false
         A.UpdateControls()
     end)
     f:SetScript("OnUpdate", function(self, elapsed)
@@ -280,11 +321,15 @@ function A.ApplySettings()
         local _, _, _, _, y = text:GetPoint(1)
         text:ClearAllPoints(); text:SetPoint("TOPLEFT", start, y)
     end
-    f.heading:SetWidth(width - 54); f.name:SetWidth(width); f.detail:SetWidth(width - 120)
+    local nameWidth = width - 138
+    f.heading:SetWidth(width - 54); f.name:SetWidth(nameWidth); f.detail:SetWidth(width - 120)
     f.name:SetHeight(confirmed and 36 or 32)
+    f.name:SetWordWrap(false)
     R.Theme.Font(f.heading, confirmed and 12 or 10)
     R.Theme.Font(f.name, confirmed and 32 or 26)
-    if f.name:GetStringWidth() > width then R.Theme.Font(f.name, confirmed and 24 or 19) end
+    if f.name:GetStringWidth() > nameWidth then R.Theme.Font(f.name, confirmed and 24 or 19) end
+    if f.name:GetStringWidth() > nameWidth then R.Theme.Font(f.name, confirmed and 18 or 16) end
+    if f.name:GetStringWidth() > nameWidth then f.name:SetWordWrap(true); f.name:SetHeight(38) end
     if A.currentNode then f.name:SetTextColor(R.Priority.Color(A.currentNode)) end
     for _, line in ipairs(A.nextButton.chevrons) do line:SetColorTexture(unpack(R.Theme.colors.gold)) end
     A.UpdateDynamic()
@@ -294,6 +339,7 @@ end
 function A.UpdateDynamic()
     if not A.frame or not A.currentNode then return end
     local node, f = A.currentNode, A.frame
+    A.UpdateGain()
     f.name:SetTextColor(R.Priority.Color(node))
     local distance = R.Direction.Update(f.direction, node)
     if A.unlocked then f.detail:SetText(R.L.DRAG)
@@ -326,8 +372,11 @@ end
 
 function A.Test(silent)
     A.nextOre = not A.nextOre
+    A.gainDemoIndex = (A.gainDemoIndex or 0) % 4 + 1
     A.ShowNode({ name = A.nextOre and R.L.PEACEBLOOM or R.L.COPPER,
-        icon = A.nextOre and "Interface\\Icons\\INV_Misc_Flower_02" or "Interface\\Icons\\INV_Ore_Copper_01", directionDemo = true }, true, silent)
+        icon = A.nextOre and "Interface\\Icons\\INV_Misc_Flower_02" or "Interface\\Icons\\INV_Ore_Copper_01", directionDemo = true,
+        kind = A.nextOre and "Herb Gathering" or "Mining", nodeID = A.nextOre and 401 or 201,
+        gainDemo = {rank=({10,30,65,110})[A.gainDemoIndex],cap=300} }, true, silent)
 end
 function A.IsBusy() return A.unlocked or A.frame and A.frame:IsShown() end
 function A.CanShowKnown()
@@ -339,7 +388,7 @@ end
 function A.PriorityTarget()
     if A.unlocked or A.isTest or not A.frame or not A.frame:IsShown() then return nil end
     local node = A.currentNode
-    if node and not node.live then return node end
+    return node
 end
 function A.Hide(force)
     if A.frame and not A.unlocked and (force or not A.isTest) then A.frame:Hide() end

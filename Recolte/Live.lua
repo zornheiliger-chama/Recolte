@@ -82,6 +82,11 @@ function V.Mark(node)
     for key, stamp in pairs(V.told) do if now - stamp > math.max(1800, R.settings.cooldown * 2) then V.told[key] = nil end end
 end
 
+function V.Defer(node)
+    V.told[node.key] = nil
+    if V.currentKey == node.key then V.currentKey = nil end
+end
+
 -- Explicit setup button only; the scanner never writes game preferences.
 function V.Setup()
     if R.Call(InCombatLockdown) then R.Print(R.L.LIVE_SETUP_COMBAT); return false end

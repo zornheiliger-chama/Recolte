@@ -19,6 +19,11 @@ function E.Skip(key, now)
     s.announced, s.last, s.seen = true, now, now
 end
 
+function E.Defer(key)
+    local state = key and E.states[key]
+    if state and not state.arrived then state.announced, state.last = false, -math.huge end
+end
+
 -- Selection and cooldowns are independent of UI and game APIs.
 function E.Evaluate(nodes, now, canShow, manual, current)
     local settings, chosen, seen = R.settings, nil, {}
@@ -43,13 +48,12 @@ function E.Evaluate(nodes, now, canShow, manual, current)
         if not seen[key] then s.inside, s.announced = false, false end
         if now - (s.seen or now) > math.max(1800, settings.cooldown * 2) then E.states[key] = nil end
     end
-    local promotes = chosen and current and not current.live and current.key ~= chosen.key
-        and R.Priority.Rank(chosen) > R.Priority.Rank(current)
+    local promotes = chosen and R.Priority.Promotes(chosen, current)
     if not chosen or (not canShow and not promotes) or (not manual and now - E.lastAlert < (R.alertSpacing or .35)) then return nil end
-    if promotes and E.states[current.key] then
+    if promotes and not current.live then
         -- A lower-quality route interrupted by a better resource is deferred,
         -- not dismissed. It can be offered again after the priority target.
-        E.states[current.key].announced, E.states[current.key].last = false, -math.huge
+        E.Defer(current.key)
     end
     -- Only the displayed target is consumed. Every handoff selects from the
     -- current snapshot, so departed or filtered points cannot form a stale queue.
