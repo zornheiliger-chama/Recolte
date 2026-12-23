@@ -78,6 +78,7 @@ function R.Initialize()
     RecolteDB = type(RecolteDB) == "table" and RecolteDB or {}
     RecolteDB.schema = 1; RecolteDB.settings = R.Validate(RecolteDB.settings)
     R.settings, R.initialized = RecolteDB.settings, true
+    R.Session.Initialize()
     R.Theme.Initialize()
     R.Minimap.Create()
     R.scanElapsed = 1
@@ -124,7 +125,8 @@ SLASH_RECOLTE1, SLASH_RECOLTE2 = "/recolte", "/rcl"
 SlashCmdList.RECOLTE = function(text)
     if not R.initialized then R.Initialize() end
     local command = (text or ""):lower():match("^%s*(%S+)") or ""
-    if command == "test" then R.Alert.Test()
+    if command == "session" or command == "rapport" then R.Options.Create(); R.Options.frame:Show(); R.Options.SetTab("session")
+    elseif command == "test" then R.Alert.Test()
     elseif command == "move" or command == "deplacer" then R.Alert.ToggleMove()
     elseif command == "diag" then R.Scan(); R.Diagnostic()
     elseif command == "interact" or command == "proximite" then R.Live.Setup()

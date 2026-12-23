@@ -77,20 +77,28 @@ function O.Create()
     local L = R.L
     local f = CreateFrame("Frame", "RecolteOptionsFrame", UIParent, "BackdropTemplate")
     O.frame = f
-    f:SetSize(780, 780); f:SetPoint("CENTER"); f:SetFrameStrata("DIALOG"); f:SetClampedToScreen(true)
+    f:SetSize(780, 824); f:SetPoint("CENTER"); f:SetFrameStrata("DIALOG"); f:SetClampedToScreen(true)
     R.Theme.Frame(f, "bg", "window", "gold")
     f:SetMovable(true); f:EnableMouse(true); f:RegisterForDrag("LeftButton")
     f:SetScript("OnDragStart", function(self) self:StartMoving() end)
     f:SetScript("OnDragStop", function(self) self:StopMovingOrSizing() end)
     f:SetScript("OnHide", function() if R.Alert.unlocked then R.Alert.ToggleMove() end end)
     f:SetScript("OnShow", function()
-        local maxScale = math.min(1, (UIParent:GetWidth() - 24) / 780, (UIParent:GetHeight() - 24) / 780)
+        local maxScale = math.min(1, (UIParent:GetWidth() - 24) / 780, (UIParent:GetHeight() - 24) / 824)
         f:SetScale(math.max(.3, maxScale)); O.Refresh()
     end)
     if UISpecialFrames then table.insert(UISpecialFrames, "RecolteOptionsFrame") end
     label(f, L.NAME, 28, -23, 420, 30, "gold")
     label(f, L.SUBTITLE .. " · " .. R.version .. " · Chamalla", 30, -62, 650, 11, "muted")
     button(f, "X", 714, -25, 36, function() f:Hide() end)
+    local outer = f
+    O.tabs = {
+        general = button(outer, L.TAB_GENERAL, 30, -94, 140, function() O.SetTab("general") end),
+        session = button(outer, L.TAB_SESSION, 182, -94, 235, function() O.SetTab("session") end),
+    }
+    O.general = CreateFrame("Frame", nil, outer)
+    O.general:SetPoint("TOPLEFT", 0, -44); O.general:SetSize(780, 780)
+    f = O.general
     local status = CreateFrame("Frame", nil, f, "BackdropTemplate")
     status:SetPoint("TOPLEFT", 26, -93); status:SetSize(728, 74); R.Theme.Frame(status, "panel", "panel")
     O.statusText = label(status, "", 13, -12, 700, 12, "accent")
@@ -137,7 +145,17 @@ function O.Create()
     button(f, L.IMPORT, 264, -672, 250, function() R.Print(L.IMPORT_HELP) end)
     O.liveButton = button(f, L.LIVE_SETUP, 530, -672, 218, function() R.Live.Setup() end)
     label(f, L.IMPORT_HELP, 30, -721, 718, 12, "muted")
-    f:Hide()
+    R.SessionUI.Create(outer)
+    O.SetTab("general")
+    outer:Hide()
+end
+function O.SetTab(tab)
+    O.Create()
+    O.tab = tab == "session" and "session" or "general"
+    O.general:SetShown(O.tab == "general")
+    R.SessionUI.frame:SetShown(O.tab == "session")
+    for key, b in pairs(O.tabs) do R.Theme.Frame(b, key == O.tab and "selected" or "button", "button") end
+    if O.tab == "session" then R.SessionUI.Refresh() end
 end
 function O.UpdateStatus()
     if O.statusText then O.statusText:SetText(R.StatusText()) end
@@ -156,6 +174,7 @@ function O.Refresh()
     O.moveButton.text:SetText(R.Alert.unlocked and R.L.LOCK or R.L.MOVE)
     O.liveButton.text:SetText(type(RecolteDB.liveCVars) == "table" and R.L.LIVE_RESTORE or R.L.LIVE_SETUP)
     O.UpdateStatus(); O.refreshing = false
+    if O.tab == "session" then R.SessionUI.Refresh() end
 end
 function O.Toggle()
     O.Create(); O.frame:SetShown(not O.frame:IsShown())
