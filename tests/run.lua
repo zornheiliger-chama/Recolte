@@ -65,12 +65,13 @@ local function widget(parent)
     function m:SetBackdropBorderColor(...) self.borderColor = {...} end
     function m:SetColorTexture(...) self.color = {...} end
     function m:SetTextColor(...) self.textColor = {...} end
+    function m:SetVertexColor(...) self.vertexColor = {...} end
     function m:Show() local old = self.shown; self.shown = true; if not old and self.scripts.OnShow then self.scripts.OnShow(self) end end
     function m:Hide() local old = self.shown; self.shown = false; if old and self.scripts.OnHide then self.scripts.OnHide(self) end end
     function m:SetShown(a) if a then self:Show() else self:Hide() end end
     function m:IsShown() return self.shown end
     for _, k in ipairs({ "SetClampedToScreen", "SetMovable", "EnableMouse", "RegisterForDrag",
-        "SetVertexColor", "SetShadowColor", "SetShadowOffset", "SetJustifyH", "SetWordWrap", "SetTexCoord",
+        "SetShadowColor", "SetShadowOffset", "SetJustifyH", "SetJustifyV", "SetWordWrap", "SetTexCoord",
         "StartMoving", "StopMovingOrSizing", "SetOrientation", "SetValueStep", "SetObeyStepOnDrag", "SetCheckedTexture", "RegisterEvent", "RegisterForClicks", "SetHighlightTexture" }) do
         m[k] = function() end
     end
@@ -230,7 +231,7 @@ near(f.point[4] * 1.5, 960, "scaling preserves horizontal position")
 near(f.point[5] * 1.5, 907.2, "scaling preserves vertical position")
 R.Alert.SavePosition(); near(R.settings.posX, .5, "saved normalized x"); near(R.settings.posY, .84, "saved normalized y")
 R.settings.icon = false; R.Alert.ApplySettings(); eq(f.iconFrame:IsShown(), false, "icon toggle")
-eq(f.name:GetWidth(), 292, "text uses freed icon space while reserving the skill gain badge")
+eq(f.name:GetWidth(), 280, "text uses freed icon space while reserving the skill gain indicator")
 for _, theme in ipairs({ "Alliance", "Horde", "Sobre" }) do
     yes(R.Theme.Select(theme), "theme applies"); eq(R.settings.theme, theme, "theme persists")
 end
