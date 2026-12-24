@@ -1,5 +1,19 @@
 # Récolte · Historique
 
+## 0.5.0 bêta · 24 décembre 2026
+
+- Retrait complet de l'intégration Atelier, de la lecture de ses données et des colonnes de prix HDV / estimation financière.
+- Recettes apprises lues directement dans la fenêtre native et mémorisées par personnage dans Récolte. Métier de fabrication principal ou secondaire, Fonte et liens via intermédiaire connu pris en compte.
+- Liste native filtrée prise en charge sans modifier les filtres ; couverture partielle, chargement incomplet et recettes non prises en charge restent explicites.
+- Lecture répartie en lots, contrôle du propriétaire et du métier, annulation lors d'une fermeture ou d'un changement de source, cache distinct pour chaque personnage.
+- Rapport conservé avec trois colonnes triables : ressource, quantité et recettes liées. Compte des fabrications en sacs fondé sur les composants directs.
+- Éditions FR / EN, documentation et deux plaquettes actualisées. Préférences et sessions sauvegardées conservées.
+- 697 vérifications fonctionnelles et 698 par édition installable. Validation native en jeu encore nécessaire.
+
+### English
+
+Atelier integration, auction prices and financial estimates are removed. Récolte captures its own per-character learned recipes from the native profession window, including Smelting and known intermediates. Filtered lists remain partial without changing native filters. Bounded reads, ownership checks and cancellation protect the cache. The report retains resource, quantity and recipe-count sorting. Both editions, guides and promotional posters are updated.
+
 ## 0.4.6 bêta · 23 décembre 2026
 
 - Tri cliquable sur les cinq colonnes du rapport : ressource, quantité, prix unitaire HDV, estimation brute et recettes liées.

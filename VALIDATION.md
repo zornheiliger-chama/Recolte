@@ -1,35 +1,29 @@
-# Validation · Récolte 0.4.6 beta
+# Validation · Récolte 0.5.0 beta
 
-Date: **23 December 2026**. Target: WoW Forever **1.60.1**, interface **16001**.
+Date: **24 December 2026**. Target: WoW Forever **1.60.1**, interface **16001**.
 
 ## Results / Résultats
 
-- Lua 5.1.5 syntax validation for all addon modules and test files.
-- **648 checks** with a French interface and the installed GatherMate2 1.52.8 iterator code.
-- **648 checks** with an English interface and the same iterator code.
-- **648 checks** using standalone GatherMate2 contract fixtures.
-- **649 checks per packaged edition** with the opposite client language; the additional assertion verifies that the release's language override is respected.
-- ZIP manifests, source equality except intentional edition metadata, dependency exclusion and SHA-256 checksums verified.
+- Lua 5.1.5 syntax validation for all addon modules and tests.
+- **697 checks** with a French interface and installed GatherMate2 1.52.8 iterator code.
+- **697 checks** with an English interface and the same iterator code.
+- **697 checks** using standalone GatherMate2 contract fixtures.
+- **698 checks per packaged edition** on the opposite client language; the additional assertion verifies the edition override.
+- ZIP manifests, complete source/media equality except edition metadata and SHA-256 checksums verified.
 
-These are the same functional checks in multiple configurations, not additive totals. Widgets and native game APIs are simulated. Loading installed iterator code is not an in-game session.
+These are repeated configurations of the same suite, not additive totals. Native game APIs/widgets are simulated; installed iterator code is not an in-game session.
 
-## New coverage / Nouveaux contrôles
+## Native recipe coverage
 
-`tests/session.lua` adds 32 checks through the actual report header callbacks and refresh/pagination paths. They cover all five columns in both directions, numeric versus lexical order, whole-session pagination, deterministic ties, known zero versus missing quotes, unknown values last, recipe count sorting with and without Atelier, selection and recipe-page preservation, updated quantities, tab persistence, localized header tooltips and empty reports. Displayed rows and real callbacks are used with isolated report data fixtures. All earlier 616 functional checks remain. Native header hit areas and arrows still need a live client check.
+The previous price/integration checks are removed with their feature. Existing loot/session, recipe linkage, bag counts, sorting, banner, filter and options checks remain adapted to the three-column standalone report. The resulting baseline has 632 checks. `tests/crafting.lua` adds 65 checks, for a total of 697.
 
-The reported clipping was reproduced by the growth regression with wider simulated digit metrics: the old fixed 46-unit rank field failed to contain the full text. The fixed version measures the entire rank/cap string, adds eight units of padding and reserves at least 64 units. Dot, separators and gain message follow the field's right edge. Six new assertions cover complete 239/300 and 300/300 text, adequate width and dot clearance; all earlier 610 checks remain. These simulated metrics exercise the failure but do not replace native font rendering checks.
+Native capture tests exercise actual event/update paths: own learned recipes, all profession slots including secondary Cooking, parent skill-line normalization, filtered-list fallback when GetAllRecipeIDs is absent, rechecking old IDs without modifying game filters, missing versus exact-zero coverage, optional and duplicate reagents, unlearned/dummy/recraft/variable/currency/foreign recipes, own GUID isolation and reload persistence. Linked, guild, NPC and changing sources cannot overwrite the character's cache. Empty lists and incomplete data retain previous knowledge; explicit unlearned results remove it. Work is bounded to 25 recipes per update and commits only complete batches; closing or changing source cancels a scan. Visible native-window polling also covers missing show events. Invalid/restricted API and bag data fail closed. No auction calls or external saved-data reads are used.
 
-This version applies the approved three-row layout: name, distance/presence, then progression with a wider unboxed hover group clear of Next. The extra heading is removed; existing source-state assertions now inspect its tooltip label, while visible preview and native-confirmation details remain checked. Existing name-width expectations follow the wider row. All 610 functional checks remain; no new tests mirror purely cosmetic coordinates. Native digit rendering, alignment, long messages, icon on/off and all three themes remain to be confirmed in game at different UI scales.
+The native API contract was checked directly against Blizzard client-source declarations in the Gethe/wow-ui-source **forever** mirror, downloaded on 24 December 2026: [recipe functions](https://github.com/Gethe/wow-ui-source/blob/forever/Interface/AddOns/Blizzard_APIDocumentationGenerated/TradeSkillUIDocumentation.lua), [recipe structures](https://github.com/Gethe/wow-ui-source/blob/forever/Interface/AddOns/Blizzard_APIDocumentationGenerated/TradeSkillUITypesDocumentation.lua) and [native profession list](https://github.com/Gethe/wow-ui-source/blob/forever/Interface/AddOns/Blizzard_ProfessionsTemplates/Blizzard_Professions.lua). The client list uses GetFilteredRecipeIDs; GetAllRecipeIDs is optional and is never required. A filtered capture is not claimed to be exhaustive. Source declarations are not native game testing.
 
-StatusDot.tga remains unchanged: its 128 × 128 dimensions, white RGB mask, complete 32-bit alpha payload, antialiased circular edge and archive inclusion are checked.
+## Preserved coverage
 
 `tests/options_window.lua` first reproduced the reported failure against the pre-fix callback: clicking X left the root window shown. After the fix, the same test verifies closing from General and Session report, unchanged alert preference, reopening with the same selected tab, whole-window scaling at a short screen height, restored scaling and movable-preview cleanup. The callbacks retain a stable root frame reference even though the settings builder later reuses its local panel variable. The earlier 597 checks remain in the suite.
-
-`tests/session.lua` exercises actual module event paths: source-correlated harvesting, actual self-loot receipts, partial stacks, duplicates, zero line IDs, non-player and crafted loot rejection, bonus drops, creature/mixed sources, stale spell context, delayed auto-loot links, positional French formats and restricted text. It checks pause duration and recording, reload persistence, fresh-login reset, per-character separation, alert-switch independence, pagination, row selection and confirmed report reset.
-
-The read-only economy bridge is checked for current-region/realm/faction isolation, lowest recorded unit quotes, manual sell overrides, missing prices and explicit valuation coverage. Recipe checks cover active professions, character isolation, direct and learned-intermediate links, unsupported recipes, cyclic graphs, bag counts and restricted inventory data. Without Atelier, the report retains quantities and explains unavailable enrichment. General controls remain the same objects after tab changes. Earlier 522 checks remain in the suite.
-
-The new report's native rendering and loot-event ordering still require a live Forever session, including auto-loot, partial looting, full bags, bonus gems, reload/login boundaries and Atelier synchronization while the report is open. Harvesting APIs are simulated; only GatherMate2 iterator code is loaded from the installed dependency in the indicated configurations. Craft links are bounded suggestions, not a complete crafting planner. Prices are recorded gross estimates, not actual sale income.
 
 `tests/gain_filter.lua` checks the default and saved option, all three positive tiers, gray/capped/inaccessible/unlearned/unknown cases, unavailable skill APIs, selection and Next, filtered nearby counts, silence and lack of consumption for excluded targets, and direct-alert guard behaviour. It exercises the real settings checkbox, immediate removal of a held target after a skill-up to gray, restoration after disabling the filter, native confirmation filtering, trained-cap transitions and renewed eligibility after training. Fictional gray previews remain available. All earlier progression, ordering, flight, arrival and control checks still pass.
 
@@ -74,6 +68,6 @@ Extract each ZIP into its own temporary directory, then use `RECOLTE_TEST_ADDON=
 
 ## In-game validation / Validation en jeu
 
-The user has tested previous versions. This version's native rendering and behaviour have not yet been verified in a running game. Confirm the character's profession ranks and caps, colour transitions after skill-ups, progression-first selection across both professions, the badge and its tooltip, and handoff. The catalogued required ranks and colour bands are estimates of known original-world thresholds; server-specific changes can differ. No exact skill-up probability or guaranteed point is claimed. Also confirm all five clickable report headers, direction arrows, both sort orders across pages and refreshes, then the gain tooltip to the right, the three left-aligned content rows, clearance from Next, long names and capped messages, progression-only filtering, the tooltip below Next, the taller banner and raised distance line, the texture-based banner and compass at different UI scales, native TGA loading and filtering, faction emblems, and automatic taxi departure/landing behaviour. Also confirm Next, larger gently pulsing live confirmations, floors, caves, native range, sounds, combat, instances and compatibility with other interfaces.
+The user has tested previous versions. This version's native rendering and behaviour have not yet been verified in a running game. Confirm the character's profession ranks and caps, colour transitions after skill-ups, progression-first selection across both professions, the badge and its tooltip, and handoff. The catalogued required ranks and colour bands are estimates of known original-world thresholds; server-specific changes can differ. No exact skill-up probability or guaranteed point is claimed. Also confirm all three clickable report headers, native own-profession capture and filtered-list behaviour, cache persistence and the gain tooltip to the right, the three left-aligned content rows, clearance from Next, long names and capped messages, progression-only filtering, the tooltip below Next, the taller banner and raised distance line, the texture-based banner and compass at different UI scales, native TGA loading and filtering, faction emblems, and automatic taxi departure/landing behaviour. Also confirm Next, larger gently pulsing live confirmations, floors, caves, native range, sounds, combat, instances and compatibility with other interfaces.
 
 No real client preference, native tracking selection or GatherMate2 data was modified during automated validation. No external detection tool or yellow-dot reader is included. The 0.10-second interval is a polling request and does not guarantee spawn detection in that time.

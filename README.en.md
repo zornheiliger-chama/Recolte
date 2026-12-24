@@ -1,6 +1,6 @@
 # Récolte · Gathering Alerts
 
-**WoW Forever 1.60.1 · Interface 16001 · By Chamalla · Version 0.4.6 beta**
+**WoW Forever 1.60.1 · Interface 16001 · By Chamalla · Version 0.5.0 beta**
 
 [Documentation française](README.md)
 
@@ -12,40 +12,47 @@ Récolte displays an upper-screen gathering banner with the resource name, icon,
 
 | Edition | Installable addon | Guide |
 | --- | --- | --- |
-| English | [English ZIP](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.4.6-beta/Recolte_v0.4.6_EN_beta.zip) | [English guide](docs/Recolte_Documentation_v0.4.6_EN_beta.md) |
-| French | [French ZIP](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.4.6-beta/Recolte_v0.4.6_FR_beta.zip) | [Guide FR](docs/Recolte_Documentation_v0.4.6_FR_beta.md) |
+| English | [English ZIP](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.5.0-beta/Recolte_v0.5.0_EN_beta.zip) | [English guide](docs/Recolte_Documentation_v0.5.0_EN_beta.md) |
+| French | [French ZIP](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.5.0-beta/Recolte_v0.5.0_FR_beta.zip) | [Guide FR](docs/Recolte_Documentation_v0.5.0_FR_beta.md) |
 
-[Release and files](https://github.com/zornheiliger-chama/Recolte/releases/tag/v0.4.6-beta). Install one edition: both use the same **Recolte** folder and saved settings. The edition fixes the interface language; resource names supplied by GatherMate2 follow its language. The source checkout follows the game client's language automatically.
+[Release and files](https://github.com/zornheiliger-chama/Recolte/releases/tag/v0.5.0-beta). Install one edition: both use the same **Recolte** folder and saved settings. The edition fixes the interface language; resource names supplied by GatherMate2 follow its language. The source checkout follows the game client's language automatically.
 
 ## Changes
 
-All five report headers are clickable: **Resource / category**, **Qty**, **Unit AH**, **Gross estimate** and **Linked recipes**. Click to sort, then click again to reverse; an arrow marks the active direction. First clicks sort resource names ascending and numeric columns descending.
+The report and craft suggestions now work independently. Harvested resources link to your other profession's learned recipes, remembered when its native window opens. Auction pricing and the Atelier integration have been removed. The three remaining columns retain sorting.
 
-Sorting covers **the entire session before pagination**. Unknown prices and recipe counts remain last in either direction; a known zero is a valid value. Currency is compared numerically. Refreshes, tab changes and reopening options keep the chosen sort until logout. Changing sort returns to page one while retaining the selected resource and recipe details. Category stays below the name; the first header sorts by name.
-
-The banner retains its three rows and complete rank/cap display, including **300/300**.
+| Promotional posters | Français | English |
+| --- | --- | --- |
+| General | [PNG FR](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.5.0-beta/Recolte_Plaquette_FR.png) | [PNG EN](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.5.0-beta/Recolte_Plaquette_EN.png) |
+| Horde | [PNG FR](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.5.0-beta/Recolte_Plaquette_Horde_FR.png) | [PNG EN](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.5.0-beta/Recolte_Plaquette_Horde_EN.png) |
 
 ## Session report
 
-The menu now has **General**, retaining all existing settings, and **Session report**. Open the report directly with `/recolte session` or `/recolte rapport`.
+The **General** and **Session report** tabs remain. Open the report with `/recolte session`. Each actually looted item is aggregated with icon, **Mining / Herbalism** category, quantity and linked learned recipes. Bonus harvest items are included.
 
-Each actually looted item has one aggregated row: icon, **Mining / Herbalism** category, cumulative quantity, recorded AH unit price, estimated gross value and linked recipe count. Bonus stones and gems are included under their harvest category. Resources are paginated; click a row to inspect recipes below.
+Recording correlates a successful gathering spell, loot object sources and actual self-loot messages. Detecting a location or merely opening loot does not count. Existing bags, purchases, trades, crafted outputs and creature loot are excluded. This correlation still needs live Forever validation, especially auto-loot and full bags.
 
-Recording correlates a successful gathering spell, loot source objects and the player's actual receipt messages. Detection or opening loot alone does not count. Existing bags, purchases, trades, crafted outputs and creature loot are excluded. Unavailable source or receipt data is not guessed. This correlation needs live Forever validation, especially auto-loot and full bags.
+A session starts on login. `/reload` preserves quantities; a fresh login starts a new report for that character. Recording remains independent of alerts and the progression filter. **Pause recording** suspends counting and its timer; **Resume** continues. **New session**, confirmed within five seconds, clears only the report.
 
-A session starts automatically on login. `/reload` preserves quantities; a fresh login starts a new report for the character. Recording is independent of alerts and the skill-up filter, so an actually harvested gray resource still counts. **Pause recording** suspends counting and the timer; **Resume** continues it. **New session**, confirmed within five seconds, clears only this report. Inventory is never modified. Characters have separate reports; there is no multi-session history.
+### Sorting
 
-### Atelier prices and learned recipes
+The three clickable columns are **Resource / category**, **Qty** and **Linked recipes**. First clicks sort names ascending and numbers descending; another click reverses direction. Sorting is global before pagination, with an active arrow and deterministic ties. Unknown recipe counts stay last in either direction. Category remains under the name; the first header sorts by name.
 
-**Atelier is optional for recording** and required for this report's price/recipe enrichment. Enable it, open each profession to synchronize learned recipes, and scan the AH in Atelier. Récolte reads schema-1 `AtelierDB` without writing it, starting AH requests or crafting. Atelier's private demo data is not used.
+Refreshes and tab changes retain the chosen sort until logout. Changing sort returns to page one while preserving the selected resource and recipe details.
 
-Prices use the current region/realm/faction market: an Atelier manual sell override when present, otherwise the lowest usable recorded unit listing. Hover a row for source, age and partial-snapshot status. A missing quote stays **Unknown** and is excluded from the valued subtotal. Coverage is explicit, for example 4/6 types priced. Values are gross estimates, excluding fees, deposits, market changes and actual sales; they are not profit promises.
+### Crafts in your other profession
 
-Only this character's synchronized recipes for currently learned professions are considered, excluding recipes Atelier marks unsupported. Links can be direct or follow learned intermediates, such as ore → bar → engineering item. Graph depth and work are bounded to preserve responsiveness; an empty list does not prove that no unsynchronized recipe exists.
+**Récolte remembers this character's own learned recipes.** Open each native crafting profession, plus **Smelting** for ore transformations, then return to the report. Reading starts automatically; **Read open profession** requests another read. No other crafting addon is required.
 
-Each recipe shows name, profession and how many crafts its direct components in the character's bags cover. Bank contents are excluded and counts are independent, not cumulative alternatives. **Via intermediate** identifies a transformation still required; **Components missing** identifies missing direct inputs. Hover for ingredients, minimum output and recorded output unit price when known. Tools, stations, cooldowns and special requirements still need checking. This report does not calculate craft costs or profits.
+Select a harvested resource to see learned recipes using it directly or through a known intermediate, for example **ore → bar → engineering item**. Both primary professions and learned secondary crafting professions, such as Cooking, are considered. Only professions currently learned by this character are used; unlearning one removes its recipes from suggestions.
 
-Visible figures refresh every second; recipe links are reread at most every five seconds. Item names resolve when the client loads them.
+Recipes are stored per character in Récolte's own saved data and survive relogging. Open a profession again after learning new recipes. Native recipe lists can be filtered: filtered captures remain explicitly partial, preserve earlier remembered recipes and never change game filters. If no match is found without complete coverage, the count remains **Unknown**, not zero. An empty loading list cannot erase a valid snapshot.
+
+Supported recipes produce an item and use fixed mandatory components. Variable reagent choices, currency inputs, multiple qualities and recipes without an output item are excluded. An empty result therefore does not prove that no possible recipe exists. Intermediate searches have bounded depth and work.
+
+Each recipe displays its profession and how many crafts its **direct components in bags** cover. This uses all of the character's bags, not only this session's harvest; bank contents are excluded and counts are independent rather than cumulative. **Via intermediate** identifies a transformation still required; **Components missing** identifies missing direct inputs. Hover for ingredients and minimum output. Tools, stations, cooldowns and special requirements still need checking. Récolte never initiates crafting.
+
+Price and financial estimate columns have been removed. Visible data refresh every second; recipe lists invalidate after profession reads and skill changes. Native reads use batches of 25 recipes to keep gathering alerts responsive.
 
 ## Control panel
 
@@ -99,11 +106,11 @@ Scanning is requested every **0.10 s**, with at least **0.35 s** between known-l
 
 ## Development and validation
 
-**648 functional checks** pass in French and English using simulated widgets and game APIs, including a pass with GatherMate2 1.52.8's actual iterator code. Packaged editions are also checked with the opposite client language. See [VALIDATION.md](VALIDATION.md).
+**697 functional checks** pass in French and English using simulated widgets and game APIs, including a pass with GatherMate2 1.52.8's actual iterator code. Packaged editions are also checked with the opposite client language. See [VALIDATION.md](VALIDATION.md).
 
 ```sh
 lua tests/run.lua
 python3 scripts/build_release.py
 ```
 
-See the [full guide](docs/Recolte_Documentation_v0.4.6_EN_beta.md) for limitations and in-game checks. Récolte is independent from Atelier. Third-party code and data are not redistributed. The addon does not gather, click, move your character or initiate interactions for you.
+See the [full guide](docs/Recolte_Documentation_v0.5.0_EN_beta.md) for limitations and in-game checks. Third-party code and data are not redistributed. The addon does not gather, click, move your character or initiate interactions for you.
