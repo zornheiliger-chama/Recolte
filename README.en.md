@@ -1,6 +1,6 @@
 # Récolte · Gathering Alerts
 
-**WoW Forever 1.60.1 · Interface 16001 · By Chamalla · Version 0.5.0 beta**
+**WoW Forever 1.60.1 · Interface 16001 · By Chamalla · Version 0.5.1 beta**
 
 [Documentation française](README.md)
 
@@ -12,19 +12,21 @@ Récolte displays an upper-screen gathering banner with the resource name, icon,
 
 | Edition | Installable addon | Guide |
 | --- | --- | --- |
-| English | [English ZIP](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.5.0-beta/Recolte_v0.5.0_EN_beta.zip) | [English guide](docs/Recolte_Documentation_v0.5.0_EN_beta.md) |
-| French | [French ZIP](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.5.0-beta/Recolte_v0.5.0_FR_beta.zip) | [Guide FR](docs/Recolte_Documentation_v0.5.0_FR_beta.md) |
+| English | [English ZIP](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.5.1-beta/Recolte_v0.5.1_EN_beta.zip) | [English guide](docs/Recolte_Documentation_v0.5.1_EN_beta.md) |
+| French | [French ZIP](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.5.1-beta/Recolte_v0.5.1_FR_beta.zip) | [Guide FR](docs/Recolte_Documentation_v0.5.1_FR_beta.md) |
 
-[Release and files](https://github.com/zornheiliger-chama/Recolte/releases/tag/v0.5.0-beta). Install one edition: both use the same **Recolte** folder and saved settings. The edition fixes the interface language; resource names supplied by GatherMate2 follow its language. The source checkout follows the game client's language automatically.
+[Release and files](https://github.com/zornheiliger-chama/Recolte/releases/tag/v0.5.1-beta). Install one edition: both use the same **Recolte** folder and saved settings. The edition fixes the interface language; resource names supplied by GatherMate2 follow its language. The source checkout follows the game client's language automatically.
 
 ## Changes
+
+Sound choices use the short labels **Sound 1**, **Sound 2** and **Sound 3** to fit their buttons. The associated sounds and existing saved choice are preserved.
 
 The report and craft suggestions now work independently. Harvested resources link to your other profession's learned recipes, remembered when its native window opens. Auction pricing and the Atelier integration have been removed. The three remaining columns retain sorting.
 
 | Promotional posters | Français | English |
 | --- | --- | --- |
-| General | [PNG FR](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.5.0-beta/Recolte_Plaquette_FR.png) | [PNG EN](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.5.0-beta/Recolte_Plaquette_EN.png) |
-| Horde | [PNG FR](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.5.0-beta/Recolte_Plaquette_Horde_FR.png) | [PNG EN](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.5.0-beta/Recolte_Plaquette_Horde_EN.png) |
+| General | [PNG FR](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.5.1-beta/Recolte_Plaquette_FR.png) | [PNG EN](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.5.1-beta/Recolte_Plaquette_EN.png) |
+| Horde | [PNG FR](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.5.1-beta/Recolte_Plaquette_Horde_FR.png) | [PNG EN](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.5.1-beta/Recolte_Plaquette_Horde_EN.png) |
 
 ## Session report
 
@@ -113,4 +115,4 @@ lua tests/run.lua
 python3 scripts/build_release.py
 ```
 
-See the [full guide](docs/Recolte_Documentation_v0.5.0_EN_beta.md) for limitations and in-game checks. Third-party code and data are not redistributed. The addon does not gather, click, move your character or initiate interactions for you.
+See the [full guide](docs/Recolte_Documentation_v0.5.1_EN_beta.md) for limitations and in-game checks. Third-party code and data are not redistributed. The addon does not gather, click, move your character or initiate interactions for you.

@@ -1,5 +1,15 @@
 # Récolte · Historique
 
+## 0.5.1 bêta · 24 décembre 2026
+
+- Libellés des trois choix audio raccourcis en Son 1, Son 2 et Son 3 pour éviter le dépassement dans les boutons.
+- Édition anglaise : Sound 1, Sound 2 et Sound 3. Sons associés, ordre et préférences conservés.
+- 697 vérifications fonctionnelles et 698 par édition installable. Éditions FR / EN et guides actualisés.
+
+### English
+
+The sound selector uses Sound 1, Sound 2 and Sound 3 (Son 1/2/3 in French). Underlying sounds, order and saved choices remain unchanged. This is a label-only fix.
+
 ## 0.5.0 bêta · 24 décembre 2026
 
 - Retrait complet de l'intégration Atelier, de la lecture de ses données et des colonnes de prix HDV / estimation financière.

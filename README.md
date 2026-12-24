@@ -1,6 +1,6 @@
 # Récolte · Alertes
 
-**WoW Forever 1.60.1 · Interface 16001 · Par Chamalla · Version 0.5.0 bêta**
+**WoW Forever 1.60.1 · Interface 16001 · Par Chamalla · Version 0.5.1 bêta**
 
 [English documentation](README.en.md)
 
@@ -12,19 +12,21 @@ Récolte affiche un bandeau haut avec nom, icône, son et flèche de direction p
 
 | Édition | Add-on installable | Guide |
 | --- | --- | --- |
-| Française | [ZIP FR](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.5.0-beta/Recolte_v0.5.0_FR_beta.zip) | [Guide FR](docs/Recolte_Documentation_v0.5.0_FR_beta.md) |
-| Anglaise | [ZIP EN](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.5.0-beta/Recolte_v0.5.0_EN_beta.zip) | [English guide](docs/Recolte_Documentation_v0.5.0_EN_beta.md) |
+| Française | [ZIP FR](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.5.1-beta/Recolte_v0.5.1_FR_beta.zip) | [Guide FR](docs/Recolte_Documentation_v0.5.1_FR_beta.md) |
+| Anglaise | [ZIP EN](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.5.1-beta/Recolte_v0.5.1_EN_beta.zip) | [English guide](docs/Recolte_Documentation_v0.5.1_EN_beta.md) |
 
-[Version et fichiers](https://github.com/zornheiliger-chama/Recolte/releases/tag/v0.5.0-beta). Choisis une seule édition : elles utilisent le même dossier **Recolte** et les mêmes préférences. L'édition fixe la langue de l'interface ; les noms de ressources fournis par GatherMate2 suivent sa langue.
+[Version et fichiers](https://github.com/zornheiliger-chama/Recolte/releases/tag/v0.5.1-beta). Choisis une seule édition : elles utilisent le même dossier **Recolte** et les mêmes préférences. L'édition fixe la langue de l'interface ; les noms de ressources fournis par GatherMate2 suivent sa langue.
 
 ## Nouveautés
+
+Les choix de son portent les noms courts **Son 1**, **Son 2** et **Son 3** pour rester lisibles dans les boutons. Les sons associés et le choix déjà enregistré sont conservés.
 
 Le rapport et les possibilités de craft fonctionnent désormais de façon autonome. Les ressources récoltées sont reliées aux recettes connues de ton autre métier, mémorisées en ouvrant sa fenêtre native. Les prix de l'hôtel des ventes et l'intégration à Atelier ont été retirés. Les trois colonnes restantes conservent le tri.
 
 | Plaquettes | Français | English |
 | --- | --- | --- |
-| Générale | [PNG FR](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.5.0-beta/Recolte_Plaquette_FR.png) | [PNG EN](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.5.0-beta/Recolte_Plaquette_EN.png) |
-| Horde | [PNG FR](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.5.0-beta/Recolte_Plaquette_Horde_FR.png) | [PNG EN](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.5.0-beta/Recolte_Plaquette_Horde_EN.png) |
+| Générale | [PNG FR](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.5.1-beta/Recolte_Plaquette_FR.png) | [PNG EN](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.5.1-beta/Recolte_Plaquette_EN.png) |
+| Horde | [PNG FR](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.5.1-beta/Recolte_Plaquette_Horde_FR.png) | [PNG EN](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.5.1-beta/Recolte_Plaquette_Horde_EN.png) |
 
 ## Rapport de session
 
@@ -113,4 +115,4 @@ lua tests/run.lua
 python3 scripts/build_release.py
 ```
 
-Le [guide complet](docs/Recolte_Documentation_v0.5.0_FR_beta.md) décrit les limites et les tests en jeu. Aucun code ni base de données tiers n'est redistribué. Récolte ne récolte, ne clique, ne déplace le personnage et ne déclenche aucune interaction à ta place.
+Le [guide complet](docs/Recolte_Documentation_v0.5.1_FR_beta.md) décrit les limites et les tests en jeu. Aucun code ni base de données tiers n'est redistribué. Récolte ne récolte, ne clique, ne déplace le personnage et ne déclenche aucune interaction à ta place.

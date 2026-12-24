@@ -1,4 +1,4 @@
-# Validation · Récolte 0.5.0 beta
+# Validation · Récolte 0.5.1 beta
 
 Date: **24 December 2026**. Target: WoW Forever **1.60.1**, interface **16001**.
 
@@ -12,6 +12,10 @@ Date: **24 December 2026**. Target: WoW Forever **1.60.1**, interface **16001**.
 - ZIP manifests, complete source/media equality except edition metadata and SHA-256 checksums verified.
 
 These are repeated configurations of the same suite, not additive totals. Native game APIs/widgets are simulated; installed iterator code is not an in-game session.
+
+## Sound-label fix
+
+Only the six localized sound-choice labels change. Existing ping/raid/ready settings keys, control widths and native sound IDs are unchanged. No new tests mirror the labels or cosmetic coordinates. The existing 697 functional checks remain; native font rendering still needs an in-game check.
 
 ## Native recipe coverage
 
