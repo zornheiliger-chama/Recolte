@@ -3,6 +3,7 @@
 from pathlib import Path
 import hashlib
 import re
+import shutil
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -45,6 +46,11 @@ for locale in ('fr', 'en'):
     target_guide = OUT / guide
     target_guide.write_bytes(source_guide.read_bytes())
     outputs.extend((package, target_guide))
+for name in ('Recolte_Plaquette_FR.png', 'Recolte_Plaquette_Horde_FR.png', 'Recolte_Plaquette_EN.png', 'Recolte_Plaquette_Horde_EN.png'):
+    source = ROOT / 'assets' / 'promo' / name
+    target = OUT / name
+    shutil.copyfile(source, target)
+    outputs.append(target)
 checksum = OUT / f'SHA256SUMS_v{STEM}.txt'
 checksum.write_text(''.join(f'{hashlib.sha256(path.read_bytes()).hexdigest()}  {path.name}\n' for path in outputs))
 for path in (*outputs, checksum):
