@@ -79,6 +79,7 @@ function R.Initialize()
     RecolteDB.schema = 1; RecolteDB.settings = R.Validate(RecolteDB.settings)
     R.settings, R.initialized = RecolteDB.settings, true
     R.Session.Initialize()
+    R.Crafting.Initialize()
     R.Theme.Initialize()
     R.Minimap.Create()
     R.scanElapsed = 1

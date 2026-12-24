@@ -3,9 +3,9 @@
 ## Notes: Alertes visuelles et sonores à l'approche des emplacements GatherMate2.
 ## Notes-enUS: Visual and audio alerts near recorded GatherMate2 gathering locations.
 ## Author: Chamalla
-## Version: 0.4.6-beta
+## Version: 0.5.0-beta
 ## SavedVariables: RecolteDB
-## OptionalDeps: GatherMate2, Atelier
+## OptionalDeps: GatherMate2
 ## IconTexture: Interface\Icons\Trade_Herbalism
 ## Category: Professions
 ## AddonCompartmentFunc: Recolte_OnAddonCompartmentClick
@@ -23,7 +23,7 @@ Engine.lua
 Direction.lua
 Alert.lua
 Session.lua
-Economy.lua
+Crafting.lua
 Options.lua
 SessionUI.lua
 Minimap.lua

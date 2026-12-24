@@ -1,7 +1,7 @@
 local _,R=...
 local U={page=1,recipePage=1,rows={},recipeRows={},headers={}}
 R.SessionUI=U
-local sortFields={resource="name",quantity="quantity",unit="price",value="value",recipes="recipeCount"}
+local sortFields={resource="name",quantity="quantity",recipes="recipeCount"}
 local function text(parent,value,x,y,width,size,role)
     local t=parent:CreateFontString(nil,"OVERLAY")
     R.Theme.Font(t,size or 12); R.Theme.Text(t,role or "text")
@@ -27,7 +27,7 @@ function U.SortRows(rows)
         local av,bv=a[field],b[field]
         if field=="name" then av,bv=av:lower(),bv:lower() end
         if av~=bv then
-            -- Missing prices/recipe data are unknown, not zero, in either direction.
+            -- Missing recipe data remain unknown in either direction.
             if av==nil then return false end
             if bv==nil then return true end
             if U.sortAscending then return av<bv else return av>bv end
@@ -51,7 +51,7 @@ function U.HeaderTooltip(b)
     if b.key==U.sortKey then GameTooltip:AddLine(string.format(L.SESSION_SORT_CURRENT,U.sortAscending and L.SESSION_SORT_ASC or L.SESSION_SORT_DESC),1,.82,.4) end
     GameTooltip:AddLine(string.format(L.SESSION_SORT_ACTION,ascending and L.SESSION_SORT_ASC or L.SESSION_SORT_DESC),.8,.85,.85,true)
     if b.key=="resource" then GameTooltip:AddLine(L.SESSION_SORT_NAME,.7,.75,.8,true)
-    elseif b.key~="quantity" then GameTooltip:AddLine(L.SESSION_SORT_MISSING,.7,.75,.8,true) end
+    elseif b.key=="recipes" then GameTooltip:AddLine(L.SESSION_SORT_MISSING,.7,.75,.8,true) end
     GameTooltip:Show()
 end
 function U.RefreshHeaders()
@@ -80,8 +80,9 @@ function U.Create(parent)
         U.Refresh()
     end)
     U.summary=text(f,"",0,-36,720,13,"accent")
-    U.bridge=text(f,"",0,-61,720,11,"muted"); U.bridge:SetWordWrap(true); U.bridge:SetHeight(42)
-    for _,col in ipairs({{"resource",L.SESSION_RESOURCE,32,260},{"quantity",L.SESSION_QUANTITY,300,55},{"unit",L.SESSION_UNIT,360,100},{"value",L.SESSION_VALUE,470,110},{"recipes",L.SESSION_RECIPES,590,125}}) do
+    U.craftStatus=text(f,"",0,-61,535,11,"muted"); U.craftStatus:SetWordWrap(true); U.craftStatus:SetHeight(42)
+    U.sync=button(f,L.CRAFT_SYNC,550,-53,170,function() R.Crafting.Schedule(true); U.Refresh() end)
+    for _,col in ipairs({{"resource",L.SESSION_RESOURCE,32,380},{"quantity",L.SESSION_QUANTITY,430,95},{"recipes",L.SESSION_RECIPES,570,145}}) do
         local key,label,x,width=unpack(col)
         local b=CreateFrame("Button",nil,f,"BackdropTemplate"); U.headers[key]=b
         b.key,b.label=key,label; b:SetPoint("TOPLEFT",x-4,-105); b:SetSize(width+4,24)
@@ -98,20 +99,13 @@ function U.Create(parent)
         U.rows[i]=b; b:SetPoint("TOPLEFT",0,-132-(i-1)*34); b:SetSize(720,32)
         R.Theme.Frame(b,i%2==0 and "panel" or "subtle","row")
         b.icon=b:CreateTexture(nil,"ARTWORK"); b.icon:SetPoint("TOPLEFT",5,-4); b.icon:SetSize(24,24)
-        b.name=text(b,"",34,-3,255,12); b.category=text(b,"",34,-18,255,9,"muted")
-        b.quantity=text(b,"",300,-9,55,12); b.unit=text(b,"",360,-9,100,11)
-        b.value=text(b,"",470,-9,110,11,"gold"); b.recipes=text(b,"",590,-9,125,11)
+        b.name=text(b,"",34,-3,370,12); b.category=text(b,"",34,-18,370,9,"muted")
+        b.quantity=text(b,"",430,-9,95,12); b.recipes=text(b,"",570,-9,145,11)
         b:SetScript("OnClick",function() if b.data then U.selected=b.data.id; U.recipePage=1; U.Refresh() end end)
         b:SetScript("OnEnter",function()
             local d=b.data
             if not d or not tooltip(b,d.name) then return end
             GameTooltip:AddLine(R.Growth.Profession(d.kind).." · "..d.quantity,1,1,1)
-            if d.price then
-                local age=R.Number(d.at) and math.max(0,math.floor((R.Session.Clock()-d.at)/60))
-                GameTooltip:AddLine((d.source or "").." · "..R.Economy.Money(d.price),1,.82,.4)
-                GameTooltip:AddLine(age and string.format(L.SESSION_AGE,age) or L.SESSION_UNDATED,.7,.75,.8)
-                if d.partial then GameTooltip:AddLine(L.SESSION_PARTIAL,1,.65,.3,true) end
-            else GameTooltip:AddLine(L.SESSION_NO_PRICE,.8,.8,.8,true) end
             GameTooltip:AddLine(L.SESSION_SELECT,.7,.75,.8,true); GameTooltip:Show()
         end)
         b:SetScript("OnLeave",leave)
@@ -128,12 +122,10 @@ function U.Create(parent)
         b:SetPoint("TOPLEFT",0,-484-(i-1)*28); b:SetSize(720,26); R.Theme.Frame(b,"subtle","row")
         b.name=text(b,"",8,-6,350,11); b.profession=text(b,"",370,-6,155,10,"muted"); b.ready=text(b,"",535,-6,175,10,"accent")
         b:SetScript("OnEnter",function()
-            local d=b.data; if not d or not tooltip(b,d.recipe.name or R.Economy.Item(d.recipe.outputItemID)) then return end
+            local d=b.data; if not d or not tooltip(b,d.recipe.name or R.Crafting.Item(d.recipe.outputItemID)) then return end
             GameTooltip:AddLine(d.route=="chain" and L.SESSION_CHAIN or L.SESSION_DIRECT,.8,.85,.85,true)
-            for _,v in ipairs(d.recipe.reagents) do GameTooltip:AddLine(v.quantity.." × "..R.Economy.Item(v.itemID),1,1,1) end
-            local price=R.Economy.Price(d.recipe.outputItemID)
+            for _,v in ipairs(d.recipe.reagents) do GameTooltip:AddLine(v.quantity.." × "..R.Crafting.Item(v.itemID),1,1,1) end
             GameTooltip:AddLine(string.format(L.SESSION_OUTPUT,d.recipe.quantityMin),.8,.85,.85)
-            GameTooltip:AddLine(L.SESSION_UNIT.." : "..R.Economy.Money(price),1,.82,.4)
             GameTooltip:AddLine(L.SESSION_CRAFT_LIMIT,.7,.75,.8,true); GameTooltip:Show()
         end)
         b:SetScript("OnLeave",leave)
@@ -150,28 +142,30 @@ function U.Create(parent)
 end
 function U.Refresh()
     if not U.frame then return end
-    local L,E,S=R.L,R.Economy,R.Session
+    local L,E,S=R.L,R.Crafting,R.Session
     local rows,stats=E.Rows()
-    local character,market=E.Context()
-    if U.sortKey=="recipes" and character then
-        for _,d in ipairs(rows) do d.recipeCount=#E.ForItem(d.id) end
+    local complete=E.Complete()
+    local function count(d)
+        local n=#E.ForItem(d.id)
+        d.recipeCount=(complete or n>0) and n or nil
     end
+    if U.sortKey=="recipes" then for _,d in ipairs(rows) do count(d) end end
     U.SortRows(rows); U.RefreshHeaders()
     U.pages=math.max(1,math.ceil(#rows/8)); U.page=math.min(U.page,U.pages)
     local seconds=math.floor(S.Seconds())
     U.duration:SetText(string.format(L.SESSION_DURATION,math.floor(seconds/3600),math.floor(seconds/60)%60,seconds%60))
     U.pause.text:SetText(S.db and S.db.paused and L.SESSION_RESUME or L.SESSION_PAUSE)
     U.reset.text:SetText(U.confirmUntil and R.Now()<U.confirmUntil and L.SESSION_CONFIRM or L.SESSION_NEW)
-    U.summary:SetText(string.format(L.SESSION_TOTAL,stats.quantity,stats.types,E.Money(stats.value),stats.known,stats.types))
-    U.bridge:SetText(not character and L.SESSION_NO_ATELIER or not market and L.SESSION_NO_MARKET or L.SESSION_BRIDGE)
+    U.summary:SetText(string.format(L.SESSION_TOTAL,stats.quantity,stats.types))
+    U.craftStatus:SetText(E.Status())
     if not U.selected or not (S.db and S.db.items[U.selected]) then U.selected=rows[1] and rows[1].id end
     for i,b in ipairs(U.rows) do
         local d=rows[(U.page-1)*8+i]; b.data=d; b:SetShown(d~=nil)
         if d then
-            if d.recipeCount==nil and character then d.recipeCount=#E.ForItem(d.id) end
+            if d.recipeCount==nil then count(d) end
             b.name:SetText(d.name); b.category:SetText(R.Growth.Profession(d.kind))
             b.icon:SetTexture(d.icon or "Interface\\Icons\\INV_Misc_QuestionMark")
-            b.quantity:SetText(d.quantity); b.unit:SetText(E.Money(d.price)); b.value:SetText(E.Money(d.value))
+            b.quantity:SetText(d.quantity)
             b.recipes:SetText(d.recipeCount~=nil and tostring(d.recipeCount) or L.SESSION_UNKNOWN)
             R.Theme.Frame(b,U.selected==d.id and "selected" or i%2==0 and "panel" or "subtle","row")
         end
@@ -189,5 +183,5 @@ function U.Refresh()
         end
     end
     U.noCraft:SetShown(#matches==0)
-    U.noCraft:SetText(not character and L.SESSION_NO_ATELIER or L.SESSION_NO_RECIPES)
+    U.noCraft:SetText(complete and L.SESSION_NO_RECIPES or L.CRAFT_OPEN)
 end
