@@ -1,6 +1,6 @@
 # Récolte · Gathering Alerts
 
-**WoW Forever 1.60.1 · Interface 16001 · By Chamalla · Version 0.5.1 beta**
+**WoW Forever 1.60.1 · Interface 16001 · By Chamalla · Version 0.6.2 beta**
 
 [Documentation française](README.md)
 
@@ -12,10 +12,10 @@ Récolte displays an upper-screen gathering banner with the resource name, icon,
 
 | Edition | Installable addon | Guide |
 | --- | --- | --- |
-| English | [English ZIP](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.5.1-beta/Recolte_v0.5.1_EN_beta.zip) | [English guide](docs/Recolte_Documentation_v0.5.1_EN_beta.md) |
-| French | [French ZIP](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.5.1-beta/Recolte_v0.5.1_FR_beta.zip) | [Guide FR](docs/Recolte_Documentation_v0.5.1_FR_beta.md) |
+| English | [English ZIP](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.6.2-beta/Recolte_v0.6.2_EN_beta.zip) | [English guide](docs/Recolte_Documentation_v0.6.2_EN_beta.md) |
+| French | [French ZIP](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.6.2-beta/Recolte_v0.6.2_FR_beta.zip) | [Guide FR](docs/Recolte_Documentation_v0.6.2_FR_beta.md) |
 
-[Release and files](https://github.com/zornheiliger-chama/Recolte/releases/tag/v0.5.1-beta). Install one edition: both use the same **Recolte** folder and saved settings. The edition fixes the interface language; resource names supplied by GatherMate2 follow its language. The source checkout follows the game client's language automatically.
+[Release and files](https://github.com/zornheiliger-chama/Recolte/releases/tag/v0.6.2-beta). Install one edition: both use the same **Recolte** folder and saved settings. The edition fixes the interface language; resource names supplied by GatherMate2 follow its language. The source checkout follows the game client's language automatically.
 
 ## Changes
 
@@ -25,8 +25,8 @@ The report and craft suggestions now work independently. Harvested resources lin
 
 | Promotional posters | Français | English |
 | --- | --- | --- |
-| General | [PNG FR](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.5.1-beta/Recolte_Plaquette_FR.png) | [PNG EN](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.5.1-beta/Recolte_Plaquette_EN.png) |
-| Horde | [PNG FR](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.5.1-beta/Recolte_Plaquette_Horde_FR.png) | [PNG EN](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.5.1-beta/Recolte_Plaquette_Horde_EN.png) |
+| General | [PNG FR](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.6.2-beta/Recolte_Plaquette_FR.png) | [PNG EN](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.6.2-beta/Recolte_Plaquette_EN.png) |
+| Horde | [PNG FR](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.6.2-beta/Recolte_Plaquette_Horde_FR.png) | [PNG EN](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.6.2-beta/Recolte_Plaquette_Horde_EN.png) |
 
 ## Session report
 
@@ -96,6 +96,30 @@ Saved settings survive updates and switching editions.
 | `/recolte on` / `/recolte off` | Enable / pause |
 | `/recolte diag` | Diagnostics |
 
+## Nine visual effects on the resource
+
+The new **Visual effects** tab adds nine animations on the herb or ore actually selected by native interaction: **Living halo**, **Spiral sparks**, **Runic seal**, **Light beam**, **Beacon**, **Orbits**, **Vortex**, **Spark fountain** and **Ripples**.
+
+Herbs glow green and ore glows amber, with pale cores and coloured bloom. A grid of nine static thumbnails is paired with one large animated preview. Herbs/Ore buttons switch preview category; detection filters remain in General.
+
+| Visual setting | Range | Default |
+| --- | --- | --- |
+| Effect size | 50–200% | 100% |
+| Light intensity | 50–300% | 180% |
+| Opacity | 10–100% | 65% |
+| Speed | 0.5–2 | 1 |
+| Vertical offset | -100 to +100 px | -30 px |
+
+Open `/recolte effects`, select a style, then use **Repair world effect** outside combat to prepare native proximity and anchoring if needed. A working setup remains valid. Scanning never changes game preferences automatically. Separate restore buttons retain the original preferences and preserve later player changes.
+
+One actual interaction target carries the effect at short range. It stays attached after the banner closes and disappears when the target or its visible native anchor is lost. Historical GatherMate2 points never draw these world effects. Existing category, progression, combat, instance, flight and death filters remain respected.
+
+Recognized resources use the same canonical name at all distances. Existing style, size, opacity, speed and offset preferences remain intact.
+
+![Nine visual effects in Récolte](assets/previews/Recolte_Effets_Visuels.png)
+
+*Outside-game rendering made from actual addon textures and poses, using illustrative resource silhouettes. World anchoring was confirmed in game; appearance remains adjustable for your graphics settings and preferences.*
+
 ## What the banner means
 
 **Known location nearby** is a recorded or imported GatherMate2 position. It does not confirm that a resource is currently present.
@@ -115,4 +139,4 @@ lua tests/run.lua
 python3 scripts/build_release.py
 ```
 
-See the [full guide](docs/Recolte_Documentation_v0.5.1_EN_beta.md) for limitations and in-game checks. Third-party code and data are not redistributed. The addon does not gather, click, move your character or initiate interactions for you.
+See the [full guide](docs/Recolte_Documentation_v0.6.2_EN_beta.md) for limitations and in-game checks. Third-party code and data are not redistributed. The addon does not gather, click, move your character or initiate interactions for you.

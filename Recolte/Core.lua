@@ -1,13 +1,20 @@
 local addonName, R = ...
-R.name, R.version, R.author = addonName, "0.5.1-beta", "Chamalla"
+R.name, R.version, R.author = addonName, "0.6.2-beta", "Chamalla"
+R.effectStyles = { "halo", "spiral", "runes", "beam", "beacon", "orbit", "vortex", "fountain", "ripples" }
+R.effectStyleSet = {}
+for _, key in ipairs(R.effectStyles) do R.effectStyleSet[key] = true end
 R.scanInterval, R.alertSpacing = .10, .35
 R.arrivalRadius, R.arrivalRelease = 10, 18
 R.defaults = {
     enabled = true, herbs = true, ore = true, sound = true, icon = true, direction = true, liveEnabled = true, keepVisible = true,
     pauseCombat = true, pauseInstance = true, pauseFlight = true, trackingOnly = true, respectFilters = true, linkTracking = true, gainOnly = false,
     radius = 80, duration = 6, cooldown = 180, scale = 1, theme = "Sobre", soundChoice = "ping",
+    worldGlow = true, glowStyle = "halo", glowScale = 1, glowOpacity = .65, glowIntensity = 1.8, glowSpeed = 1, glowOffset = -30,
 }
 R.bounds = { radius = { 20, 200 }, duration = { 2, 60 }, cooldown = { 30, 600 }, scale = { .6, 1.6 } }
+R.bounds.glowScale, R.bounds.glowOpacity = { .5, 2 }, { .1, 1 }
+R.bounds.glowSpeed, R.bounds.glowOffset = { .5, 2 }, { -100, 100 }
+R.bounds.glowIntensity = { .5, 3 }
 R.status = { key = "POSITION" }
 
 function R.Plain(v) return not (issecretvalue and issecretvalue(v)) end
@@ -41,6 +48,7 @@ function R.Validate(s)
     end
     if s.theme ~= "Sobre" and s.theme ~= "Alliance" and s.theme ~= "Horde" then s.theme = "Sobre" end
     if s.soundChoice ~= "ping" and s.soundChoice ~= "raid" and s.soundChoice ~= "ready" then s.soundChoice = "ping" end
+    if not R.effectStyleSet[s.glowStyle] then s.glowStyle = "halo" end
     if s.linkTracking then s.trackingOnly = true end
     s.minimapAngle = R.Number(s.minimapAngle) and s.minimapAngle % 360 or 225
     -- Move previous releases' low banner up once; later manual placement remains respected.
@@ -77,6 +85,7 @@ function R.SettingsChanged()
     end
     if R.Options then R.Options.Refresh() end
     if R.Minimap then R.Minimap.Update() end
+    if R.Effects then R.Effects.Refresh() end
     R.scanElapsed = 1
 end
 

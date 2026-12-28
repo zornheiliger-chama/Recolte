@@ -1,5 +1,5 @@
 local _, R = ...
-local V = { told = {}, setupValues = { SoftTargetInteract = "3", SoftTargetInteractOnlyInRange = "0", SoftTargetInteractRange = "40" } }
+local V = { told = {}, setupValues = { SoftTargetInteract = "3", SoftTargetInteractOnlyInRange = "0", SoftTargetInteractRange = "15" } }
 R.Live = V
 
 local function knownName(gm, kind, name)
@@ -54,7 +54,8 @@ function V.Read()
         local active = R.Tracking.Active()
         if not active or not active[kind] then return nil end
     end
-    foundName = foundName or displayName
+    foundName = R.Source.Name(gm, kind, id, foundName or displayName
+        or (kind == "Mining" and R.L.ORE_NEAR or R.L.HERB_NEAR))
     local guid = R.Call(UnitGUID, "softinteract")
     if type(guid) ~= "string" then guid = nil end
     local icon = id and gm and gm.nodeTextures and gm.nodeTextures[kind] and gm.nodeTextures[kind][id]
@@ -92,32 +93,16 @@ end
 function V.Setup()
     if R.Call(InCombatLockdown) then R.Print(R.L.LIVE_SETUP_COMBAT); return false end
     if not C_CVar or type(C_CVar.GetCVar) ~= "function" or type(C_CVar.SetCVar) ~= "function" then R.Print(R.L.LIVE_SETUP_FAILED); return false end
-    local saved = RecolteDB.liveCVars
-    if type(saved) == "table" then
-        for key, desired in pairs(V.setupValues) do
-            local old = saved[key]
-            if type(old) == "string" and R.Call(C_CVar.GetCVar, key) == desired then
-                local ok = pcall(C_CVar.SetCVar, key, old)
-                if not ok then R.Print(R.L.LIVE_SETUP_FAILED); return false end
-            end
-        end
-        RecolteDB.liveCVars = nil
-        R.Print(R.L.LIVE_RESTORED)
+    local restoring = type(RecolteDB.liveCVars) == "table"
+    local ok
+    if restoring then
+        ok = R.Interaction.Restore("liveCVars", V.setupValues, { SoftTargetInteractRange = "40" })
     else
-        local backup = {}
-        for key in pairs(V.setupValues) do
-            local value = R.Call(C_CVar.GetCVar, key)
-            if type(value) ~= "string" then R.Print(R.L.LIVE_SETUP_FAILED); return false end
-            backup[key] = value
-        end
-        RecolteDB.liveCVars = backup
-        for key, desired in pairs(V.setupValues) do
-            local ok = pcall(C_CVar.SetCVar, key, desired)
-            if not ok then R.Print(R.L.LIVE_SETUP_FAILED); return false end
-        end
-        R.settings.liveEnabled = true
-        R.Print(R.L.LIVE_CONFIGURED)
+        ok = R.Interaction.Apply({ { backup = "liveCVars", values = V.setupValues } })
     end
+    if not ok then R.Print(R.L.LIVE_SETUP_FAILED); return false end
+    if not restoring then R.settings.liveEnabled = true end
+    R.Print(restoring and R.L.LIVE_RESTORED or R.L.LIVE_CONFIGURED)
     R.SettingsChanged()
     return true
 end

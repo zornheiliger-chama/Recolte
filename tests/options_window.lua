@@ -1,7 +1,7 @@
 return function(R,eq,yes,near)
     local O=R.Options
     local enabled=R.settings.enabled
-    for _,tab in ipairs({"general","session"}) do
+    for _,tab in ipairs({"general","session","effects"}) do
         O.SetTab(tab); O.frame:Show()
         O.closeButton.scripts.OnClick()
         eq(O.frame:IsShown(),false,"close button closes the entire window from "..tab)

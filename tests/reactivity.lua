@@ -43,10 +43,14 @@ return function(R, eq, yes, near, setClock, setCombat, secret, hbd, gm)
     C_Minimap = { GetNumTrackingTypes = function() return 2 end, GetTrackingInfo = function(i)
         return { spellID = i == 1 and 2383 or 2580, active = i == 2 }
     end }
-    local oldResolver = gm.GetIDForNode
+    local oldResolver, oldNameResolver = gm.GetIDForNode, gm.GetNameForNode
+    gm.GetNameForNode = function(_,kind,id)
+        if kind=="Mining" and id==201 then return R.L.COPPER end
+        if kind=="Herb Gathering" and id==401 then return R.L.PEACEBLOOM end
+    end
     gm.GetIDForNode = function(_, kind, name)
         if kind == "Mining" and name == R.L.COPPER then return 201 end
-        if kind == "Herb Gathering" and name == R.L.PEACEBLOOM then return 401 end
+        if kind == "Herb Gathering" and (name == R.L.PEACEBLOOM or name == "Pacifique fanée" or name == "Wilted Peacebloom") then return 401 end
     end
     gm.nodeTextures.Mining[201] = "copper-icon"
     R.Live.told, R.Live.currentKey = {}, nil
@@ -81,6 +85,20 @@ return function(R, eq, yes, near, setClock, setCombat, secret, hbd, gm)
     cursor, objectName, header, guid = 101, R.L.COPPER, nil, "GameObject-0-0-0-0-1731-003"
     R.settings.ore = false; eq(R.Live.Read(), nil, "live mode respects profession category filter"); R.settings.ore = true
     R.settings.liveEnabled = false; eq(R.Live.Read(), nil, "live mode can be disabled"); R.settings.liveEnabled = true
+    local oldHerbs = R.settings.herbs
+    R.settings.herbs, cursor, objectName = true, 102, "Pacifique fanée"
+    local oldTracking = C_Minimap
+    C_Minimap = { GetNumTrackingTypes = function() return 1 end, GetTrackingInfo = function() return { spellID = 2383, active = true } end }
+    local herb = R.Live.Read()
+    eq(herb.name, R.L.PEACEBLOOM, "native Wilted Peacebloom alias keeps canonical herb name")
+    eq(herb.nodeID, 401, "canonical name preserves underlying resource identity")
+    eq(R.Source.Name(gm, "Herb Gathering", 401), herb.name, "map and interaction names remain identical")
+    R.Alert.ShowNode(herb, false, true)
+    eq(R.Alert.frame.name:GetText(), R.L.PEACEBLOOM, "confirmed banner never appends or substitutes the wilted variant")
+    objectName = "Wilted Peacebloom"
+    eq(R.Live.Read().name, R.L.PEACEBLOOM, "English variant also uses the same canonical name")
+    eq(R.Source.Name(gm, "Mining", nil, "Original unidentified vein"), "Original unidentified vein", "unknown resources keep their supplied real name")
+    R.settings.herbs, C_Minimap, cursor, objectName = oldHerbs, oldTracking, 101, R.L.COPPER
     local oldUnitPosition = hbd.GetUnitWorldPosition
     hbd.GetUnitWorldPosition = function() return .6, .5, 0 end
     local live = R.Live.Read()
@@ -97,7 +115,7 @@ return function(R, eq, yes, near, setClock, setCombat, secret, hbd, gm)
     yes(R.Live.Setup(), "explicit setup succeeds")
     eq(cvars.SoftTargetInteract, "3", "interaction target enabled by explicit setup")
     eq(cvars.SoftTargetInteractOnlyInRange, "0", "detection is not limited to immediate reach")
-    eq(cvars.SoftTargetInteractRange, "40", "requested proximity range set")
+    eq(cvars.SoftTargetInteractRange, "15", "native interaction range stays within its supported short range")
     local before = writes; R.Scan(); eq(writes, before, "scanning never writes interaction preferences")
     cvars.SoftTargetInteractRange = "25"
     yes(R.Live.Setup(), "setup can restore previous settings")
@@ -120,5 +138,5 @@ return function(R, eq, yes, near, setClock, setCombat, secret, hbd, gm)
     R.Scan = scan
     C_Minimap, UnitName, UnitGUID = oldAPI, oldName, oldGuid
     UnitIsGameObject, SetUnitCursorTexture, GetFileIDFromPath, C_TooltipInfo = oldObject, oldCursor, oldFiles, oldTooltips
-    C_CVar, gm.GetIDForNode = oldCVars, oldResolver
+    C_CVar, gm.GetIDForNode, gm.GetNameForNode = oldCVars, oldResolver, oldNameResolver
 end

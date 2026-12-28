@@ -1,5 +1,19 @@
 # Récolte · Historique
 
+## 0.6.2 bêta · 28 décembre 2026
+
+- Nouvel onglet Effets visuels : neuf styles avec grille de sélection et grand aperçu animé.
+- Halo, spirale, sceau, faisceau, balise, orbites, vortex, fontaine et ondes sur la ressource réellement ciblée, en vert ou doré.
+- Intensité indépendante de 50 à 300 %, taille, opacité, vitesse et décalage vertical réglables. Textures originales haute définition et cœurs lumineux.
+- Préparation explicite de la proximité et du repère natif en un bouton, sauvegarde des préférences et restauration transactionnelle. Ancrage confirmé en jeu.
+- Noms de ressources harmonisés entre emplacement connu et cible d'interaction. Préférences et fonctions précédentes conservées.
+- 1 014 contrôles fonctionnels en français et anglais ; 1 015 par édition installable avec vérification de la langue forcée.
+
+### English
+
+Nine selectable gathering effects, a large animated preview and independent 50–300% light intensity. Original HD textures, green herbs and amber ore, explicit native interaction setup with reversible preferences, and consistent canonical resource names. Existing banners, direction, filters, pauses, sortable session report and learned-recipe links are retained.
+
+
 ## 0.5.1 bêta · 24 décembre 2026
 
 - Libellés des trois choix audio raccourcis en Son 1, Son 2 et Son 3 pour éviter le dépassement dans les boutons.

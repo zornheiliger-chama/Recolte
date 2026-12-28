@@ -96,6 +96,7 @@ function O.Create()
     O.tabs = {
         general = button(outer, L.TAB_GENERAL, 30, -94, 140, function() O.SetTab("general") end),
         session = button(outer, L.TAB_SESSION, 182, -94, 235, function() O.SetTab("session") end),
+        effects = button(outer, L.TAB_EFFECTS, 429, -94, 235, function() O.SetTab("effects") end),
     }
     O.general = CreateFrame("Frame", nil, outer)
     O.general:SetPoint("TOPLEFT", 0, -44); O.general:SetSize(780, 780)
@@ -147,16 +148,19 @@ function O.Create()
     O.liveButton = button(f, L.LIVE_SETUP, 530, -672, 218, function() R.Live.Setup() end)
     label(f, L.IMPORT_HELP, 30, -721, 718, 12, "muted")
     R.SessionUI.Create(outer)
+    R.EffectsUI.Create(outer)
     O.SetTab("general")
     outer:Hide()
 end
 function O.SetTab(tab)
     O.Create()
-    O.tab = tab == "session" and "session" or "general"
+    O.tab = (tab == "session" or tab == "effects") and tab or "general"
     O.general:SetShown(O.tab == "general")
     R.SessionUI.frame:SetShown(O.tab == "session")
+    R.EffectsUI.frame:SetShown(O.tab == "effects")
     for key, b in pairs(O.tabs) do R.Theme.Frame(b, key == O.tab and "selected" or "button", "button") end
     if O.tab == "session" then R.SessionUI.Refresh() end
+    if O.tab == "effects" then R.EffectsUI.Refresh() end
 end
 function O.UpdateStatus()
     if O.statusText then O.statusText:SetText(R.StatusText()) end
@@ -176,6 +180,7 @@ function O.Refresh()
     O.liveButton.text:SetText(type(RecolteDB.liveCVars) == "table" and R.L.LIVE_RESTORE or R.L.LIVE_SETUP)
     O.UpdateStatus(); O.refreshing = false
     if O.tab == "session" then R.SessionUI.Refresh() end
+    if O.tab == "effects" then R.EffectsUI.Refresh() end
 end
 function O.Toggle()
     O.Create(); O.frame:SetShown(not O.frame:IsShown())
