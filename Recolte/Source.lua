@@ -13,6 +13,14 @@ function S.Tracking()
     return R.Tracking.Active()
 end
 
+-- GatherMate aliases (for example Wilted Peacebloom) share a canonical node ID.
+-- Use the same display name for both recorded and actual interaction targets.
+function S.Name(gm, kind, id, fallback)
+    local name = R.Number(id) and gm and R.Call(gm.GetNameForNode, gm, kind, id)
+    if type(name) == "string" and name ~= "" then return name end
+    return type(fallback) == "string" and fallback ~= "" and fallback or R.L.RESOURCE
+end
+
 -- Uses GatherMate's public iterator; never examines native minimap dots or tooltips.
 function S.Snapshot()
     local gm = S.GetGatherMate()
@@ -51,7 +59,7 @@ function S.Snapshot()
                 if R.Number(nx) and R.Number(ny) then
                     local dx, dy = (nx - x) * width * .9144, (ny - y) * height * .9144
                     local texture = gm.nodeTextures and gm.nodeTextures[kind] and gm.nodeTextures[kind][nodeID]
-                    local name = R.Call(gm.GetNameForNode, gm, kind, nodeID)
+                    local name = S.Name(gm, kind, nodeID)
                     local quality, itemID = R.Priority.Quality(kind, nodeID)
                     list[#list + 1] = {
                         key = tostring(zone) .. ":" .. kind .. ":" .. tostring(coord), zone = zone,

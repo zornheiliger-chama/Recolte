@@ -15,6 +15,8 @@ end
 
 function R.Scan(manual)
     if not R.settings then return end
+    -- Independent of banner duration, arrival, next-target selection and cooldown.
+    R.Effects.Refresh()
     R.Alert.sourcePresent = false
     local s = R.settings
     if not s.enabled then R.Alert.Hide(); R.SetStatus("PAUSED"); return end
@@ -71,6 +73,15 @@ function R.Diagnostic()
     local interact = C_CVar and R.Call(C_CVar.GetCVar, "SoftTargetInteract")
     R.Print("live=" .. tostring(R.settings.liveEnabled) .. " | interaction=" .. tostring(interact) .. " | interval=" .. tostring(R.scanInterval))
     if R.lastLiveError then R.Print(R.lastLiveError) end
+    R.Print("glow=" .. tostring(R.settings.worldGlow) .. " | style=" .. R.settings.glowStyle .. " | " .. R.L[R.Effects.status or "GLOW_WAITING"])
+    for _, key in ipairs({ "SoftTargetInteract", "SoftTargetInteractOnlyInRange", "SoftTargetInteractRange",
+        "SoftTargetNameplateInteract", "SoftTargetIconGameObject", "nameplateGameObjectMaxDistance" }) do
+        R.Print(key .. "=" .. tostring(C_CVar and R.Call(C_CVar.GetCVar, key)))
+    end
+    local ok, node = pcall(R.Live.Read)
+    local rawName = R.Call(UnitName, "softinteract")
+    R.Print("native=" .. (type(rawName) == "string" and rawName or "?") .. " | display=" .. (ok and node and node.name or "?"))
+    if R.Effects.lastError then R.Print(R.Effects.lastError) end
 end
 
 function R.Initialize()
@@ -99,6 +110,9 @@ frame:RegisterEvent("ITEM_DATA_LOAD_RESULT")
 frame:RegisterEvent("PLAYER_CONTROL_LOST")
 frame:RegisterEvent("PLAYER_CONTROL_GAINED")
 frame:RegisterEvent("SKILL_LINES_CHANGED")
+-- Some clients omit nameplate events; polling remains available.
+pcall(frame.RegisterEvent, frame, "NAME_PLATE_UNIT_ADDED")
+pcall(frame.RegisterEvent, frame, "NAME_PLATE_UNIT_REMOVED")
 frame:SetScript("OnEvent", function(_, event, name, success)
     if event == "ADDON_LOADED" then
         if name == addonName then R.Initialize() end
@@ -108,12 +122,13 @@ frame:SetScript("OnEvent", function(_, event, name, success)
             R.Growth.Invalidate(); R.scanElapsed = 1
         elseif event == "GET_ITEM_INFO_RECEIVED" or event == "ITEM_DATA_LOAD_RESULT" then
             if R.Priority.Loaded(name, success) then R.scanElapsed = 1 end
-        elseif event == "PLAYER_SOFT_INTERACT_CHANGED" or event == "PLAYER_CONTROL_LOST" or event == "PLAYER_CONTROL_GAINED" then R.Scan()
+        elseif event == "NAME_PLATE_UNIT_REMOVED" then R.Effects.Refresh(); R.scanElapsed = 1
+        elseif event == "NAME_PLATE_UNIT_ADDED" or event == "PLAYER_SOFT_INTERACT_CHANGED" or event == "PLAYER_CONTROL_LOST" or event == "PLAYER_CONTROL_GAINED" then R.Scan()
         elseif event == "MINIMAP_UPDATE_TRACKING" then
             R.Tracking.Active(); R.Scan(); R.Minimap.Update()
             if R.status.key == "NO_TRACKING" then R.Alert.Hide(true) end
         elseif event == "DISPLAY_SIZE_CHANGED" or event == "UI_SCALE_CHANGED" then R.Alert.Place(); R.Minimap.Place()
-        else R.Engine.LeaveAll(); R.Alert.Hide(true); R.Minimap.Create(); R.scanElapsed = 1 end
+        else R.Engine.LeaveAll(); R.Alert.Hide(true); R.Effects.Hide("GLOW_WAITING"); R.Minimap.Create(); R.scanElapsed = 1 end
     end
 end)
 frame:SetScript("OnUpdate", function(_, elapsed)
@@ -126,7 +141,8 @@ SLASH_RECOLTE1, SLASH_RECOLTE2 = "/recolte", "/rcl"
 SlashCmdList.RECOLTE = function(text)
     if not R.initialized then R.Initialize() end
     local command = (text or ""):lower():match("^%s*(%S+)") or ""
-    if command == "session" or command == "rapport" then R.Options.Create(); R.Options.frame:Show(); R.Options.SetTab("session")
+    if command == "effets" or command == "effects" then R.Options.Create(); R.Options.frame:Show(); R.Options.SetTab("effects")
+    elseif command == "session" or command == "rapport" then R.Options.Create(); R.Options.frame:Show(); R.Options.SetTab("session")
     elseif command == "test" then R.Alert.Test()
     elseif command == "move" or command == "deplacer" then R.Alert.ToggleMove()
     elseif command == "diag" then R.Scan(); R.Diagnostic()
