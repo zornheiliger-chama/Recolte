@@ -35,6 +35,9 @@ local function widget(parent)
     function m:SetText(a) self.text = a end
     function m:GetText() return self.text end
     function m:SetTexture(a) self.texture = a end
+    function m:IsVisible() local p=rawget(self,"parent"); return self.shown and (not p or p:IsVisible()) end
+    function m:IsForbidden() return rawget(self,"forbidden") or false end
+    function m:IsProtected() return rawget(self,"protected") or false end
     function m:GetTexture() return rawget(self, "texture") end
     function m:SetDesaturated(a) self.desaturated = a end
     function m:SetOwner(a) self.owner = a end
@@ -71,7 +74,7 @@ local function widget(parent)
     function m:SetShown(a) if a then self:Show() else self:Hide() end end
     function m:IsShown() return self.shown end
     for _, k in ipairs({ "SetClampedToScreen", "SetMovable", "EnableMouse", "RegisterForDrag",
-        "SetShadowColor", "SetShadowOffset", "SetJustifyH", "SetJustifyV", "SetWordWrap", "SetTexCoord",
+        "SetShadowColor", "SetShadowOffset", "SetBlendMode", "SetJustifyH", "SetJustifyV", "SetWordWrap", "SetTexCoord",
         "StartMoving", "StopMovingOrSizing", "SetOrientation", "SetValueStep", "SetObeyStepOnDrag", "SetCheckedTexture", "RegisterEvent", "RegisterForClicks", "SetHighlightTexture" }) do
         m[k] = function() end
     end
@@ -95,7 +98,7 @@ function IsInInstance() return inInstance end
 function UnitIsDeadOrGhost() return dead end
 
 local R = {}
-for _, name in ipairs({ "Edition", "Locale", "Core", "Themes", "Tracking", "Growth", "Priority", "Source", "Live", "Engine", "Direction", "Alert", "Session", "Crafting", "Options", "SessionUI", "Minimap", "Bootstrap" }) do
+for _, name in ipairs({ "Edition", "Locale", "Core", "Themes", "Tracking", "Growth", "Priority", "Source", "Interaction", "Live", "Effects", "Engine", "Direction", "Alert", "Session", "Crafting", "Options", "SessionUI", "EffectsUI", "Minimap", "Bootstrap" }) do
     assert(loadfile((os.getenv("RECOLTE_TEST_ADDON") or "Recolte") .. "/" .. name .. ".lua"))("Recolte", R)
 end
 R.Initialize()
@@ -267,4 +270,6 @@ assert(loadfile("tests/gain_filter.lua"))()(R, eq, yes, near, function(v) clock 
 assert(loadfile("tests/session.lua"))()(R, eq, yes, near, function(v) clock = v end, secret)
 assert(loadfile("tests/crafting.lua"))()(R, eq, yes, near, function(v) clock = v end, secret)
 assert(loadfile("tests/options_window.lua"))()(R, eq, yes, near)
+assert(loadfile("tests/effects.lua"))()(R, eq, yes, near, widget, function(v) clock = v end, function(v) combat = v end, function(v) inInstance = v end, secret)
+assert(loadfile("tests/effect_variety.lua"))()(R, eq, yes, near)
 print(string.format("PASS: %d checks | locale=%s | installed GatherMate iterators=%s", checks, R.locale, tostring(usingInstalled)))
