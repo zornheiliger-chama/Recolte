@@ -41,6 +41,7 @@ for locale in ('fr', 'en'):
         readme = readme.replace(f']({other_guide})', f'](https://github.com/zornheiliger-chama/Recolte/blob/main/{other_guide})')
         z.writestr('README.md', readme)
         z.write(source_guide, 'docs/' + guide)
+        z.write(ROOT / 'assets/previews/Recolte_Effets_Visuels.png', 'assets/previews/Recolte_Effets_Visuels.png')
         for path in [ROOT / 'CHANGELOG.md', ROOT / 'VALIDATION.md', *sorted((ROOT / 'tests').glob('*.lua'))]:
             z.write(path, str(path.relative_to(ROOT)))
     target_guide = OUT / guide
@@ -51,6 +52,9 @@ for name in ('Recolte_Plaquette_FR.png', 'Recolte_Plaquette_Horde_FR.png', 'Reco
     target = OUT / name
     shutil.copyfile(source, target)
     outputs.append(target)
+preview = OUT / 'Recolte_Effets_Visuels.png'
+shutil.copyfile(ROOT / 'assets/previews/Recolte_Effets_Visuels.png', preview)
+outputs.append(preview)
 checksum = OUT / f'SHA256SUMS_v{STEM}.txt'
 checksum.write_text(''.join(f'{hashlib.sha256(path.read_bytes()).hexdigest()}  {path.name}\n' for path in outputs))
 for path in (*outputs, checksum):
