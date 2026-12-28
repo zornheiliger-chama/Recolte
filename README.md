@@ -1,6 +1,6 @@
 # Récolte · Alertes
 
-**WoW Forever 1.60.1 · Interface 16001 · Par Chamalla · Version 0.5.1 bêta**
+**WoW Forever 1.60.1 · Interface 16001 · Par Chamalla · Version 0.6.2 bêta**
 
 [English documentation](README.en.md)
 
@@ -12,10 +12,34 @@ Récolte affiche un bandeau haut avec nom, icône, son et flèche de direction p
 
 | Édition | Add-on installable | Guide |
 | --- | --- | --- |
-| Française | [ZIP FR](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.5.1-beta/Recolte_v0.5.1_FR_beta.zip) | [Guide FR](docs/Recolte_Documentation_v0.5.1_FR_beta.md) |
-| Anglaise | [ZIP EN](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.5.1-beta/Recolte_v0.5.1_EN_beta.zip) | [English guide](docs/Recolte_Documentation_v0.5.1_EN_beta.md) |
+| Française | [ZIP FR](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.6.2-beta/Recolte_v0.6.2_FR_beta.zip) | [Guide FR](docs/Recolte_Documentation_v0.6.2_FR_beta.md) |
+| Anglaise | [ZIP EN](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.6.2-beta/Recolte_v0.6.2_EN_beta.zip) | [English guide](docs/Recolte_Documentation_v0.6.2_EN_beta.md) |
 
-[Version et fichiers](https://github.com/zornheiliger-chama/Recolte/releases/tag/v0.5.1-beta). Choisis une seule édition : elles utilisent le même dossier **Recolte** et les mêmes préférences. L'édition fixe la langue de l'interface ; les noms de ressources fournis par GatherMate2 suivent sa langue.
+[Version et fichiers](https://github.com/zornheiliger-chama/Recolte/releases/tag/v0.6.2-beta). Choisis une seule édition : elles utilisent le même dossier **Recolte** et les mêmes préférences. L'édition fixe la langue de l'interface ; les noms de ressources fournis par GatherMate2 suivent sa langue.
+
+## Neuf effets visuels sur la ressource
+
+Le nouvel onglet **Effets visuels** ajoute neuf animations sur la plante ou le filon réellement ciblé par l'interaction du jeu : **Halo vivant**, **Étincelles en spirale**, **Sceau runique**, **Faisceau**, **Balise**, **Orbites**, **Vortex**, **Fontaine d'étincelles** et **Ondes**.
+
+La lumière est verte pour les plantes et dorée pour les minerais, avec des cœurs clairs et une aura colorée. La grille affiche neuf vignettes fixes et un grand aperçu animé du style sélectionné. Les boutons Plantes / Minerais changent la catégorie de l'aperçu ; les filtres de détection restent dans Général.
+
+| Réglage visuel | Plage | Défaut |
+| --- | --- | --- |
+| Taille de l'effet | 50 à 200 % | 100 % |
+| Intensité lumineuse | 50 à 300 % | 180 % |
+| Opacité | 10 à 100 % | 65 % |
+| Vitesse | 0,5 à 2 | 1 |
+| Décalage vertical | -100 à +100 px | -30 px |
+
+Ouvre `/recolte effets`, choisis ton style, puis utilise **Réparer l'affichage** hors combat pour préparer la proximité et le repère natif si nécessaire. Une préparation déjà fonctionnelle reste valable. Le scanner ne change jamais automatiquement les préférences du jeu. Les deux boutons de restauration préservent les préférences initiales et les modifications ultérieures du joueur.
+
+Une seule ressource réelle porte l'effet à la fois, celle sélectionnée par l'interaction native, à courte portée. L'animation reste attachée même après la fermeture du bandeau et disparaît quand la cible ou son repère visible est perdu. Les points historiques GatherMate2 ne déclenchent pas ces animations. Les filtres de métier, la progression seule et les pauses en combat, instance, vol et mort sont respectés.
+
+Les noms reconnus par GatherMate2 restent identiques à toutes les distances : le nom principal de la plante ou du minerai est conservé. Les préférences précédentes de style, taille, transparence, vitesse et placement sont préservées.
+
+![Neuf effets visuels de Récolte](assets/previews/Recolte_Effets_Visuels.png)
+
+*Aperçu hors jeu composé à partir des textures et positions de l'add-on, avec des silhouettes illustratives de ressources. L'ancrage a été confirmé en jeu ; les graphismes restent ajustables selon tes préférences et réglages d'affichage.*
 
 ## Nouveautés
 
@@ -25,12 +49,12 @@ Le rapport et les possibilités de craft fonctionnent désormais de façon auton
 
 | Plaquettes | Français | English |
 | --- | --- | --- |
-| Générale | [PNG FR](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.5.1-beta/Recolte_Plaquette_FR.png) | [PNG EN](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.5.1-beta/Recolte_Plaquette_EN.png) |
-| Horde | [PNG FR](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.5.1-beta/Recolte_Plaquette_Horde_FR.png) | [PNG EN](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.5.1-beta/Recolte_Plaquette_Horde_EN.png) |
+| Générale | [PNG FR](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.6.2-beta/Recolte_Plaquette_FR.png) | [PNG EN](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.6.2-beta/Recolte_Plaquette_EN.png) |
+| Horde | [PNG FR](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.6.2-beta/Recolte_Plaquette_Horde_FR.png) | [PNG EN](https://github.com/zornheiliger-chama/Recolte/releases/download/v0.6.2-beta/Recolte_Plaquette_Horde_EN.png) |
 
 ## Rapport de session
 
-Le menu garde **Général** et **Rapport de session**. Accès direct : `/recolte session` ou `/recolte rapport`. Chaque objet réellement ramassé est agrégé par ressource, avec son icône, sa catégorie **Minage / Herboristerie**, sa quantité et ses recettes liées. Les bonus de récolte sont inclus.
+Le menu propose **Général**, **Rapport de session** et **Effets visuels**. Accès direct : `/recolte session` ou `/recolte rapport`. Chaque objet réellement ramassé est agrégé par ressource, avec son icône, sa catégorie **Minage / Herboristerie**, sa quantité et ses recettes liées. Les bonus de récolte sont inclus.
 
 La collecte corrèle une réussite de récolte, les sources du butin et les messages de réception du personnage. Détecter un emplacement ou ouvrir le butin ne suffit pas. Sacs préexistants, achats, échanges, créations et butins de monstres sont exclus. Cette corrélation reste à confirmer dans une session Forever, notamment en ramassage automatique et avec les sacs pleins.
 
@@ -115,4 +139,4 @@ lua tests/run.lua
 python3 scripts/build_release.py
 ```
 
-Le [guide complet](docs/Recolte_Documentation_v0.5.1_FR_beta.md) décrit les limites et les tests en jeu. Aucun code ni base de données tiers n'est redistribué. Récolte ne récolte, ne clique, ne déplace le personnage et ne déclenche aucune interaction à ta place.
+Le [guide complet](docs/Recolte_Documentation_v0.6.2_FR_beta.md) décrit les limites et les tests en jeu. Aucun code ni base de données tiers n'est redistribué. Récolte ne récolte, ne clique, ne déplace le personnage et ne déclenche aucune interaction à ta place.
