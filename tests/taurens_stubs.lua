@@ -1,5 +1,6 @@
 -- Simulated game widgets shared with the original Recolte 0.6.2 test harness.
 local checks, clock, sounds, combat, inInstance, dead = 0, 0, 0, false, false, false
+local widgets={}
 local secret = {}
 local function eq(got, expected, why)
     checks = checks + 1
@@ -9,6 +10,7 @@ local function yes(v, why) eq(not not v, true, why) end
 local function near(a, b, why) yes(math.abs(a - b) < .02, why) end
 local function widget(parent)
     local w = { parent = parent, scripts = {}, shown = true, width = 100, height = 20, scale = 1, value = 0, text = "" }
+    widgets[#widgets+1]=w
     local m = {}
     function m:SetScript(k, f) self.scripts[k] = f end
     function m:SetPoint(a, b, c, d, e)
@@ -46,7 +48,7 @@ local function widget(parent)
     function m:SetFont(a, b) self.font, self.fontSize = a, b; return true end
     function m:GetFont() return self.font, self.fontSize end
     function m:GetStringWidth() return #self.text * self.fontSize * .5 end
-    function m:CreateFontString() return widget(self) end
+    function m:CreateFontString() local f=widget(self);f.kind="FontString";return f end
     function m:CreateTexture() return widget(self) end
     function m:CreateLine() return widget(self) end
     function m:SetThickness(n) self.thickness = n end
@@ -61,6 +63,7 @@ local function widget(parent)
         if self.value ~= a then self.value = a; if self.scripts.OnValueChanged then self.scripts.OnValueChanged(self, a) end end
     end
     function m:SetChecked(a) self.checked = a end
+    function m:SetWordWrap(a) self.wordWrap=a end
     function m:GetChecked() return self.checked end
     function m:SetMinMaxValues(a, b) self.minimum, self.maximum = a, b end
     function m:SetBackdrop(value) self.backdrop = value end
@@ -74,7 +77,7 @@ local function widget(parent)
     function m:SetShown(a) if a then self:Show() else self:Hide() end end
     function m:IsShown() return self.shown end
     for _, k in ipairs({ "SetClampedToScreen", "SetMovable", "EnableMouse", "RegisterForDrag",
-        "SetShadowColor", "SetShadowOffset", "SetBlendMode", "SetJustifyH", "SetJustifyV", "SetWordWrap", "SetTexCoord",
+        "SetShadowColor", "SetShadowOffset", "SetBlendMode", "SetJustifyH", "SetJustifyV", "SetTexCoord",
         "StartMoving", "StopMovingOrSizing", "SetOrientation", "SetValueStep", "SetObeyStepOnDrag", "SetCheckedTexture", "RegisterEvent", "RegisterForClicks", "SetHighlightTexture" }) do
         m[k] = function() end
     end
@@ -90,6 +93,7 @@ STANDARD_TEXT_FONT, UISpecialFrames, SlashCmdList = "Font", {}, {}
 DEFAULT_CHAT_FRAME = { AddMessage = function() end }
 function GetLocale() return os.getenv("RECOLTE_TEST_LOCALE") or "frFR" end
 function GetTime() return clock end
+function GetServerTime() return 1800000000+clock end
 function GetBuildInfo() return "1.60.1", "71542", "Dec 2026", 16001 end
 function issecretvalue(v) return v == secret end
 function PlaySound(id, channel) sounds = sounds + 1; eq(channel, "Master", "uses chosen output channel without changing volume"); return true, 1 end
@@ -98,4 +102,4 @@ function IsInInstance() return inInstance end
 function UnitIsDeadOrGhost() return dead end
 
 
-return { eq=eq, yes=yes, near=near, secret=secret, clock=function(n) clock=n end, sounds=function() return sounds end, checks=function() return checks end, combat=function(v) combat=v end, flight=function(v) _G.UnitOnTaxi=function() return v end end }
+return { widgets=widgets, eq=eq, yes=yes, near=near, secret=secret, clock=function(n) clock=n end, sounds=function() return sounds end, checks=function() return checks end, combat=function(v) combat=v end, flight=function(v) _G.UnitOnTaxi=function() return v end end }

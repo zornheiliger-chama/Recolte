@@ -6,7 +6,8 @@ local WHITE = "Interface\\Buttons\\WHITE8X8"
 function A.PlaySound()
     if not R.settings.sound then return end
     local kits = SOUNDKIT or {}
-    local played = R.Call(PlaySound, kits.MAP_PING or 3175, "Master")
+    local sounds = { ping=kits.MAP_PING or 3175, raid=kits.RAID_WARNING or 8959, ready=kits.READY_CHECK or 8960 }
+    local played = R.Call(PlaySound, sounds[R.settings.soundChoice], "Master")
     if played == false and not A.soundWarning then A.soundWarning = true; R.Print(R.L.SOUND_FAIL) end
 end
 
@@ -17,7 +18,7 @@ function A.Place()
     local scale = f:GetScale()
     local x, y = (R.settings.posX or .5) * w, (R.settings.posY or .84) * h
     local halfHeight = f:GetHeight() / 2
-    local bottom = (halfHeight + (R.settings.direction and 184 or 0)) * scale + 12
+    local bottom = (halfHeight + (R.settings.direction and 230 or 0)) * scale + 12
     local halfWidth=f:GetWidth()/2
     x = math.max(halfWidth * scale + 12, math.min(w - halfWidth * scale - 12, x))
     y = math.max(bottom, math.min(h - halfHeight * scale - 12, y))
@@ -34,7 +35,10 @@ function A.SavePosition()
     R.settings=R.Validate(R.settings); RecolteTaurensDB.settings=R.settings; A.Place()
 end
 
-function A.ExpiresAt() return (A.started or R.Now())+R.settings.duration end
+function A.ExpiresAt()
+    if R.settings.keepVisible and A.sourcePresent and A.currentNode and not A.isTest then return math.huge end
+    return math.max(A.started or R.Now(),A.arrivedAt or 0)+R.settings.duration
+end
 function A.RefreshPresence(nodes)
     local current=A.currentNode
     A.sourcePresent=false
@@ -42,8 +46,11 @@ function A.RefreshPresence(nodes)
     for _,node in ipairs(nodes or {}) do
         if node.key==current.key and node.distance<=R.settings.radius+12 then
             current.distance=node.distance;A.sourcePresent=true
-            if node.distance<=R.arrivalRadius then
-                R.Engine.Arrive(node.key,R.Now());A.Dismiss()
+            if node.distance<=R.settings.arrivalRadius then
+                R.Engine.Arrive(node.key,R.Now())
+                -- Leave time to press Collected after reaching the plant.
+                if R.settings.pauseAfterCollect then A.arrivedAt=A.arrivedAt or R.Now()
+                else A.Dismiss() end
             end
             return
         end
@@ -60,7 +67,7 @@ function A.Dismiss()
     if A.unlocked then
         A.unlocked = false; A.frame:StopMovingOrSizing(); A.frame:EnableMouse(false)
     end
-    A.controlsPinned, A.holdUntil, A.currentNode = false, nil, nil
+    A.controlsPinned, A.holdUntil, A.currentNode, A.arrivedAt = false, nil, nil, nil
     if A.frame then A.frame:Hide() end
     A.UpdateControls()
     if R.Options then R.Options.Refresh() end
@@ -82,7 +89,7 @@ end
 function A.CreateNext(parent)
     local b = CreateFrame("Button", nil, parent, "BackdropTemplate")
     A.nextButton = b
-    b:SetPoint("BOTTOMRIGHT", -12, 22); b:SetSize(128, 32)
+    b:SetPoint("BOTTOMRIGHT", -58, 16); b:SetSize(128, 32)
     b.art = b:CreateTexture(nil, "BACKGROUND"); b.art:SetAllPoints(b)
     R.Theme.Asset(b.art, "Button")
     b.text = b:CreateFontString(nil, "OVERLAY")
@@ -175,7 +182,7 @@ function A.UpdateControls()
     local f, controls = A.frame, A.controls
     controls:SetScale(f:GetScale())
     controls:SetFrameStrata(f:GetFrameStrata()); controls:SetFrameLevel(f:GetFrameLevel() + 10)
-    controls:ClearAllPoints(); controls:SetPoint("TOPRIGHT", f, "TOPRIGHT", -14, -24)
+    controls:ClearAllPoints(); controls:SetPoint("TOPRIGHT", f, "TOPRIGHT", -58, -40)
     local eyeColor = R.settings.enabled and R.Theme.colors.gold or R.Theme.colors.muted
     for _, line in ipairs(A.eyeButton.lines) do line:SetColorTexture(unpack(eyeColor)) end
     A.eyeButton.slash:SetColorTexture(unpack(R.Theme.colors.red)); A.eyeButton.slash:SetShown(not R.settings.enabled)
@@ -189,11 +196,18 @@ function A.Create()
     local T = R.Theme
     local f = CreateFrame("Frame", "RecolteTaurensAlertFrame", UIParent, "BackdropTemplate")
     A.frame = f
-    f:SetSize(600, 136); f:SetFrameStrata("HIGH"); f:SetClampedToScreen(true)
+    f:SetSize(600, 186); f:SetFrameStrata("HIGH"); f:SetClampedToScreen(true)
     f:SetMovable(true); f:EnableMouse(false); f:RegisterForDrag("LeftButton")
-    f.background = f:CreateTexture(nil, "BACKGROUND"); f.background:SetPoint("TOPLEFT",-20,12);f.background:SetSize(640,214)
-    -- Original Tauren artwork; distance and presence have separate lines.
-    T.Asset(f.background, "Banner", true)
+    -- Preserve the upper/lower ornaments, extending only the central leather.
+    -- Every line and both action buttons remain above the lower wooden rail.
+    f.backgroundSegments={}
+    local offset=0
+    for _,slice in ipairs({{0,.22,46},{.22,.58,150},{.58,1,88}}) do
+        local texture=f:CreateTexture(nil,"BACKGROUND")
+        texture:SetPoint("TOPLEFT",-20,12-offset);texture:SetSize(640,slice[3])
+        T.Asset(texture,"Banner",true);texture:SetTexCoord(0,1,slice[1],slice[2])
+        f.backgroundSegments[#f.backgroundSegments+1]=texture;offset=offset+slice[3]
+    end
     f.skinMark = f:CreateTexture(nil, "ARTWORK")
     f.skinMark:SetPoint("LEFT", 21, 4); f.skinMark:SetSize(38, 48)
     f.soberMark = f:CreateFontString(nil, "OVERLAY"); T.Font(f.soberMark, 32); T.Text(f.soberMark, "gold")
@@ -209,20 +223,35 @@ function A.Create()
         text:SetJustifyH("LEFT"); text:SetWordWrap(false)
         return text
     end
-    f.name = label(26, "text"); f.name:SetPoint("TOPLEFT", 166, -22); f.name:SetSize(320, 32)
-    f.detail = label(12, "muted"); f.detail:SetPoint("TOPLEFT", 166, -65); f.detail:SetSize(374, 18)
-    f.presence=label(11,"accent"); f.presence:SetPoint("TOPLEFT",166,-94); f.presence:SetSize(230,20)
+    f.name = label(26, "text"); f.name:SetPoint("TOPLEFT", 166, -40); f.name:SetSize(320, 32)
+    f.detail = label(12, "muted"); f.detail:SetPoint("TOPLEFT", 166, -82); f.detail:SetSize(374, 18)
+    f.presence=label(11,"accent"); f.presence:SetPoint("TOPLEFT",166,-108); f.presence:SetSize(230,20)
     f.presence:SetText(R.L.UNVERIFIED)
     f.direction = R.Direction.Create(f)
     A.CreateControls()
     A.CreateNext(f)
+    A.collectButton=CreateFrame("Button",nil,f,"BackdropTemplate")
+    local collect=A.collectButton
+    collect:SetPoint("BOTTOMLEFT",120,16);collect:SetSize(214,32)
+    collect.art=collect:CreateTexture(nil,"BACKGROUND");collect.art:SetAllPoints(collect);T.Asset(collect.art,"Button")
+    collect.text=collect:CreateFontString(nil,"OVERLAY");T.Font(collect.text,12);T.Text(collect.text,"accent")
+    collect.text:SetPoint("CENTER");collect.text:SetText(R.L.COLLECTED)
+    collect:SetScript("OnClick",function()
+        if A.isTest then R.Print(R.L.COLLECT_PREVIEW) else R.MarkCollected() end
+    end)
+    collect:SetScript("OnEnter",function(self)
+        if not GameTooltip then return end
+        GameTooltip:SetOwner(self,"ANCHOR_BOTTOM");GameTooltip:SetText(R.L.COLLECTED)
+        GameTooltip:AddLine(R.L.COLLECT_HELP,.8,.85,.85,true);GameTooltip:Show()
+    end)
+    collect:SetScript("OnLeave",function() if GameTooltip then GameTooltip:Hide() end end)
     f.progress = f:CreateTexture(nil, "OVERLAY"); f.progress:SetColorTexture(1, 1, 1, 1)
-    T.Texture(f.progress, "gold"); f.progress:SetPoint("BOTTOMLEFT", 74, 8); f.progress:SetHeight(1.5)
+    T.Texture(f.progress, "gold"); f.progress:SetPoint("BOTTOMLEFT", 74, 3); f.progress:SetHeight(1.5)
     f:SetScript("OnDragStart", function(self) if A.unlocked then self:StartMoving() end end)
     f:SetScript("OnDragStop", function(self) self:StopMovingOrSizing(); A.SavePosition() end)
     f:SetScript("OnShow", A.UpdateControls)
     f:SetScript("OnHide", function()
-        if GameTooltip and GameTooltip:GetOwner()==A.nextButton then GameTooltip:Hide() end
+        if GameTooltip and (GameTooltip:GetOwner()==A.nextButton or GameTooltip:GetOwner()==A.collectButton) then GameTooltip:Hide() end
         A.UpdateControls()
     end)
     f:SetScript("OnUpdate", function(self, elapsed)
@@ -253,15 +282,15 @@ function A.ApplySettings()
     f.skinMark:SetTexture(crest);f.skinMark:Hide();f.soberMark:Hide()
     f.iconFrame:SetShown(icon)
     local start = 120
-    local width = 580 - start
+    local width = 542 - start
     for _, text in ipairs({ f.name, f.detail }) do
         local _, _, _, _, y = text:GetPoint(1)
         text:ClearAllPoints(); text:SetPoint("TOPLEFT", start, y)
     end
-    local nameWidth = width - 54
+    local nameWidth = width - 74
     local presenceWidth = width - A.nextButton:GetWidth() - 16
     f.name:SetWidth(nameWidth); f.detail:SetWidth(width)
-    f.presence:ClearAllPoints(); f.presence:SetPoint("TOPLEFT",start,-94)
+    f.presence:ClearAllPoints(); f.presence:SetPoint("TOPLEFT",start,-108)
     f.presence:SetSize(presenceWidth,20)
     R.Theme.Font(f.presence,11)
     if f.presence:GetStringWidth()>presenceWidth then R.Theme.Font(f.presence,10) end
@@ -298,13 +327,14 @@ function A.ShowNode(node, test, silent)
     local f = A.Create()
     -- Keep tests and the movable preview visible above the settings window.
     f:SetFrameStrata(test and "TOOLTIP" or "HIGH")
-    A.currentNode, A.controlsPinned, A.isTest = node, false, test
+    A.currentNode, A.controlsPinned, A.isTest, A.arrivedAt = node, false, test, nil
     f.name:SetText(node.name or R.L.RESOURCE)
     f.icon:SetTexture(node.icon or "Interface\\Icons\\Trade_Herbalism")
     f.detail:SetText(A.unlocked and R.L.DRAG or test and R.L.DEMO_DETAIL
         or R.Number(node.distance) and string.format(R.L.DISTANCE, math.floor(node.distance + .5)) or R.L.UNVERIFIED)
     A.ApplySettings()
     A.started, A.isTest = R.Now(), test
+    A.sourcePresent = not test
     A.holdUntil = not test and R.Now() + 1.5 or nil
     A.UpdateDynamic()
     f:SetAlpha(A.unlocked and 1 or 0); f:Show()
@@ -326,6 +356,10 @@ function A.CanShowKnown()
 end
 function A.Hide(force)
     if A.frame and not A.unlocked and (force or not A.isTest) then A.frame:Hide() end
+end
+function A.ResetPosition()
+    R.settings.posX,R.settings.posY=nil,nil
+    R.SettingsChanged(); A.Test(true)
 end
 function A.ToggleMove()
     A.Create(); A.unlocked = not A.unlocked

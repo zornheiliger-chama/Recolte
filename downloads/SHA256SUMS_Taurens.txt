@@ -1,1 +1,2 @@
-61a035066d73b45a2d3972053ad7c855cae0b8dff17967472b5d41854cdecd8a  Recolte_for_Taurens_0.1.0-taurens-alpha_preview.zip
+09b1cde0a5e8cd69adc39b310f0490f0e246cc8fd6bf8dbad160270e437d0fd5  Recolte_for_Taurens_0.2.0-taurens-alpha_EN_preview.zip
+38ff5106c42cd978e9dee3025f8d5c5a0c7906250ea495df48a4768882435a8b  Recolte_for_Taurens_0.2.0-taurens-alpha_preview.zip

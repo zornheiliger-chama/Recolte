@@ -30,7 +30,7 @@ function D.Create(parent)
     local f = CreateFrame("Frame", nil, parent)
     -- A separate compass medallion follows the banner's position and scale,
     -- while inheriting its visibility so it cannot remain orphaned on screen.
-    f:SetPoint("TOP", parent, "BOTTOM", 0, -64); f:SetSize(112, 114)
+    f:SetPoint("TOP", parent, "BOTTOM", 0, -96); f:SetSize(112, 114)
     f.ring = f:CreateTexture(nil, "BACKGROUND")
     f.ring:SetPoint("CENTER", 0, 8); f.ring:SetSize(100, 100)
     R.Theme.Asset(f.ring, "Compass", true)

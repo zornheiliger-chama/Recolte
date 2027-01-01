@@ -6,7 +6,7 @@ T.colors={
  text={.97,.91,.78,1},muted={.76,.66,.51,1},gold={.90,.69,.37,1},
  accent={.39,.72,.66,1},red={.95,.42,.31,1},line={.46,.32,.18,1},
  bg={.10,.08,.055,.99},panel={.18,.12,.08,1},field={.07,.08,.05,1},
- button={.19,.15,.09,1},primary={.18,.30,.18,1},track={.13,.14,.08,1},
+ selected={.22,.30,.18,1},button={.19,.15,.09,1},primary={.18,.30,.18,1},track={.13,.14,.08,1},
 }
 T.icons={Tauren=T.assetRoot.."Totem.tga"}
 function T.Initialize() end

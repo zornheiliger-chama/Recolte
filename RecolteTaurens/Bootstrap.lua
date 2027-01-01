@@ -6,6 +6,10 @@ function R.Scan(manual)
     local s=R.settings
     local function pause(key) R.Alert.Hide(true);R.SetStatus(key) end
     if not s.enabled then pause("PAUSED");return end
+    if R.RestRemaining()>0 then pause("PAUSED_RACIAL");if R.Options then R.Options.UpdateStatus() end;return end
+    if RecolteTaurensDB.racialReadyAt~=nil then
+        RecolteTaurensDB.racialReadyAt=nil;R.Engine.states={};R.Engine.lastAlert=-math.huge
+    end
     local allowed,reason=R.Eligibility.Check()
     if not allowed then R.Alert.Dismiss();R.SetStatus(reason);return end
     if s.pauseCombat and R.Call(InCombatLockdown) then pause("PAUSED_COMBAT");return end
@@ -43,18 +47,21 @@ frame:SetScript("OnEvent",function(_,event,name)
     if event=="PLAYER_LOGIN" then R.Initialize() end
     if not R.initialized then return end
     if event=="DISPLAY_SIZE_CHANGED" or event=="UI_SCALE_CHANGED" then R.Alert.Place();R.Minimap.Place()
-    else R.Eligibility.Invalidate();R.Alert.Hide(true);R.scanElapsed=1 end
+    else R.Eligibility.Invalidate();R.Alert.Hide(true);R.Effects.Hide();R.scanElapsed=1 end
 end)
 frame:SetScript("OnUpdate",function(_,elapsed)
     if not R.initialized then return end
+    R.effectElapsed=(R.effectElapsed or 0)+elapsed
+    if R.effectElapsed>=.05 then R.effectElapsed=0;R.Effects.Refresh() end
     R.scanElapsed=(R.scanElapsed or 0)+elapsed
-    if R.scanElapsed>=R.scanInterval then R.scanElapsed=0;R.Scan() end
+    if R.scanElapsed>=R.settings.scanInterval then R.scanElapsed=0;R.Scan() end
 end)
 SLASH_RECOLTETAURENS1,SLASH_RECOLTETAURENS2="/recoltetaurens","/rct"
 SlashCmdList.RECOLTETAURENS=function(text)
     R.Initialize()
     local command=(text or ""):lower():match("^%s*(%S+)") or ""
-    if command=="test" then R.Alert.Test()
+    if command=="effects" or command=="effets" then R.Options.Create();R.Options.frame:Show();R.Options.SetTab("effects")
+    elseif command=="test" then R.Alert.Test()
     elseif command=="move" then R.Alert.ToggleMove()
     elseif command=="on" or command=="off" then R.SetEnabled(command=="on")
     elseif command=="diag" then

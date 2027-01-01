@@ -3,7 +3,7 @@
 ## Notes: Emplacements de plantes GatherMate2 pour les Tauren sans Herboristerie.
 ## Notes-enUS: Known GatherMate2 herb locations for Tauren without Herbalism.
 ## Author: Chamalla
-## Version: 0.1.0-taurens-alpha
+## Version: 0.2.0-taurens-alpha
 ## SavedVariables: RecolteTaurensDB
 ## OptionalDeps: GatherMate2
 ## IconTexture: Interface\Icons\Trade_Herbalism
@@ -15,9 +15,13 @@ Core.lua
 Eligibility.lua
 Themes.lua
 Source.lua
+Interaction.lua
+Live.lua
+Effects.lua
 Engine.lua
 Direction.lua
 Alert.lua
 Options.lua
+EffectsUI.lua
 Minimap.lua
 Bootstrap.lua

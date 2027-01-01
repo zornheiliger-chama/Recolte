@@ -19,8 +19,8 @@ function E.Evaluate(nodes,now,canShow,manual)
         if node.kind=="Herb Gathering" and type(node.key)=="string" and R.Number(node.distance) and node.distance>=0 then
             seen[node.key]=true
             local s=E.states[node.key] or {}; E.states[node.key]=s; s.seen=now
-            if s.arrived and node.distance>R.arrivalRelease then s.arrived,s.announced=false,false end
-            if node.distance<=R.arrivalRadius then E.Arrive(node.key,now) end
+            if s.arrived and node.distance>(R.settings.arrivalRadius+8) then s.arrived,s.announced=false,false end
+            if node.distance<=R.settings.arrivalRadius then E.Arrive(node.key,now) end
             if node.distance<=R.settings.radius then s.inside=true
             elseif node.distance>R.settings.radius+12 then s.inside,s.announced=false,false end
             if node.distance<=R.settings.radius and not s.announced and not s.arrived and now-(s.last or -math.huge)>=R.settings.cooldown

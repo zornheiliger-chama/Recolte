@@ -1,33 +1,58 @@
 # Récolte for Taurens
 
-Experimental development branch `feature/recolte-for-taurens`, based on Récolte 0.6.2 beta. **0.1.0 development preview on a dedicated branch, with no official release or CurseForge publication.** Target: WoW Forever 1.60.1 / Interface 16001. By Chamalla.
+A herb-location radar for **Tauren without Herbalism**, targeting WoW Forever 1.60.1 / Interface 16001. **0.2.0 alpha preview**, on the dedicated `feature/recolte-for-taurens` branch.
 
 [Français](README.md)
 
-A recorded-herb-location radar for **Tauren characters without Herbalism**. GatherMate2 positions produce a banner, sound and direction arrow. The nearest eligible record comes first; there is no rarity or profession-progression ranking.
+GatherMate2 records produce a banner, sound and direction arrow when a known herb location is nearby. The nearest location comes first, without rarity or skill-gain ranking. Check actual presence in game.
 
-One settings panel controls activation, sound, radius (20–200 m), banner duration (2–60 s), size (60–160%) and flight pause, with preview and banner-position controls. A fixed Tauren theme replaces the faction selector. Next, dismiss, minimap and eye controls remain. Alerts pause in combat, instances and death. Other races and characters with Herbalism are excluded; unreadable profile information suspends tracking.
+## Downloads
 
-Session recording, recipes, ore, skill-gain indicators, native interaction detection and resource-world effects are not part of this edition. The addon has its own `RecolteTaurens` folder, `RecolteTaurensDB` settings and `/recoltetaurens` / `/rct` commands, allowing the original addon to remain installed.
+- [Automatic French / English edition](downloads/Recolte_for_Taurens_0.2.0-taurens-alpha_preview.zip): French on frFR clients, English otherwise.
+- [English edition](downloads/Recolte_for_Taurens_0.2.0-taurens-alpha_EN_preview.zip): always uses English.
 
-## Required data and installation
+Install **one edition only**. Both contain the same `RecolteTaurens` folder and use the same settings. Replace the old folder under `_forever_/Interface/AddOns/` and restart the game.
 
-Install both [GatherMate2](https://www.curseforge.com/wow/addons/gathermate2) and [GatherMate2_Data](https://www.curseforge.com/wow/addons/gathermate2_data), using Forever versions. **Manually import herbs through `/gathermate`.** Database installation alone does not import it. Dependencies are not bundled.
+## Settings
 
-Build using `python3 scripts/build_taurens.py`, or copy only `RecolteTaurens` into `_forever_/Interface/AddOns/`. Restart the game. Open `/rct` and select Test alert. The preview uses a fictional Black Lotus; test actual tracking on a Tauren without Herbalism. The client language selects French or English automatically.
+The fixed **Guardians of the Plains** theme uses carved wooden totems, leather, feathers and turquoise. Text and buttons stay inside the central leather area, clear of the decorative frame.
 
-GatherMate2's profession and display filters are bypassed for herb reads without changing its settings. Native herb tracking is not needed. No tracking preferences or interaction CVars are written.
+| Tab | Controls |
+| --- | --- |
+| General | Enable tracker, sound 1/2/3, arrow, combat/instance/flight pauses, banner size 60–160%, move, lock, reset position and preview |
+| Detection | Radius 20–200 m, polling interval 0.05–1 s, banner duration 2–60 s, same-location cooldown 30–600 s, arrival distance 3–20 m, retain nearby target and collection pause |
+| Plant effects | Nine styles, animated preview, size, intensity, opacity, speed, vertical offset and reset |
 
-**A known location is not confirmation of a spawned or cultivatable herb.** Check actual presence in game; the game validates racial use and gathering. Récolte for Taurens never reads native yellow dots, casts spells, moves or gathers for the player. Directions use horizontal map coordinates, not pathfinding. Racial cooldown does not gate these alerts.
+Drag the settings background to move its window. Use **Move banner** to position the separate alert, then lock it. **Next** skips the current point; the cross dismisses it. The eye and minimap button toggle the tracker.
 
-## Tauren theme
+## Collection pause
 
-**Guardians of the Plains** brings carved wooden totems, leather, feathers, terracotta and turquoise to the settings window, banner and compass. The ivory direction arrow is a separate element. Text and controls are drawn by the game.
+Click **Collected** to pause all alerts and world effects for **15 minutes**. This option is enabled by default. General shows the countdown and **Resume now**. The timer survives `/reload` and reconnects, and tracking resumes automatically when it expires.
 
-![Récolte for Taurens · Chamalla](assets/taurens/Recolte_Taurens.png)
+At arrival, the banner grants another configured banner duration to press Collected. The keep-visible option can retain it while the point remains nearby. Disabling collection pause restores immediate arrival dismissal. Clicking Collected in the fictional preview does not start a timer.
 
-Outside-game illustration with fictional data. Native appearance still requires an in-game check. [Validation](VALIDATION.md).
+The timer starts from the player's confirmation. It does not read the racial spell's actual cooldown, cast spells or gather automatically.
+
+## Effects on real herbs
+
+Living halo, spiral sparks, runic seal, light beam, beacon, orbits, vortex, spark fountain and ripples are available.
+
+In **Plant effects**, select a style and click **Repair world effect** outside combat. This explicitly configures native interaction and nameplate preferences, saving their original values. **Restore game settings** restores values that have not subsequently been changed by the player. Ordinary scanning never writes game preferences.
+
+An effect follows **one real native herb interaction target**, independently of banner duration. Herbalism tracking is not required. Availability and precise positioning depend on the client's native APIs and anchor. Historical GatherMate coordinates never become world overlays. A missing anchor is explained in the panel; known-location banners remain available.
+
+## Required data
+
+Install both **[GatherMate2](https://www.curseforge.com/wow/addons/gathermate2)** and **[GatherMate2_Data](https://www.curseforge.com/wow/addons/gathermate2_data)** for Forever, then **manually import herbs through `/gathermate`**. Dependencies are not bundled. Herb reads bypass GatherMate profession/display filters without modifying its settings or native tracking.
+
+**A known location does not confirm a spawned or cultivatable herb.** The game validates racial use. The arrow shows horizontal map direction, not a path.
+
+## Commands and scope
+
+`/rct` or `/recoltetaurens` opens options. `/rct test`, `/rct move`, `/rct effects`, `/rct on`, `/rct off` and `/rct diag` are available. Minimap left click toggles tracking; right click opens settings.
+
+Tracking pauses for other races, Tauren with Herbalism, unreadable profiles and death. No ore, session report, recipes or profession progression. Dedicated `RecolteTaurensDB` variables and commands are separate from the standard edition. Native interaction preferences remain shared game settings.
+
+Packages contain only `RecolteTaurens`; original `Recolte` sources remain as a reference. Main and official releases are unchanged. Build with `python3 scripts/build_taurens.py`. [Validation and in-game checklist](VALIDATION.md).
 
 Created and maintained by **Chamalla · Chamadon**.
-
-[Installable preview ZIP](downloads/Recolte_for_Taurens_0.1.0-taurens-alpha_preview.zip). Only the RecolteTaurens folder is packaged. Original Recolte sources remain in the repository as a reference. Main and official releases are unchanged.
