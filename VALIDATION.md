@@ -1,24 +1,25 @@
-# Validation · Récolte 0.6.2 beta
+# Validation · Récolte for Taurens 0.1.0 alpha
 
-28 December 2026. Target: WoW Forever 1.60.1 / interface 16001.
+1 January 2027. Source branch: feature/recolte-for-taurens. Base: Récolte 0.6.2 beta, commit e85e8b722c942d4ab72bd1be28272c321e69eeb4.
 
-## Automated checks
+The selected visual direction is Guardians of the Plains (03). The functional prototype uses painted textures derived from that concept, separate from the concept illustration itself. Native appearance and behaviour still need validation on a Tauren without Herbalism in WoW Forever 1.60.1. Nothing has been installed in the game; this development branch does not publish an official release or update CurseForge.
 
-- Lua 5.1.5 syntax validation for all addon modules and tests.
-- 1,014 checks with a French interface using installed GatherMate2 1.52.8 iterator code.
-- 1,014 checks with an English interface using the same installed iterator code.
-- 1,014 checks using standalone GatherMate2 contract fixtures.
-- 1,015 checks per packaged edition on the opposite client language, including the forced-edition assertion.
-- ZIP load order, source/media equality, safe alpha masks, all texture references, checksums and distribution text audited.
+Automated coverage includes Tauren eligibility, Herbalism in either profession slot, an empty first profession slot, unreadable profile information, saved-variable and command isolation, nearest-first selection without rarity/progression, record arrival/next/dismiss behaviour, stationary anti-spam, missing and imported data, ignored GatherMate profession filters, absence of native tracking/CVar writes or spell casting, banner presence wording, options closure, flight and combat pauses, direction geometry, package load order and media paths.
 
-These are repeated configurations of one suite, not additive totals. Native widgets and game APIs are simulated. The author of the project confirmed world anchoring in an actual game session; the expanded graphics still need assessing with individual display settings.
+- Lua 5.1 syntax validation of all shipped modules.
+- 79 checks in French using the installed GatherMate2 1.52.8 iterator implementation.
+- 79 checks in English using the installed iterator.
+- 99 checks with the standalone iterator fixture, including explicit filter-bypass assertions.
 
-## Feature coverage
+These are configurations of one suite, not additive totals. Game APIs and widgets are simulated. The actual GatherMate iterator fragment is loaded only during tests; no third-party addon source or database is bundled.
 
-Existing checks retain banners, direction, category and skill-gain priorities, filters, arrival, next resource, pause rules, minimap controls, sorting, session loot correlation, native learned recipes and options-window behaviour.
+Commands:
 
-Effect checks cover nine distinct compositions, changing animation phases, finite geometry and native-safe alpha at maximum intensity, intensity migration/bounds, brightness response, reused/fresh renderer equality to detect stale layers, category tint, static thumbnails, selected-preview animation, persistence and reset. Renderers reuse allocated layers and hide unused textures on transitions.
+```sh
+lua tests/taurens_run.lua '/Applications/World of Warcraft/_forever_/Interface/AddOns/GatherMate2'
+RECOLTE_TEST_LOCALE=enUS lua tests/taurens_run.lua '/Applications/World of Warcraft/_forever_/Interface/AddOns/GatherMate2'
+lua tests/taurens_run.lua
+python3 scripts/build_taurens.py
+```
 
-Interaction checks cover real gathering classification, canonical resource aliases, no historical-coordinate world projection, missing/secret/forbidden/invisible anchors, accessible protected anchors without native mutation or alpha inheritance, target loss, hidden ancestors, native plate creation, old-backup migration, explicit idempotent preparation, legacy restoration, transactional rollback, combat refusal and preserving later user changes.
-
-Twelve original 512×512 straight-alpha TGA masks use additive tinting and pale highlights. The preview PNG is an outside-game rendering of production textures and actual renderer poses, with illustrative resource silhouettes. It is not a game screenshot.
+The original Récolte sources are retained unchanged in this branch as a reference. Painted PNG textures are converted to uncompressed straight-alpha power-of-two TGA; the arrow remains an original vector texture. Source artwork is preserved without embedded UI text.
