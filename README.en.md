@@ -20,10 +20,14 @@ GatherMate2's profession and display filters are bypassed for herb reads without
 
 **A known location is not confirmation of a spawned or cultivatable herb.** Check actual presence in game; the game validates racial use and gathering. Récolte for Taurens never reads native yellow dots, casts spells, moves or gathers for the player. Directions use horizontal map coordinates, not pathfinding. Racial cooldown does not gate these alerts.
 
-## Visual concepts
+## Tauren theme
 
-Three generated design proposals are available in [assets/taurens/concepts](assets/taurens/concepts): Mulgore, Earth Mother and Guardians of the Plains. These are illustrated UI concepts, not game screenshots. **Guardians of the Plains (03) is the selected design.** The settings window, banner and compass use original painted textures derived from it, with a separate ivory direction arrow. Text and controls are drawn by the game. Native appearance still requires an in-game check.
+**Guardians of the Plains** brings carved wooden totems, leather, feathers, terracotta and turquoise to the settings window, banner and compass. The ivory direction arrow is a separate element. Text and controls are drawn by the game.
 
-[Validation](VALIDATION.md) · [Graphic brief](docs/DIRECTION_GRAPHIQUE.md)
+![Récolte for Taurens · Chamalla](assets/taurens/Recolte_Taurens.png)
+
+Outside-game illustration with fictional data. Native appearance still requires an in-game check. [Validation](VALIDATION.md).
+
+Created and maintained by **Chamalla · Chamadon**.
 
 [Installable preview ZIP](downloads/Recolte_for_Taurens_0.1.0-taurens-alpha_preview.zip). Only the RecolteTaurens folder is packaged. Original Recolte sources remain in the repository as a reference. Main and official releases are unchanged.
