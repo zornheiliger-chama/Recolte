@@ -1,0 +1,23 @@
+## Interface: 16001
+## Title: Récolte for Taurens
+## Notes: Emplacements de plantes GatherMate2 pour les Tauren sans Herboristerie.
+## Notes-enUS: Known GatherMate2 herb locations for Tauren without Herbalism.
+## Author: Chamalla
+## Version: 0.1.0-taurens-alpha
+## SavedVariables: RecolteTaurensDB
+## OptionalDeps: GatherMate2
+## IconTexture: Interface\Icons\Trade_Herbalism
+## Category: Professions
+## AddonCompartmentFunc: RecolteTaurens_OnAddonCompartmentClick
+
+Locale.lua
+Core.lua
+Eligibility.lua
+Themes.lua
+Source.lua
+Engine.lua
+Direction.lua
+Alert.lua
+Options.lua
+Minimap.lua
+Bootstrap.lua
